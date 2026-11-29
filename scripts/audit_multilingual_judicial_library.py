@@ -66,7 +66,7 @@ def audit() -> dict:
         for lang in present:
             translated_path = lang + "/" + path
             translated_html = (ROOT / translated_path).read_text(encoding="utf-8")
-            canonical = re.search(r'<link\\s+rel="canonical"\\s+href="([^"]+)"', translated_html, re.I)
+            canonical = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', translated_html, re.I)
             expected = by_path[translated_path]
             if canonical is None or canonical.group(1) != expected:
                 canonical_gaps.append(translated_path)
