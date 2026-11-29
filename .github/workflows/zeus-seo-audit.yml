@@ -17,6 +17,10 @@ on:
       - 'scripts/seo_audit.py'
       - 'scripts/audit_multilingual_judicial_library.py'
       - 'tests/test_multilingual_land_archive_2026.py'
+      - 'tests/test_court_guides_2026.py'
+      - 'tests/test_magistrate_precinct_directory_2026.py'
+      - 'data/courts-moscow-mo-2026.json'
+      - 'data/magistrate-precincts-moscow-mo-2026.json'
       - 'scripts/reg-ru-deploy.sh'
       - '.htaccess'
       - 'tests/test_site_security.py'
@@ -55,6 +59,10 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_author_identity.py' -v
       - name: Verify full RU / EN / ZH / AR content sets and legal links
         run: python3 -m unittest discover -s tests -p 'test_multilingual_land_archive_2026.py' -v
+      - name: Verify all 98 individual federal court pages and official sources
+        run: python3 -m unittest discover -s tests -p 'test_court_guides_2026.py' -v
+      - name: Verify magistrates precinct links and invalid-link exclusion
+        run: python3 -m unittest discover -s tests -p 'test_magistrate_precinct_directory_2026.py' -v
       - name: Report missing translations and external primary-source links
         run: python3 scripts/audit_multilingual_judicial_library.py --output /tmp/zeus-content-audit.json
       - name: Upload content coverage report
