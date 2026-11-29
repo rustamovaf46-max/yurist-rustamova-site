@@ -43,6 +43,7 @@ def audit() -> dict:
         if p.endswith(".html") and not p.startswith(tuple(l + "/" for l in LANGS))
     ]
     missing_files, missing_legal_sources, locale_gaps, complete = [], [], [], []
+    translated_source_gaps, canonical_gaps, language_gaps = [], [], []
     for path in ru_paths:
         local = ROOT / path
         if not local.is_file():
@@ -62,6 +63,27 @@ def audit() -> dict:
         # A translation exists only when its actual file AND its sitemap loc exist.
         present = [l for l in LANGS if (ROOT / l / path).is_file()
                    and l + "/" + path in by_path]
+        for lang in present:
+            translated_path = lang + "/" + path
+            translated_html = (ROOT / translated_path).read_text(encoding="utf-8")
+            canonical = re.search(r'<link\\s+rel="canonical"\\s+href="([^"]+)"', translated_html, re.I)
+            expected = by_path[translated_path]
+            if canonical is None or canonical.group(1) != expected:
+                canonical_gaps.append(translated_path)
+            if f'<html lang="{lang}"' not in translated_html:
+                language_gaps.append(translated_path)
+            # Verify readable law/judicial references; don't count a MAX contact link.
+            if is_article or "<article" in translated_html:
+                legal_links = [
+                    url for url in ANCHOR.findall(translated_html)
+                    if any(
+                        (urlparse(url).hostname or "") == d
+                        or (urlparse(url).hostname or "").endswith("." + d)
+                        for d in LEGAL_DOMAINS
+                    )
+                ]
+                if not legal_links:
+                    translated_source_gaps.append(translated_path)
         if len(present) == len(LANGS):
             complete.append(path)
         else:
@@ -73,6 +95,9 @@ def audit() -> dict:
         "complete_ru_en_zh_ar_sets": len(complete),
         "missing_translation_sets": locale_gaps,
         "missing_legal_primary_source_links": missing_legal_sources,
+        "translated_pages_missing_primary_links": translated_source_gaps,
+        "translated_pages_with_canonical_mismatch": canonical_gaps,
+        "translated_pages_with_language_mismatch": language_gaps,
         "missing_html_files": missing_files,
         "duplicate_sitemap_urls": duplicate_urls,
         "note": "GitHub files only; check deployment and legal accuracy independently",
@@ -97,7 +122,7 @@ if __name__ == "__main__":
     print(payload)
     if result["missing_html_files"] or result["duplicate_sitemap_urls"]:
         raise SystemExit(2)
-    if args.strict_sources and result["missing_legal_primary_source_links"]:
+    if args.strict_sources and (result["missing_legal_primary_source_links"] or result["translated_pages_missing_primary_links"]):
         raise SystemExit(3)
     if args.strict_translations and result["missing_translation_sets"]:
         raise SystemExit(4)
