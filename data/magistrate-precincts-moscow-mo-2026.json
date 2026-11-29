@@ -5,7 +5,10 @@
     {
       "region": "Московская область",
       "number": 155,
-      "url": "http://http/155.mo.msudrf.ru"
+      "url": "http://http/155.mo.msudrf.ru",
+      "resolved": true,
+      "verifiedReplacement": "https://155.mo.msudrf.ru/",
+      "resolutionSource": "https://155.mo.msudrf.ru/"
     }
   ],
   "records": [
@@ -336,6 +339,13 @@
       "number": 47,
       "name": "Судебный участок № 47 района Орехово-Борисово Южное",
       "official": "http://mos-sud.ru/ms/47",
+      "source": "https://usd.msk.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Москва",
+      "number": 48,
+      "name": "Судебный участок № 48 поселения Воскресенское и Десеновское",
+      "official": "https://mos-sud.ru/48",
       "source": "https://usd.msk.sudrf.ru/modules.php?name=sud"
     },
     {
@@ -2258,6 +2268,13 @@
     },
     {
       "region": "Москва",
+      "number": 323,
+      "name": "Судебный участок № 323 поселения Московский",
+      "official": "https://mos-sud.ru/323",
+      "source": "https://usd.msk.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Москва",
       "number": 324,
       "name": "Судебный участок № 324 района Северное Медведково",
       "official": "http://mos-sud.ru/ms/324",
@@ -2727,6 +2744,13 @@
     },
     {
       "region": "Москва",
+      "number": 391,
+      "name": "Судебный участок № 391 поселения Внуковское",
+      "official": "https://mos-sud.ru/391",
+      "source": "https://usd.msk.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Москва",
       "number": 392,
       "name": "Судебный участок № 392 района Отрадное",
       "official": "http://mos-sud.ru/ms/392",
@@ -3056,27 +3080,6 @@
     },
     {
       "region": "Москва",
-      "number": 48,
-      "name": "Судебный участок № 48 поселения Воскресенское и Десеновское",
-      "official": "https://mos-sud.ru/48",
-      "source": "https://usd.msk.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Москва",
-      "number": 323,
-      "name": "Судебный участок № 323 поселения Московский",
-      "official": "https://mos-sud.ru/323",
-      "source": "https://usd.msk.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Москва",
-      "number": 391,
-      "name": "Судебный участок № 391 поселения Внуковское",
-      "official": "https://mos-sud.ru/391",
-      "source": "https://usd.msk.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Москва",
       "number": 439,
       "name": "Судебный участок № 439 Басманного района",
       "official": "https://mos-sud.ru/439",
@@ -3385,6 +3388,20 @@
     },
     {
       "region": "Московская область",
+      "number": 12,
+      "name": "Судебный участок № 12 мирового судьи Балашихинского судебного района Московской области",
+      "official": "http://12.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
+      "number": 13,
+      "name": "Судебный участок № 13 мирового судьи Воскресенского судебного района Московской области",
+      "official": "http://13.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
       "number": 14,
       "name": "Судебный участок № 14 мирового судьи Волоколамского судебного района Московской области",
       "official": "http://14.mo.msudrf.ru/",
@@ -3560,6 +3577,13 @@
     },
     {
       "region": "Московская область",
+      "number": 39,
+      "name": "Судебный участок № 39 мирового судьи Химкинского судебного района Московской области",
+      "official": "http://39.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
       "number": 40,
       "name": "Судебный участок № 40 мирового судьи Дубненского судебного района Московской области",
       "official": "http://40.mo.msudrf.ru/",
@@ -3640,6 +3664,13 @@
       "number": 51,
       "name": "Судебный участок № 51 мирового судьи Железнодорожного судебного района Московской области",
       "official": "http://51.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
+      "number": 52,
+      "name": "Судебный участок № 52 мирового судьи Балашихинского судебного района Московской области",
+      "official": "http://52.mo.msudrf.ru/",
       "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
     },
     {
@@ -4029,6 +4060,20 @@
     },
     {
       "region": "Московская область",
+      "number": 108,
+      "name": "Судебный участок № 108 мирового судьи Химкинского судебного района Московской области",
+      "official": "http://108.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
+      "number": 109,
+      "name": "Судебный участок № 109 Люберецкого судебного района Московской области",
+      "official": "http://109.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
       "number": 110,
       "name": "Судебный участок № 110 мирового судьи Люберецкого судебного района Московской области",
       "official": "http://110.mo.msudrf.ru/",
@@ -4225,6 +4270,13 @@
     },
     {
       "region": "Московская область",
+      "number": 138,
+      "name": "Судебный участок № 138 мирового судьи Видновского судебного района Московской области",
+      "official": "http://38.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
       "number": 139,
       "name": "Судебный участок № 139 мирового судьи Наро-Фоминского судебного района Московской области",
       "official": "http://139.mo.msudrf.ru/",
@@ -4334,6 +4386,16 @@
       "name": "Судебный участок № 154 мирового судьи Одинцовского судебного района Московской области",
       "official": "http://154.mo.msudrf.ru/",
       "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
+      "number": 155,
+      "name": "Судебный участок № 155 мирового судьи Одинцовского судебного района Московской области",
+      "official": "https://155.mo.msudrf.ru/",
+      "source": "https://155.mo.msudrf.ru/",
+      "individuallyVerified": true,
+      "address": "143005, Московская область, г. Одинцово, ул. Чикина, д. 15",
+      "territorialSource": "https://155.mo.msudrf.ru/modules.php?name=info_pages&rid=2"
     },
     {
       "region": "Московская область",
@@ -4589,6 +4651,20 @@
     },
     {
       "region": "Московская область",
+      "number": 192,
+      "name": "Судебный участок № 192 мирового судьи Дмитровского судебного района Московской области",
+      "official": "http://192.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
+      "number": 193,
+      "name": "Судебный участок № 193 мирового судьи Домодедовского судебного района Московской области",
+      "official": "http://193.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
       "number": 194,
       "name": "Судебный участок № 194 мирового судьи Подольского судебного района Московской области",
       "official": "http://194.mo.msudrf.ru/",
@@ -4596,9 +4672,37 @@
     },
     {
       "region": "Московская область",
+      "number": 195,
+      "name": "Судебный участок № 195 мирового судьи Истринского судебного района Московской области",
+      "official": "http://195.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
+      "number": 196,
+      "name": "Судебный участок № 196 мирового судьи Каширского судебного района Московской области",
+      "official": "http://196.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
+      "number": 197,
+      "name": "Судебный участок № 197 мирового судьи Королевского судебного района Московской области",
+      "official": "http://197.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
       "number": 198,
       "name": "Судебный участок № 198 мирового судьи Серпуховского судебного района Московской области",
       "official": "http://198.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
+      "number": 199,
+      "name": "Судебный участок № 199 мирового судьи Воскресенского судебного района Московской области",
+      "official": "http://199.mo.msudrf.ru/",
       "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
     },
     {
@@ -4844,6 +4948,13 @@
       "number": 234,
       "name": "Судебный участок № 234 мирового судьи Сергиево-Посадского судебного района Московской области",
       "official": "http://234.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
+      "number": 235,
+      "name": "Судебный участок № 235 Зарайского судебного района Московской области",
+      "official": "http://235.mo.msudrf.ru/",
       "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
     },
     {
@@ -5261,6 +5372,13 @@
     },
     {
       "region": "Московская область",
+      "number": 295,
+      "name": "Судебный участок № 295 мирового судьи Лобненского судебного района Московской области",
+      "official": "http://295.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
       "number": 296,
       "name": "Судебный участок № 296 мирового судьи Волоколамского судебного района Московской области",
       "official": "http://296.mo.msudrf.ru/",
@@ -5306,6 +5424,13 @@
       "number": 302,
       "name": "Судебный участок № 302 мирового судьи Королевского судебного района Московской области",
       "official": "http://302.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
+      "number": 303,
+      "name": "Судебный участок № 303 Люберецкого судебного района Московской области",
+      "official": "http://303.mo.msudrf.ru/",
       "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
     },
     {
@@ -5380,6 +5505,20 @@
     },
     {
       "region": "Московская область",
+      "number": 314,
+      "name": "Судебный участок № 314 Зарайского судебного района Московской области",
+      "official": "http://314.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
+      "number": 315,
+      "name": "Судебный участок № 315 мирового судьи Клинского судебного района Московской области",
+      "official": "http://315.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
       "number": 316,
       "name": "Судебный участок № 316 мирового судьи Чеховского судебного района Московской области",
       "official": "http://316.mo.msudrf.ru/",
@@ -5401,69 +5540,6 @@
     },
     {
       "region": "Московская область",
-      "number": 330,
-      "name": "Судебный участок № 330 мирового судьи Талдомского судебного района Московской области",
-      "official": "http://330.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 12,
-      "name": "Судебный участок № 12 мирового судьи Балашихинского судебного района Московской области",
-      "official": "http://12.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 138,
-      "name": "Судебный участок № 138 мирового судьи Видновского судебного района Московской области",
-      "official": "http://38.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 13,
-      "name": "Судебный участок № 13 мирового судьи Воскресенского судебного района Московской области",
-      "official": "http://13.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 192,
-      "name": "Судебный участок № 192 мирового судьи Дмитровского судебного района Московской области",
-      "official": "http://192.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 193,
-      "name": "Судебный участок № 193 мирового судьи Домодедовского судебного района Московской области",
-      "official": "http://193.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 195,
-      "name": "Судебный участок № 195 мирового судьи Истринского судебного района Московской области",
-      "official": "http://195.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 196,
-      "name": "Судебный участок № 196 мирового судьи Каширского судебного района Московской области",
-      "official": "http://196.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 197,
-      "name": "Судебный участок № 197 мирового судьи Королевского судебного района Московской области",
-      "official": "http://197.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
       "number": 319,
       "name": "Судебный участок № 319 мирового судьи Красногорского судебного района Московской области",
       "official": "http://319.mo.msudrf.ru/",
@@ -5474,13 +5550,6 @@
       "number": 320,
       "name": "Судебный участок № 320 мирового судьи Красногорского судебного района Московской области",
       "official": "http://320.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 295,
-      "name": "Судебный участок № 295 мирового судьи Лобненского судебного района Московской области",
-      "official": "http://295.mo.msudrf.ru/",
       "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
     },
     {
@@ -5544,6 +5613,13 @@
       "number": 329,
       "name": "Судебный участок № 329 мирового судьи Солнечногорского судебного района Московской области",
       "official": "http://329.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
+      "number": 330,
+      "name": "Судебный участок № 330 мирового судьи Талдомского судебного района Московской области",
+      "official": "http://330.mo.msudrf.ru/",
       "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
     },
     {
@@ -5751,6 +5827,13 @@
     },
     {
       "region": "Московская область",
+      "number": 360,
+      "name": "Судебный участок № 360 Шатурского судебного района Московской области",
+      "official": "http://360.mo.msudrf.ru/",
+      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
+    },
+    {
+      "region": "Московская область",
       "number": 361,
       "name": "Судебный участок № 361 мирового судьи Щелковского судебного района Московской области",
       "official": "http://361.mo.msudrf.ru/",
@@ -5761,48 +5844,6 @@
       "number": 362,
       "name": "Судебный участок № 362 мирового судьи Щелковского судебного района Московской области",
       "official": "http://362.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 52,
-      "name": "Судебный участок № 52 мирового судьи Балашихинского судебного района Московской области",
-      "official": "http://52.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 39,
-      "name": "Судебный участок № 39 мирового судьи Химкинского судебного района Московской области",
-      "official": "http://39.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 108,
-      "name": "Судебный участок № 108 мирового судьи Химкинского судебного района Московской области",
-      "official": "http://108.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 315,
-      "name": "Судебный участок № 315 мирового судьи Клинского судебного района Московской области",
-      "official": "http://315.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 199,
-      "name": "Судебный участок № 199 мирового судьи Воскресенского судебного района Московской области",
-      "official": "http://199.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 360,
-      "name": "Судебный участок № 360 Шатурского судебного района Московской области",
-      "official": "http://360.mo.msudrf.ru/",
       "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
     },
     {
@@ -5887,34 +5928,6 @@
       "number": 374,
       "name": "Судебный участок № 374 Пушкинского судебного района Московской области",
       "official": "http://374.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 109,
-      "name": "Судебный участок № 109 Люберецкого судебного района Московской области",
-      "official": "http://109.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 303,
-      "name": "Судебный участок № 303 Люберецкого судебного района Московской области",
-      "official": "http://303.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 235,
-      "name": "Судебный участок № 235 Зарайского судебного района Московской области",
-      "official": "http://235.mo.msudrf.ru/",
-      "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
-    },
-    {
-      "region": "Московская область",
-      "number": 314,
-      "name": "Судебный участок № 314 Зарайского судебного района Московской области",
-      "official": "http://314.mo.msudrf.ru/",
       "source": "https://usd.mo.sudrf.ru/modules.php?name=sud"
     }
   ]
