@@ -15,6 +15,8 @@ on:
       - 'sitemap.xml'
       - 'robots.txt'
       - 'scripts/seo_audit.py'
+      - 'scripts/audit_multilingual_judicial_library.py'
+      - 'tests/test_multilingual_land_archive_2026.py'
       - 'scripts/reg-ru-deploy.sh'
       - '.htaccess'
       - 'tests/test_site_security.py'
@@ -51,5 +53,16 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_multilingual_sitemap.py' -v
       - name: Verify public professional author identity and AI guide
         run: python3 -m unittest discover -s tests -p 'test_author_identity.py' -v
+      - name: Verify full RU / EN / ZH / AR content sets and legal links
+        run: python3 -m unittest discover -s tests -p 'test_multilingual_land_archive_2026.py' -v
+      - name: Report missing translations and external primary-source links
+        run: python3 scripts/audit_multilingual_judicial_library.py --output /tmp/zeus-content-audit.json
+      - name: Upload content coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zeus-content-coverage
+          path: /tmp/zeus-content-audit.json
+          if-no-files-found: ignore
       - name: Audit all published pages and sitemap
         run: python3 scripts/seo_audit.py
