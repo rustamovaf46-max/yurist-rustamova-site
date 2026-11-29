@@ -12,6 +12,7 @@ BASE = "https://xn--80aafwvmkbibjcl2m.xn--p1ai"
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 XHTML_NS = "{http://www.w3.org/1999/xhtml}"
 SLUGS = (
+    "isklyuchenie-uchastnika-iz-ooo-cherez-sud.html",
     "vremennyy-poryadok-obshcheniya-s-rebenkom-do-resheniya-suda-2026.html",
     "vzyskanie-dolga-po-dogovoru-postavki.html",
     "otmena-sudebnogo-prikaza-za-zhku.html",
