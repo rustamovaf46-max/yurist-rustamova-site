@@ -12,6 +12,7 @@ BASE = "https://xn--80aafwvmkbibjcl2m.xn--p1ai"
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 XHTML_NS = "{http://www.w3.org/1999/xhtml}"
 SLUGS = (
+    "vzyskanie-dolga-po-dogovoru-postavki.html",
     "otmena-sudebnogo-prikaza-za-zhku.html",
     "vzyskanie-sudebnyh-rashodov-na-predstavitelya.html",
     "vselenie-v-kvartiru-cherez-sud.html",
@@ -107,6 +108,15 @@ class MultilingualLandArchiveTests(unittest.TestCase):
                 html = path_for(slug, lang).read_text(encoding="utf-8")
                 self.assertIn("cons_doc_LAW_547171/", html)
                 self.assertIn("vsrf.ru/documents/all/8474", html)
+
+    def test_supply_claim_authorities_are_official_and_exact(self):
+        slug = "vzyskanie-dolga-po-dogovoru-postavki.html"
+        for lang in ("en", "zh", "ar"):
+            with self.subTest(lang=lang):
+                html = path_for(slug, lang).read_text(encoding="utf-8")
+                self.assertIn("https://vsrf.ru/documents/all/8478/", html)
+                self.assertIn("https://vsrf.ru/documents/all/8524/", html)
+                self.assertNotIn("vsrf.ru/documents/all/8484", html)
 
     def test_library_exposes_translations(self):
         library = (ROOT / "sudebnaya-praktika-i-obraztsy.html").read_text(
