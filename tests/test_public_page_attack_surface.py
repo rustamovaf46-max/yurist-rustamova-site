@@ -96,6 +96,8 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
                     if scheme in {"tel", "sms", "mailto"}:
                         parsed = urlparse(href)
                         email_domain = parsed.path.rsplit("@", 1)[-1].lower()
+                        # Court-directory pages may expose the court's own official mailbox;
+                        # this must never broaden the approved contacts on other site pages.
                         official_court_domains = {
                             "sudrf.ru",
                             "msksud.ru",
