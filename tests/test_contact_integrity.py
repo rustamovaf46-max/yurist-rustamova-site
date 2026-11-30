@@ -46,6 +46,7 @@ class ContactIntegrityTests(unittest.TestCase):
                 parser = Links()
                 parser.feed(page)
                 self.assertEqual(parser.forms, 0, "Unexpected client data collection form")
+                # Every public page must expose at least one approved direct contact path.
                 contact_count = 0
                 for link in parser.links:
                     href = link.get("href", "").strip()
