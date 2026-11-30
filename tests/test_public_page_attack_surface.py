@@ -94,7 +94,27 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
                 with self.subTest(page=path, href=href):
                     scheme = urlparse(href).scheme.lower()
                     if scheme in {"tel", "sms", "mailto"}:
-                        self.assertIn(href, {phone, email}, "Unapproved direct contact destination")
+                        parsed = urlparse(href)
+                        email_domain = parsed.path.rsplit("@", 1)[-1].lower()
+                        official_court_domains = {
+                            "sudrf.ru",
+                            "msksud.ru",
+                            "arbitr.ru",
+                            "mos-gorsud.ru",
+                            "movs.ru",
+                        }
+                        official_court_email = (
+                            scheme == "mailto"
+                            and path.startswith(("sud-msk-", "sud-mo-"))
+                            and any(
+                                email_domain == domain or email_domain.endswith("." + domain)
+                                for domain in official_court_domains
+                            )
+                        )
+                        self.assertTrue(
+                            href in {phone, email} or official_court_email,
+                            "Unapproved direct contact destination",
+                        )
                     if urlparse(href).hostname == "max.ru":
                         self.assertEqual(href, max_link, "Unapproved MAX destination")
 

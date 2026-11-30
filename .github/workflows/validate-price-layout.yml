@@ -60,16 +60,16 @@ jobs:
                   page = browser.new_page(viewport={"width": width, "height": 880}, device_scale_factor=1)
                   page.goto(url)
                   # Protect the owner-approved photo assets from regression to older versions.
-                  for selector, source in (
-                      (".hero-photo", "assets/fatima-white-suit-hero.avif"),
-                      (".about-photo-wrap img", "assets/fatima-portrait-natural.webp"),
+                  for selector, source, min_bytes in (
+                      (".hero-photo", "assets/fatima-white-suit-hero.avif", 10000),
+                      (".about-photo-wrap img", "assets/fatima-lower-portrait-nov-2026.webp", 8000),
                   ):
                       pic = page.locator(selector)
                       assert pic.count() == 1, f"{width}: missing approved photo: {selector}"
                       assert pic.get_attribute("src") == source, f"{width}: wrong photo: {selector}"
                       # For loading=lazy portraits, decode() can wait indefinitely while offscreen.
                       asset = pathlib.Path(source)
-                      assert asset.is_file() and asset.stat().st_size > 10000, f"{width}: missing or empty portrait asset: {source}"
+                      assert asset.is_file() and asset.stat().st_size > min_bytes, f"{width}: missing or empty portrait asset: {source}"
                   for section_id in ("iski-i-vozrazheniya", "predstavitelstvo-v-sude",
                                      "apellyaciya-i-kassaciya", "hodataystva-i-ekspertizy"):
                       link = "/predstavitelstvo-v-sude-moskva.html#" + section_id
