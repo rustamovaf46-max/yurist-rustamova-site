@@ -148,6 +148,9 @@ def collect(today):
         sources.append({"path": path, "introduced": introduced.isoformat() if introduced else None})
     days_new = (today - NEW_START).days + 1
     days_rewrite = (today - REWRITE_START).days + 1
+    legacy = {row["path"] for row in sources if row["introduced"]
+              and row["introduced"] <= "2026-11-11"}
+    rewritten_legacy = {row["path"] for row in rewrites if row["path"] in legacy}
     summary = {
         "as_of_moscow": today.isoformat(),
         "scope": "articles linked from the judicial library; GitHub commits only",
@@ -162,7 +165,10 @@ def collect(today):
         ),
         "rewrites_start": REWRITE_START.isoformat(), "rewrites_expected": days_rewrite,
         "substantial_rewrite_candidates_in_git": len(rewrites),
-        "rewrite_source_deficit_lower_bound": max(0, days_rewrite - len(rewrites)),
+        "original_library_articles": len(legacy),
+        "original_articles_rewritten_candidates": len(rewritten_legacy),
+        "original_articles_not_yet_rewritten": sorted(legacy - rewritten_legacy),
+        "rewrite_source_deficit_lower_bound": max(0, days_rewrite - len(rewritten_legacy)),
         "rewrite_absent_calendar_days": sorted(
             (REWRITE_START + timedelta(days=k)).isoformat() for k in range(days_rewrite)
             if (REWRITE_START + timedelta(days=k)).isoformat() not in {x["date"] for x in rewrites}
