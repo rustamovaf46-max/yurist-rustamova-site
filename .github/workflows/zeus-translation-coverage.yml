@@ -1,0 +1,33 @@
+name: ZEUS independent four-language coverage audit
+on:
+  schedule:
+    - cron: '20 0,4,8,12,16,20 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: zeus-translation-coverage
+  cancel-in-progress: false
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout website main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Audit real RU EN ZH AR editorial files
+        run: python3 scripts/zeus_translation_coverage.py
+      - name: Keep reproducible audit in main, not only Actions logs
+        run: |
+          git config user.name "zeus-editorial-bot"
+          git config user.email "zeus-editorial-bot@users.noreply.github.com"
+          git add reports/zeus-translation-coverage-current.json
+          if git diff --cached --quiet; then
+            echo "No changed translation-coverage debt."
+            exit 0
+          fi
+          git commit -m "chore: refresh multilingual debt audit [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
