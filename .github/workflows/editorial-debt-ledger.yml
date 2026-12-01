@@ -33,6 +33,8 @@ jobs:
           print("ZEUS_LEDGER_MISSING_REWRITE_DAYS", ",".join(j["rewrite_absent_calendar_days"]))
           print("ZEUS_LEDGER_FLAGGED_TRANSLATION_SETS", len(j["translation_sets_missing_or_abbreviated_by_heuristic"]))
           print("ZEUS_LEDGER_TRANSLATION_PATHS", json.dumps(j["translation_sets_missing_or_abbreviated_by_heuristic"], ensure_ascii=False))
+          print("ZEUS_LEDGER_ORIGINAL_REWRITES", j["original_library_articles"], j["original_articles_rewritten_candidates"], "remaining", len(j["original_articles_not_yet_rewritten"]))
+          print("ZEUS_LEDGER_ORIGINAL_PENDING", ",".join(j["original_articles_not_yet_rewritten"]))
           with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as f:
               f.write("# Editorial debt (source audit, not server proof)\n\n")
               for key in ("as_of_moscow","catalog_unique_articles","new_articles_expected",
