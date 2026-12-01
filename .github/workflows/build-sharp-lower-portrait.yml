@@ -1,0 +1,59 @@
+name: Build clear lower portrait for mobile and desktop
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build-sharp-lower-portrait.py'
+      - '.github/workflows/build-sharp-lower-portrait.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: approved-portrait-clarity
+  cancel-in-progress: false
+
+jobs:
+  improve-portrait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Install image support
+        run: python3 -m pip install --quiet Pillow==11.3.0
+      - name: Create responsive sharper photo and update only lower section
+        run: python3 scripts/build-sharp-lower-portrait.py
+      - name: Verify source and generated sizes
+        run: |
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          html = Path('index.html').read_text(encoding='utf-8')
+          assert 'assets/fatima-white-suit-hero.avif' in html
+          for name, width in [('fatima-lower-portrait-sharp-1080.webp',1080),
+                              ('fatima-lower-portrait-sharp-mobile-800.webp',800)]:
+              img = Image.open(Path('assets')/name)
+              assert img.width == width and img.height > width
+              assert name in html
+          assert '<picture>' in html
+          print('PASS: sharp, full-length mobile and desktop portrait sources')
+          PY
+      - name: Publish approved portrait files to main for REG.RU sync
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "Zeus site automation"
+          git config user.email "41898247+github-actions[bot]@users.noreply.github.com"
+          git add -- index.html assets/fatima-lower-portrait-sharp-1080.webp assets/fatima-lower-portrait-sharp-mobile-800.webp
+          if git diff --cached --quiet; then
+            echo "Portrait already up to date"
+          else
+            git commit -m "Sharpen lower portrait and serve high-density mobile image"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
