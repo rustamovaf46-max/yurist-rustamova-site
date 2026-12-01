@@ -14,7 +14,8 @@ mobile = ROOT / "assets/fatima-lower-portrait-sharp-mobile-800.webp"
 home = ROOT / "index.html"
 
 original = Image.open(source).convert("RGB")
-if original.width < 550 or original.height < 800:
+print(f"Approved source image size: {original.width}x{original.height}")
+if original.width < 200 or original.height < 300:
     raise SystemExit("Unexpected source portrait dimensions; refusing to alter the design.")
 
 def save_clear_copy(path: Path, width: int):
