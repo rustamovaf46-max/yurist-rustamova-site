@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/build-sharp-lower-portrait.py'
+      - 'assets/fatima-lower-portrait-nov-2026.webp'
       - '.github/workflows/build-sharp-lower-portrait.yml'
   workflow_dispatch:
 
