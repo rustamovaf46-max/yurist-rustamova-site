@@ -91,7 +91,21 @@ class PublicAuthorIdentityTests(unittest.TestCase):
         for url in urls:
             with self.subTest(url=url):
                 parsed = urlparse(url)
-                self.assertEqual(parsed.netloc, urlparse(ORIGIN).netloc)
+                # The guide may cite external official law/court sources and
+                # the owner's public profiles. Only self-hosted page URLs must
+                # be present in the site sitemap.
+                if parsed.netloc != urlparse(ORIGIN).netloc:
+                    trusted = (
+                        "vsrf.ru", "consultant.ru", "sudrf.ru",
+                        "avito.ru", "t.me",
+                    )
+                    host = parsed.netloc.lower()
+                    self.assertTrue(
+                        any(host == domain or host.endswith("." + domain)
+                            for domain in trusted),
+                        "Unexpected third-party destination in public guide: " + url,
+                    )
+                    continue
                 if parsed.path == "/sitemap.xml":
                     # The sitemap is a public machine-readable resource, not a page
                     # that should list itself inside the sitemap.
