@@ -552,6 +552,16 @@ body{overflow-x:hidden;overflow-x:clip}
 .hero-image-area picture>img,.hero-photo{object-fit:contain!important;object-position:center center!important}
 .about-photo-wrap img{display:block;width:100%;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center center!important;filter:none!important}
 @media(max-width:700px){.hero-image-area{height:auto!important;min-height:0!important;aspect-ratio:700/875;margin:0 -18px}.hero-image-area picture,.hero-image-area picture>img{height:100%}}
+
+/* Responsive clarity for the approved lower portrait; keep the whole face and lettering. */
+.about-photo-wrap picture { display:block; width:100%; }
+.about-photo-wrap picture > img { display:block; width:100%; height:auto!important; aspect-ratio:auto!important; object-fit:contain!important; object-position:center center!important; filter:none!important; image-rendering:auto; }
+@media (max-width:700px) {
+  .about-photo-wrap { width:100%; max-width:min(420px,100%); box-shadow:10px 12px 0 #e8dfd2; }
+  .about-photo-wrap picture > img { width:100%; height:auto!important; }
+  .about-photo-label { display:none; }
+  .portrait-border { inset:10px; }
+}
 </style>
 </head>
 <body>
@@ -644,7 +654,7 @@ body{overflow-x:hidden;overflow-x:clip}
 </dialog>
 <section aria-labelledby="about-title" class="section section-about" id="about">
 <div class="shell about-grid">
-<div class="about-photo-wrap"><img alt="Фатима Рустамова за рабочим столом" decoding="async" height="945" loading="lazy" src="assets/fatima-lower-portrait-nov-2026.webp" width="630"/><div class="portrait-border"></div><div class="about-photo-label">Фатима Рустамова</div></div>
+<div class="about-photo-wrap"><picture><source media="(max-width: 700px)" srcset="assets/fatima-lower-portrait-sharp-mobile-800.webp" type="image/webp"/><img alt="Фатима Рустамова за рабочим столом — ЮРИСТ РУСТАМОВА" decoding="async" height="1620" loading="lazy" src="assets/fatima-lower-portrait-sharp-1080.webp" width="1080"/></picture><div class="portrait-border"></div><div class="about-photo-label">Фатима Рустамова</div></div>
 <div class="about-copy"><p class="eyebrow dark-gold">Обо мне</p><h2 id="about-title">Закон на <em>вашей стороне</em></h2><p class="about-first">Я — Фатима Рустамова (Рустамова Фатима Саламудиновна), юрист и судебный представитель.</p><p>Работаю с гражданскими и арбитражными спорами, изучаю обстоятельства каждого дела и выстраиваю правовую позицию с учётом конкретной ситуации доверителя.</p><p>В судебном процессе для меня важны не громкие обещания, а тщательная подготовка документов, последовательная стратегия и добросовестное представление интересов.</p>
 <div class="membership-list"><div><span class="membership-mark">01</span><span>Член Союза юристов судебных представителей</span></div><div><span class="membership-mark">02</span><span>Член Ассоциации интеллектуальных волонтёров. <a class="text-link" href="https://intellect-volonter.ru/experts" rel="noopener noreferrer" target="_blank">Список экспертов Ассоциации</a></span></div></div>
 <p><a class="text-link" href="/o-yuriste-fatima-rustamova.html">Профессиональная биография и публикации ↗</a></p>
