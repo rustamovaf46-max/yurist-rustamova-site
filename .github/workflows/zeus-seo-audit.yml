@@ -28,6 +28,7 @@ on:
       - 'tests/test_public_page_attack_surface.py'
       - 'tests/test_multilingual_sitemap.py'
       - 'tests/test_author_identity.py'
+      - 'tests/test_editorial_library_coverage.py'
       - 'llms.txt'
       - '.github/workflows/zeus-seo-audit.yml'
 permissions:
@@ -72,5 +73,7 @@ jobs:
           name: zeus-content-coverage
           path: /tmp/zeus-content-audit.json
           if-no-files-found: ignore
+      - name: Verify every new legal article is linked from judicial library
+        run: python3 -m unittest discover -s tests -p 'test_editorial_library_coverage.py' -v
       - name: Audit all published pages and sitemap
         run: python3 scripts/seo_audit.py
