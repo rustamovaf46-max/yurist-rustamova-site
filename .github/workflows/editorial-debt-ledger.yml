@@ -28,6 +28,10 @@ jobs:
           python3 - <<'PY'
           import json, os
           j=json.load(open("editorial-backlog.json",encoding="utf-8"))
+          print("ZEUS_LEDGER_SUMMARY", json.dumps({k:j[k] for k in ("as_of_moscow","catalog_unique_articles","new_articles_expected","new_articles_confirmed_in_git","new_articles_source_deficit","rewrites_expected","substantial_rewrite_candidates_in_git","rewrite_source_deficit_lower_bound")}, ensure_ascii=False))
+          print("ZEUS_LEDGER_MISSING_NEW_DAYS", ",".join(j["new_article_missing_calendar_days"]))
+          print("ZEUS_LEDGER_MISSING_REWRITE_DAYS", ",".join(j["rewrite_absent_calendar_days"]))
+          print("ZEUS_LEDGER_FLAGGED_TRANSLATION_SETS", len(j["translation_sets_missing_or_abbreviated_by_heuristic"]))
           with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as f:
               f.write("# Editorial debt (source audit, not server proof)\n\n")
               for key in ("as_of_moscow","catalog_unique_articles","new_articles_expected",
