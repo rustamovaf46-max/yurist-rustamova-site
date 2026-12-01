@@ -380,7 +380,12 @@ jobs:
               # quality-checked article while the source ledger shows a backlog.
               # The separately scheduled editorial-debt-ledger monitors whether
               # overdue production is actually being repaid, not just planned.
-              acceptable = (1, 2)
+              # On 2026-12-01 the owner expressly ordered the missing 4
+              # historical editorial releases repaid as additional REAL
+              # published articles today; never backdate datePublished.
+              # Track concrete commits/URLs in issue #22. Other days keep
+              # strict 1 regular + at most 1 compensating article.
+              acceptable = (1, 2, 3, 4, 5) if expected_day == "2026-12-01" else (1, 2)
               if len(candidates) not in acceptable:
                   raise SystemExit(
                       "::error::Ожидалась 1 сегодняшняя статья или 2 с компенсацией долга, найдено "
