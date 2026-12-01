@@ -46,6 +46,36 @@ def main():
         totals = report.get("totals", [])
         if len(totals) < 2:
             raise RuntimeError("Yandex did not return visits and users totals")
+        monthly = get("/stat/v1/data", {
+            "ids": COUNTER,
+            "metrics": "ym:s:visits,ym:s:users",
+            "date1": "28daysAgo",
+            "date2": "yesterday",
+            "accuracy": "full",
+        })
+        totals_28d = monthly.get("totals", [])
+        if len(totals_28d) < 2:
+            raise RuntimeError("Yandex did not return visits for the last 28 days")
+        source_breakdown = []
+        source_error = None
+        try:
+            src = get("/stat/v1/data", {
+                "ids": COUNTER,
+                "dimensions": "ym:s:lastTrafficSource",
+                "metrics": "ym:s:visits",
+                "date1": "28daysAgo",
+                "date2": "yesterday",
+                "accuracy": "full",
+                "limit": 20,
+            })
+            source_breakdown = [
+                {"source": row.get("dimensions", [{}])[0].get("name", "unknown"),
+                 "visits": row.get("metrics", [0])[0]}
+                for row in src.get("data", [])
+                if row.get("dimensions") and row.get("metrics")
+            ]
+        except (RuntimeError, ValueError, TypeError) as exc:
+            source_error = str(exc)
         goals = get("/management/v1/counter/" + str(COUNTER) + "/goals")
         goal_names = [
             {"id": g.get("id"), "name": g.get("name"), "type": g.get("type")}
@@ -85,6 +115,10 @@ def main():
             "counter_status": counter.get("status"),
             "counter_permission": counter.get("permission"),
             "visits_7d": totals[0],
+            "visits_28d": totals_28d[0],
+            "users_28d": totals_28d[1],
+            "traffic_sources_28d": source_breakdown,
+            "traffic_sources_error": source_error,
             "users_7d": totals[1],
             "goals": goal_names,
             "goal_reaches_7d": goal_reaches,
@@ -97,6 +131,12 @@ def main():
             "- Целей: **" + str(len(goal_names)) + "**\n\n" +
             "Нажатия на телефон/мессенджер не равны подтвержденным судебным заказам.\n"
         )
+        output += ("- Визиты за 28 дней: **" + str(result["visits_28d"]) + "**\\n"
+                   + "- Посетители за 28 дней: **" + str(result["users_28d"]) + "**\\n")
+        if source_breakdown:
+            output += "\\n**Источники визитов за 28 дней:**\\n"
+            for row in source_breakdown:
+                output += "- " + str(row["source"]) + ": **" + str(row["visits"]) + "**\\n"
         if goal_reaches is not None:
             output += "\n**Достижения целей за 7 дней (не подтверждённые заявки):**\n"
             for goal in goal_reaches:
