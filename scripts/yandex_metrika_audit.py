@@ -131,12 +131,12 @@ def main():
             "- Целей: **" + str(len(goal_names)) + "**\n\n" +
             "Нажатия на телефон/мессенджер не равны подтвержденным судебным заказам.\n"
         )
-        output += ("- Визиты за 28 дней: **" + str(result["visits_28d"]) + "**\\n"
-                   + "- Посетители за 28 дней: **" + str(result["users_28d"]) + "**\\n")
+        output += ("- Визиты за 28 дней: **" + str(result["visits_28d"]) + "**\n"
+                   + "- Посетители за 28 дней: **" + str(result["users_28d"]) + "**\n")
         if source_breakdown:
-            output += "\\n**Источники визитов за 28 дней:**\\n"
+            output += "\n**Источники визитов за 28 дней:**\n"
             for row in source_breakdown:
-                output += "- " + str(row["source"]) + ": **" + str(row["visits"]) + "**\\n"
+                output += "- " + str(row["source"]) + ": **" + str(row["visits"]) + "**\n"
         if goal_reaches is not None:
             output += "\n**Достижения целей за 7 дней (не подтверждённые заявки):**\n"
             for goal in goal_reaches:
