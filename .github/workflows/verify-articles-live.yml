@@ -375,12 +375,24 @@ jobs:
           # про заочное решение и про проект реформы ГПК/АПК.
           # Переводы EN/ZH/AR в ежедневный счётчик не включаются.
           approved_extra = {"2026-11-22": 4, "2026-11-24": 2}
-          expected_count = approved_extra.get(expected_day, 1)
-          if len(candidates) != expected_count:
-              raise SystemExit(
-                  "::error::Неверное число новых статей за " + expected_day +
-                  ": требуется " + str(expected_count) + ", найдено " + str(len(candidates))
-              )
+          if expected_day >= "2026-12-01":
+              # Direct owner instruction: one regular article plus one additional
+              # quality-checked article while the source ledger shows a backlog.
+              # The separately scheduled editorial-debt-ledger monitors whether
+              # overdue production is actually being repaid, not just planned.
+              acceptable = (1, 2)
+              if len(candidates) not in acceptable:
+                  raise SystemExit(
+                      "::error::Ожидалась 1 сегодняшняя статья или 2 с компенсацией долга, найдено "
+                      + str(len(candidates)) + " (дата МСК " + expected_day + ")"
+                  )
+          else:
+              expected_count = approved_extra.get(expected_day, 1)
+              if len(candidates) != expected_count:
+                  raise SystemExit(
+                      "::error::Неверное число новых статей за " + expected_day +
+                      ": требуется " + str(expected_count) + ", найдено " + str(len(candidates))
+                  )
           if os.environ.get("AWAITING_DEPLOYMENT") == "true":
               print("::error::Статья за сегодня есть в main, но REG.RU ещё не подтверждён. Это НЕ успешная публикация.")
               raise SystemExit(1)
