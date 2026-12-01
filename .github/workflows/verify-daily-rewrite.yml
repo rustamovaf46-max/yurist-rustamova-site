@@ -28,21 +28,24 @@ jobs:
           from datetime import datetime
           from pathlib import Path
           from zoneinfo import ZoneInfo
+          from urllib.parse import urlparse
           import re
           import xml.etree.ElementTree as ET
 
           today = datetime.now(ZoneInfo("Europe/Moscow")).date().isoformat()
           root = ET.parse("sitemap.xml").getroot()
+          catalog = Path("sudebnaya-praktika-i-obraztsy.html").read_text(encoding="utf-8")
+          article_paths = set(re.findall(
+              r'<a\\s+class="legal-article"[^>]+href="/([^"]+\\.html)"',
+              catalog, flags=re.I
+          ))
           candidates = []
           for loc in root.iter():
               if not loc.tag.endswith("loc") or not loc.text:
                   continue
-              path = loc.text.strip().split("?")[0].rsplit("/", 1)[-1]
-              if not path.endswith(".html") or path in {
-                  "privacy-policy.html", "kontakty.html",
-                  "sudebnaya-praktika-i-obraztsy.html",
-              }:
-                  continue
+              path = urlparse(loc.text.strip()).path.lstrip("/")
+              if path not in article_paths:
+                  continue  # Exclude translations, services, courts and technical pages.
               file = Path(path)
               if not file.is_file():
                   raise SystemExit(f"::error::В sitemap отсутствует файл: {path}")
