@@ -36,7 +36,7 @@ jobs:
           root = ET.parse("sitemap.xml").getroot()
           catalog = Path("sudebnaya-praktika-i-obraztsy.html").read_text(encoding="utf-8")
           article_paths = set(re.findall(
-              r'<a\\s+class="legal-article"[^>]+href="/([^"]+\\.html)"',
+              r'<a\s+class="legal-article"[^>]+href="/([^"]+\.html)"',
               catalog, flags=re.I
           ))
           candidates = []
