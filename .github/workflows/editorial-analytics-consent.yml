@@ -1,0 +1,42 @@
+name: Inject consent-safe analytics in new editorial pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - 'analytics-consent.css'
+      - 'analytics-consent.js'
+      - 'scripts/install-analytics.py'
+      - '.github/workflows/editorial-analytics-consent.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: editor-analytics-main
+  cancel-in-progress: false
+jobs:
+  inject:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Ensure inline Yandex Metrica only loads after explicit consent
+        run: |
+          python3 scripts/install-analytics.py
+          python3 scripts/install-analytics.py --check
+      - name: Commit only actual updated public HTML files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- '*.html'
+          if git diff --cached --quiet; then
+            echo 'Consent is already installed in all root HTML pages.'
+          else
+            git commit -m 'Install consent-safe Metrica on newly published editorial pages'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
