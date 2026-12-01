@@ -45,7 +45,7 @@ if [ "$BYTES" -gt 52428800 ] || [ "$BYTES" -lt 1000 ]; then
 fi
 unzip -q "$WORK_DIR/main.zip" -d "$WORK_DIR"
 SRC_DIR="$WORK_DIR/yurist-rustamova-site-main"
-for mandatory in index.html robots.txt sitemap.xml assets/fatima-portrait.webp assets/fatima-promo.mp4 assets/fatima-hero-sharp.webp assets/fatima-portrait-natural.webp; do
+for mandatory in index.html robots.txt sitemap.xml assets/fatima-portrait.webp assets/fatima-promo.mp4 assets/fatima-hero-sharp.webp assets/fatima-portrait-natural.webp assets/fatima-lower-portrait-nov-2026.webp; do
   if [ ! -s "$SRC_DIR/$mandatory" ] || [ -L "$SRC_DIR/$mandatory" ]; then
     echo "ОШИБКА: повреждён файл $mandatory" >&2
     exit 1
