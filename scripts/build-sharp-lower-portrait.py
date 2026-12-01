@@ -8,21 +8,21 @@ from pathlib import Path
 from PIL import Image, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
-source = ROOT / "assets/fatima-lower-portrait-nov-2026.webp"
+source = ROOT / "assets/fatima-lower-portrait-master-1025.webp"
 desktop = ROOT / "assets/fatima-lower-portrait-sharp-1080.webp"
 mobile = ROOT / "assets/fatima-lower-portrait-sharp-mobile-800.webp"
 home = ROOT / "index.html"
 
 original = Image.open(source).convert("RGB")
 print(f"Approved source image size: {original.width}x{original.height}")
-if original.width < 200 or original.height < 300:
+if original.width < 950 or original.height < 1300:
     raise SystemExit("Unexpected source portrait dimensions; refusing to alter the design.")
 
 def save_clear_copy(path: Path, width: int):
     height = round(original.height * width / original.width)
     # Controlled, moderate edge enhancement; do not hallucinate facial detail.
     image = original.resize((width, height), Image.Resampling.LANCZOS)
-    image = image.filter(ImageFilter.UnsharpMask(radius=1.15, percent=135, threshold=3))
+    image = image.filter(ImageFilter.UnsharpMask(radius=0.85, percent=80, threshold=3))
     image.save(path, format="WEBP", quality=90, method=6)
     if path.stat().st_size < 15_000:
         raise SystemExit(f"Generated image suspiciously small: {path}")
