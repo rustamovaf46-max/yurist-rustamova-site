@@ -427,3 +427,34 @@ jobs:
           grep -Fq 'Verification: f716343b29761cf2' yandex-verify-live.html
           echo "YANDEX VERIFIED FILE LIVE: HTTP 200 and correct token at ${url}"
 
+
+      - name: "Проверить улучшенный диплом и четыре языковые версии на REG.RU"
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          import hashlib
+          BASE = "https://xn--80aafwvmkbibjcl2m.xn--p1ai"
+          image = "assets/pro-bono-300-award-enhanced.webp"
+          pages = ["diplom-pro-bono-300-pravovaya-opora-2026.html"] + [
+              f"{lang}/diplom-pro-bono-300-pravovaya-opora-2026.html"
+              for lang in ("en", "zh", "ar")
+          ]
+          for path in [image, *pages]:
+              source = Path(path).read_bytes()
+              if not source:
+                  raise SystemExit("::error::Пустой исходный файл диплома: " + path)
+              with urlopen(Request(BASE + "/" + path + "?diploma-check=1",
+                                   headers={"Cache-Control": "no-cache",
+                                            "User-Agent": "ZeusDiplomaVerifier/1.0"}), timeout=35) as res:
+                  if res.status != 200 or "text/html" in res.headers.get("Content-Type", "").lower() and path == image:
+                      raise SystemExit("::error::Недоступен улучшенный диплом на REG.RU: " + path)
+                  actual = res.read()
+              if actual != source:
+                  raise SystemExit("::error::REG.RU ещё не опубликовал актуальный диплом/страницу: " + path)
+              if path != image and b"pro-bono-300-award-enhanced.webp" not in actual:
+                  raise SystemExit("::error::Страница не ссылается на улучшенный диплом: " + path)
+              print("DIPLOMA LIVE PASS:", path, "HTTP 200 SHA256=" + hashlib.sha256(actual).hexdigest())
+          PY
