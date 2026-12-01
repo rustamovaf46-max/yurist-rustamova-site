@@ -1,0 +1,53 @@
+name: Enhance authentic diploma photograph
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/enhance-diploma-photo.py
+      - .github/workflows/enhance-diploma-photo.yml
+permissions:
+  contents: write
+concurrency:
+  group: diploma-enhancement-main
+  cancel-in-progress: false
+jobs:
+  enhance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Install image processing dependency
+        run: python3 -m pip install 'Pillow>=11,<12'
+      - name: Prepare sharper authentic photograph and update language versions
+        run: python3 scripts/enhance-diploma-photo.py
+      - name: Ensure updated source references and original is retained
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s assets/pro-bono-300-award-photo.jpg
+          test -s assets/pro-bono-300-award-enhanced.webp
+          for lang in en zh ar; do
+            grep -q 'pro-bono-300-award-enhanced.webp' "$lang/diplom-pro-bono-300-pravovaya-opora-2026.html"
+          done
+          grep -q 'pro-bono-300-award-enhanced.webp' diplom-pro-bono-300-pravovaya-opora-2026.html
+      - name: Commit image plus its website references together
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/pro-bono-300-award-enhanced.webp index.html o-yuriste-fatima-rustamova.html \
+            diplom-pro-bono-300-pravovaya-opora-2026.html \
+            en/diplom-pro-bono-300-pravovaya-opora-2026.html \
+            zh/diplom-pro-bono-300-pravovaya-opora-2026.html \
+            ar/diplom-pro-bono-300-pravovaya-opora-2026.html
+          if git diff --cached --quiet; then
+            echo 'Diploma derivative already committed'
+          else
+            git commit -m 'Publish sharper authentic diploma photograph in RU EN ZH AR'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
