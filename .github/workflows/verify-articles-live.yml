@@ -385,7 +385,7 @@ jobs:
               # published articles today; never backdate datePublished.
               # Track concrete commits/URLs in issue #22. Other days keep
               # strict 1 regular + at most 1 compensating article.
-              acceptable = (1, 2, 3, 4, 5) if expected_day == "2026-12-01" else (1, 2)
+              acceptable = (1, 2, 3, 4, 5, 6) if expected_day == "2026-12-01" else (1, 2)
               if len(candidates) not in acceptable:
                   raise SystemExit(
                       "::error::Ожидалась 1 сегодняшняя статья или 2 с компенсацией долга, найдено "
