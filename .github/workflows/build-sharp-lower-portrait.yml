@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/build-sharp-lower-portrait.py'
-      - 'assets/fatima-lower-portrait-nov-2026.webp'
+      - 'assets/fatima-lower-portrait-master-1025.webp'
       - '.github/workflows/build-sharp-lower-portrait.yml'
   workflow_dispatch:
 
@@ -36,6 +36,8 @@ jobs:
           from pathlib import Path
           html = Path('index.html').read_text(encoding='utf-8')
           assert 'assets/fatima-white-suit-hero.avif' in html
+          source = Image.open('assets/fatima-lower-portrait-master-1025.webp')
+          assert source.width >= 950 and source.height >= 1300, 'Full-resolution approved master missing'
           for name, width in [('fatima-lower-portrait-sharp-1080.webp',1080),
                               ('fatima-lower-portrait-sharp-mobile-800.webp',800)]:
               img = Image.open(Path('assets')/name)
