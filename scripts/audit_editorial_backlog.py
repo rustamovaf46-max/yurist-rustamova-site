@@ -53,9 +53,9 @@ class Text(HTMLParser):
         return " ".join(" ".join(self.parts).split())
 
 def article_html(html):
-    m = re.search(r"<article\\b[^>]*>(.*?)</article>", html, re.I | re.S)
+    m = re.search(r"<article\b[^>]*>(.*?)</article>", html, re.I | re.S)
     if m: return m.group(1)
-    m = re.search(r"<main\\b[^>]*>(.*?)</main>", html, re.I | re.S)
+    m = re.search(r"<main\b[^>]*>(.*?)</main>", html, re.I | re.S)
     return m.group(1) if m else html
 
 def visible(html):
@@ -127,7 +127,7 @@ def collect(today):
                 rewrites.append({"date": d, "path": path})
         base_body = article_html(ru)
         ru_chars = len(visible(ru))
-        ru_headings = len(re.findall(r"<h[23]\\b", base_body, re.I))
+        ru_headings = len(re.findall(r"<h[23]\b", base_body, re.I))
         status = {}
         for lang in LANGUAGES:
             relative = f"{lang}/{path}"
@@ -137,7 +137,7 @@ def collect(today):
             else:
                 foreign = file.read_text(encoding="utf-8")
                 ratio = len(visible(foreign)) / max(ru_chars, 1)
-                headings = len(re.findall(r"<h[23]\\b", article_html(foreign), re.I))
+                headings = len(re.findall(r"<h[23]\b", article_html(foreign), re.I))
                 min_ratio = {"en": .45, "zh": .20, "ar": .35}[lang]
                 # Presence ≠ completeness. Red flags are only heuristic.
                 status[lang] = ("review_abbreviated" if ratio < min_ratio or
