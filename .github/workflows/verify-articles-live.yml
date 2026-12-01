@@ -124,8 +124,8 @@ jobs:
                   if actual == previous:
                       with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
                           print("publication_pending=true", file=output)
-                      print(f"::notice::REG.RU ещё отдаёт предыдущую версию {filename}. Сверку повторит плановый запуск.")
-                      raise SystemExit(0)
+                      print(f"::error::REG.RU ещё отдаёт предыдущую версию {filename}. Публикация нового main НЕ подтверждена; требуется следующий серверный деплой.")
+                      raise SystemExit(1)
               raise RuntimeError(f"Файл {filename} на REG.RU отличается от GitHub main.")
 
           def sitemap_urls(xml_data):
@@ -379,8 +379,8 @@ jobs:
                   ": требуется " + str(expected_count) + ", найдено " + str(len(candidates))
               )
           if os.environ.get("AWAITING_DEPLOYMENT") == "true":
-              print("::notice::Статья за сегодня есть в main. Публикацию на REG.RU проверит плановый запуск.")
-              raise SystemExit(0)
+              print("::error::Статья за сегодня есть в main, но REG.RU ещё не подтверждён. Это НЕ успешная публикация.")
+              raise SystemExit(1)
 
           request = Request(
               base + "/sitemap.xml?daily=" + os.environ.get("GITHUB_RUN_ID", "check"),
