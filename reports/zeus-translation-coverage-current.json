@@ -5,10 +5,10 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 52,
-  "pages_expected": 208,
+  "russian_originals": 53,
+  "pages_expected": 212,
   "language_sets_suspected_incomplete": 41,
-  "individual_translations_suspected_incomplete": 70,
+  "individual_translations_suspected_incomplete": 69,
   "debt": [
     {
       "original": "istreborovanie-dokazatelstv-sudom-gpk-2026.html",
@@ -154,14 +154,14 @@
       "original": "igor-krasnov-kassatsiya-mirovyh-sudey-2026.html",
       "suspect_languages": {
         "zh": {
-          "exists": false,
-          "length_ratio": 0.0,
-          "text_characters": 0
+          "exists": true,
+          "length_ratio": 0.208,
+          "text_characters": 2737
         },
         "ar": {
-          "exists": false,
-          "length_ratio": 0.0,
-          "text_characters": 0
+          "exists": true,
+          "length_ratio": 0.433,
+          "text_characters": 5708
         }
       }
     },
@@ -169,19 +169,19 @@
       "original": "zevs-avtonomnyy-ii-upravlyayushchiy-biznesom.html",
       "suspect_languages": {
         "en": {
-          "exists": false,
-          "length_ratio": 0.0,
-          "text_characters": 0
+          "exists": true,
+          "length_ratio": 0.376,
+          "text_characters": 3710
         },
         "zh": {
-          "exists": false,
-          "length_ratio": 0.0,
-          "text_characters": 0
+          "exists": true,
+          "length_ratio": 0.117,
+          "text_characters": 1153
         },
         "ar": {
-          "exists": false,
-          "length_ratio": 0.0,
-          "text_characters": 0
+          "exists": true,
+          "length_ratio": 0.301,
+          "text_characters": 2964
         }
       }
     },
@@ -219,19 +219,19 @@
       "original": "osparivanie-arhivnoy-kadastrovoy-stoimosti-dlya-naloga.html",
       "suspect_languages": {
         "en": {
-          "exists": false,
-          "length_ratio": 0.0,
-          "text_characters": 0
+          "exists": true,
+          "length_ratio": 0.164,
+          "text_characters": 4251
         },
         "zh": {
-          "exists": false,
-          "length_ratio": 0.0,
-          "text_characters": 0
+          "exists": true,
+          "length_ratio": 0.05,
+          "text_characters": 1302
         },
         "ar": {
-          "exists": false,
-          "length_ratio": 0.0,
-          "text_characters": 0
+          "exists": true,
+          "length_ratio": 0.128,
+          "text_characters": 3314
         }
       }
     },
@@ -240,8 +240,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.21,
-          "text_characters": 2178
+          "length_ratio": 0.219,
+          "text_characters": 2587
         }
       }
     },
@@ -325,13 +325,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.209,
-          "text_characters": 2605
-        },
-        "ar": {
-          "exists": true,
-          "length_ratio": 0.507,
-          "text_characters": 6326
+          "length_ratio": 0.217,
+          "text_characters": 3026
         }
       }
     },
@@ -371,7 +366,7 @@
         "zh": {
           "exists": true,
           "length_ratio": 0.277,
-          "text_characters": 3330
+          "text_characters": 3708
         }
       }
     },
@@ -567,6 +562,38 @@
     }
   ],
   "page_details": [
+    {
+      "original": "otsrochka-umenshenie-gosposhliny-sud-2026.html",
+      "ru_text_characters": 6520,
+      "published": "2026-12-02",
+      "modified": "2026-12-02",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 6571,
+          "length_ratio_vs_ru": 1.008,
+          "suspected_incomplete": false,
+          "published": "2026-12-02",
+          "modified": "2026-12-02"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 2112,
+          "length_ratio_vs_ru": 0.324,
+          "suspected_incomplete": false,
+          "published": "2026-12-02",
+          "modified": "2026-12-02"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 5307,
+          "length_ratio_vs_ru": 0.814,
+          "suspected_incomplete": false,
+          "published": "2026-12-02",
+          "modified": "2026-12-02"
+        }
+      }
+    },
     {
       "original": "istreborovanie-dokazatelstv-sudom-gpk-2026.html",
       "ru_text_characters": 9054,
@@ -1286,49 +1313,49 @@
           "modified": "2026-11-14"
         },
         "zh": {
-          "exists": false,
-          "text_characters": 0,
-          "length_ratio_vs_ru": 0.0,
+          "exists": true,
+          "text_characters": 2737,
+          "length_ratio_vs_ru": 0.208,
           "suspected_incomplete": true,
-          "published": null,
-          "modified": null
+          "published": "2026-12-02",
+          "modified": "2026-12-02"
         },
         "ar": {
-          "exists": false,
-          "text_characters": 0,
-          "length_ratio_vs_ru": 0.0,
+          "exists": true,
+          "text_characters": 5708,
+          "length_ratio_vs_ru": 0.433,
           "suspected_incomplete": true,
-          "published": null,
-          "modified": null
+          "published": "2026-12-02",
+          "modified": "2026-12-02"
         }
       }
     },
     {
       "original": "zevs-avtonomnyy-ii-upravlyayushchiy-biznesom.html",
-      "ru_text_characters": 9827,
+      "ru_text_characters": 9860,
       "published": "2026-11-13",
       "modified": null,
       "translations": {
         "en": {
-          "exists": false,
-          "text_characters": 0,
-          "length_ratio_vs_ru": 0.0,
+          "exists": true,
+          "text_characters": 3710,
+          "length_ratio_vs_ru": 0.376,
           "suspected_incomplete": true,
           "published": null,
           "modified": null
         },
         "zh": {
-          "exists": false,
-          "text_characters": 0,
-          "length_ratio_vs_ru": 0.0,
+          "exists": true,
+          "text_characters": 1153,
+          "length_ratio_vs_ru": 0.117,
           "suspected_incomplete": true,
           "published": null,
           "modified": null
         },
         "ar": {
-          "exists": false,
-          "text_characters": 0,
-          "length_ratio_vs_ru": 0.0,
+          "exists": true,
+          "text_characters": 2964,
+          "length_ratio_vs_ru": 0.301,
           "suspected_incomplete": true,
           "published": null,
           "modified": null
@@ -1465,30 +1492,30 @@
     },
     {
       "original": "osparivanie-arhivnoy-kadastrovoy-stoimosti-dlya-naloga.html",
-      "ru_text_characters": 25866,
+      "ru_text_characters": 25942,
       "published": "2026-11-10",
       "modified": "2026-12-01",
       "translations": {
         "en": {
-          "exists": false,
-          "text_characters": 0,
-          "length_ratio_vs_ru": 0.0,
+          "exists": true,
+          "text_characters": 4251,
+          "length_ratio_vs_ru": 0.164,
           "suspected_incomplete": true,
           "published": null,
           "modified": null
         },
         "zh": {
-          "exists": false,
-          "text_characters": 0,
-          "length_ratio_vs_ru": 0.0,
+          "exists": true,
+          "text_characters": 1302,
+          "length_ratio_vs_ru": 0.05,
           "suspected_incomplete": true,
           "published": null,
           "modified": null
         },
         "ar": {
-          "exists": false,
-          "text_characters": 0,
-          "length_ratio_vs_ru": 0.0,
+          "exists": true,
+          "text_characters": 3314,
+          "length_ratio_vs_ru": 0.128,
           "suspected_incomplete": true,
           "published": null,
           "modified": null
@@ -1497,33 +1524,33 @@
     },
     {
       "original": "servitut-dlya-prohoda-cherez-sosedniy-uchastok.html",
-      "ru_text_characters": 10380,
+      "ru_text_characters": 11818,
       "published": "2026-11-05",
-      "modified": "2026-11-28",
+      "modified": "2026-12-02",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 7165,
-          "length_ratio_vs_ru": 0.69,
+          "text_characters": 8401,
+          "length_ratio_vs_ru": 0.711,
           "suspected_incomplete": false,
           "published": "2026-11-28",
-          "modified": "2026-11-28"
+          "modified": "2026-12-02"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2178,
-          "length_ratio_vs_ru": 0.21,
+          "text_characters": 2587,
+          "length_ratio_vs_ru": 0.219,
           "suspected_incomplete": true,
           "published": "2026-11-28",
-          "modified": "2026-11-28"
+          "modified": "2026-12-02"
         },
         "ar": {
           "exists": true,
-          "text_characters": 5613,
-          "length_ratio_vs_ru": 0.541,
+          "text_characters": 6646,
+          "length_ratio_vs_ru": 0.562,
           "suspected_incomplete": false,
           "published": "2026-11-28",
-          "modified": "2026-11-28"
+          "modified": "2026-12-02"
         }
       }
     },
@@ -1657,33 +1684,33 @@
     },
     {
       "original": "vzyskanie-dolga-po-dogovoru-postavki.html",
-      "ru_text_characters": 12469,
+      "ru_text_characters": 13926,
       "published": "2026-10-29",
-      "modified": "2026-11-29",
+      "modified": "2026-12-02",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 8345,
-          "length_ratio_vs_ru": 0.669,
+          "text_characters": 9764,
+          "length_ratio_vs_ru": 0.701,
           "suspected_incomplete": false,
           "published": "2026-11-29",
-          "modified": "2026-11-29"
+          "modified": "2026-12-02"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2605,
-          "length_ratio_vs_ru": 0.209,
+          "text_characters": 3026,
+          "length_ratio_vs_ru": 0.217,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-11-29"
+          "modified": "2026-12-02"
         },
         "ar": {
           "exists": true,
-          "text_characters": 6326,
-          "length_ratio_vs_ru": 0.507,
-          "suspected_incomplete": true,
+          "text_characters": 7519,
+          "length_ratio_vs_ru": 0.54,
+          "suspected_incomplete": false,
           "published": "2026-11-29",
-          "modified": "2026-11-29"
+          "modified": "2026-12-02"
         }
       }
     },
@@ -1753,33 +1780,33 @@
     },
     {
       "original": "samovolnaya-pereplanirovka-kvartiry-cherez-sud.html",
-      "ru_text_characters": 12033,
+      "ru_text_characters": 13376,
       "published": "2026-10-25",
-      "modified": "2026-10-25",
+      "modified": "2026-12-02",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 12127,
-          "length_ratio_vs_ru": 1.008,
+          "text_characters": 13414,
+          "length_ratio_vs_ru": 1.003,
           "suspected_incomplete": false,
           "published": "2026-12-01",
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3330,
+          "text_characters": 3708,
           "length_ratio_vs_ru": 0.277,
           "suspected_incomplete": true,
           "published": "2026-12-01",
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         "ar": {
           "exists": true,
-          "text_characters": 8887,
-          "length_ratio_vs_ru": 0.739,
+          "text_characters": 9976,
+          "length_ratio_vs_ru": 0.746,
           "suspected_incomplete": false,
           "published": "2026-12-01",
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       }
     },
