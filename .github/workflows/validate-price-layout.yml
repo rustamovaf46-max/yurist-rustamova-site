@@ -8,6 +8,9 @@ on:
       - predstavitelstvo-v-sude-moskva.html
       - .github/workflows/validate-price-layout.yml
       - '*.html'
+      - 'en/**'
+      - 'zh/**'
+      - 'ar/**'
       - sitemap.xml
       - 'assets/**'
   workflow_dispatch:
@@ -182,7 +185,11 @@ jobs:
                       page.on("pageerror", lambda error: errors.append(str(error)))
                       page.goto(pathlib.Path(filename).resolve().as_uri())
                       assert page.locator("h1").count() == 1, filename
-                      assert page.evaluate("document.documentElement.scrollWidth") <= width, f"{filename}: overflow at {width}"
+                      scroll_width = page.evaluate("document.documentElement.scrollWidth")
+                      if scroll_width > width:
+                          offenders = page.evaluate("""() => [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > window.innerWidth + 1 || e.getBoundingClientRect().left < -1).slice(0,8).map(e => ({tag:e.tagName,classes:e.className,excerpt:e.textContent.slice(0,75),left:Math.round(e.getBoundingClientRect().left),right:Math.round(e.getBoundingClientRect().right)}))""")
+                          print("OVERFLOW", filename, width, scroll_width, offenders, flush=True)
+                      assert scroll_width <= width, f"{filename}: overflow at {width}"
                       max_links = page.locator('a[href^="https://max.ru/"]')
                       is_translation = "/" in filename
                       basename = filename.rsplit("/", 1)[-1]
