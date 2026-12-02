@@ -45,6 +45,34 @@ jobs:
               f.write(f"- Translation sets flagged: {len(j['translation_sets_missing_or_abbreviated_by_heuristic'])}\n")
               f.write("\nCredits require live REG.RU verification before they can be called published.\n")
           PY
+      - name: Fail the nightly audit when today's editorial obligations are missing
+        if: github.event_name == 'schedule'
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          j = json.loads(Path("editorial-backlog.json").read_text(encoding="utf-8"))
+          day = j["as_of_moscow"]
+          new_today = [r["path"] for r in j["new_credits"] if r["date"] == day]
+          rewrite_today = [r["path"] for r in j["rewrite_candidates"] if r["date"] == day]
+          print("ZEUS NIGHTLY", day, "new", new_today, "rewrites", rewrite_today)
+          errors = []
+          if not new_today:
+              errors.append("No new Russian article source committed today in Moscow time")
+          if not rewrite_today:
+              errors.append("No substantial existing-article rewrite committed today in Moscow time")
+          # Catch a backlog masked by extra publications on other days.
+          if j["new_articles_source_deficit"] > 0:
+              errors.append("Cumulative new-article source deficit: " + str(j["new_articles_source_deficit"]))
+          if j["rewrite_source_deficit_lower_bound"] > 0:
+              errors.append("Cumulative substantial-rewrite source deficit: " + str(j["rewrite_source_deficit_lower_bound"]))
+          for reason in errors:
+              print("::error::" + reason)
+          if errors:
+              raise SystemExit(1)
+          print("PASS: today's new article and substantial rewrite are present in source history.")
+          PY
       - name: Store precise date-by-date debt and multilingual gaps
         uses: actions/upload-artifact@v4
         with:
