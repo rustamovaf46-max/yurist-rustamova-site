@@ -62,11 +62,19 @@ jobs:
                   # Protect the owner-approved photo assets from regression to older versions.
                   for selector, source, min_bytes in (
                       (".hero-photo", "assets/fatima-white-suit-hero.avif", 10000),
-                      (".about-photo-wrap img", "assets/fatima-lower-portrait-nov-2026.webp", 8000),
+                      (".about-photo-wrap img", "assets/fatima-lower-portrait-sharp-1080.webp", 8000),
                   ):
                       pic = page.locator(selector)
                       assert pic.count() == 1, f"{width}: missing approved photo: {selector}"
                       assert pic.get_attribute("src") == source, f"{width}: wrong photo: {selector}"
+                      if selector == ".about-photo-wrap img":
+                          # <picture> selects the mobile sharp source at small viewports;
+                          # keep both responsive renditions in the deployment bundle.
+                          mobile = pathlib.Path("assets/fatima-lower-portrait-sharp-mobile-800.webp")
+                          assert mobile.is_file() and mobile.stat().st_size > 8000, f"{width}: missing mobile sharp portrait"
+                          chosen = page.locator(selector).evaluate("(img) => new URL(img.currentSrc || img.src, document.baseURI).pathname")
+                          expected_name = mobile.name if width <= 700 else pathlib.Path(source).name
+                          assert chosen.endswith("/" + expected_name), f"{width}: wrong responsive photo: {chosen}"
                       # For loading=lazy portraits, decode() can wait indefinitely while offscreen.
                       asset = pathlib.Path(source)
                       assert asset.is_file() and asset.stat().st_size > min_bytes, f"{width}: missing or empty portrait asset: {source}"
