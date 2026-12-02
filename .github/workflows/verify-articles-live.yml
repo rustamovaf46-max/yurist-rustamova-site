@@ -291,8 +291,7 @@ jobs:
 
       - name: Ежедневный контроль новой статьи после 12:00 МСК
         if: always()
-        env:
-          AWAITING_DEPLOYMENT: ${{ steps.live.outputs.publication_pending }}
+        # Independent of the wider site check: compare this release and its sitemap directly.
         shell: bash
         run: |
           set -euo pipefail
@@ -398,10 +397,6 @@ jobs:
                       "::error::Неверное число новых статей за " + expected_day +
                       ": требуется " + str(expected_count) + ", найдено " + str(len(candidates))
                   )
-          if os.environ.get("AWAITING_DEPLOYMENT") == "true":
-              print("::error::Статья за сегодня есть в main, но REG.RU ещё не подтверждён. Это НЕ успешная публикация.")
-              raise SystemExit(1)
-
           request = Request(
               base + "/sitemap.xml?daily=" + os.environ.get("GITHUB_RUN_ID", "check"),
               headers={"Cache-Control": "no-cache", "User-Agent": "Mozilla/5.0"}
