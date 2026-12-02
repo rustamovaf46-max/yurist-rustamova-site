@@ -7,8 +7,8 @@
   },
   "russian_originals": 53,
   "pages_expected": 212,
-  "language_sets_suspected_incomplete": 41,
-  "individual_translations_suspected_incomplete": 69,
+  "language_sets_suspected_incomplete": 40,
+  "individual_translations_suspected_incomplete": 66,
   "debt": [
     {
       "original": "istreborovanie-dokazatelstv-sudom-gpk-2026.html",
@@ -57,16 +57,6 @@
           "exists": true,
           "length_ratio": 0.258,
           "text_characters": 1755
-        }
-      }
-    },
-    {
-      "original": "vosstanovlenie-sroka-apellyatsii-gpk-2026.html",
-      "suspect_languages": {
-        "zh": {
-          "exists": true,
-          "length_ratio": 0.297,
-          "text_characters": 1375
         }
       }
     },
@@ -263,20 +253,10 @@
     {
       "original": "poryadok-obshcheniya-s-rebenkom-posle-razvoda.html",
       "suspect_languages": {
-        "en": {
-          "exists": true,
-          "length_ratio": 0.101,
-          "text_characters": 1607
-        },
         "zh": {
           "exists": true,
-          "length_ratio": 0.031,
-          "text_characters": 485
-        },
-        "ar": {
-          "exists": true,
-          "length_ratio": 0.079,
-          "text_characters": 1248
+          "length_ratio": 0.226,
+          "text_characters": 3588
         }
       }
     },
@@ -756,33 +736,33 @@
     },
     {
       "original": "vosstanovlenie-sroka-apellyatsii-gpk-2026.html",
-      "ru_text_characters": 4622,
+      "ru_text_characters": 5405,
       "published": "2026-12-01",
-      "modified": "2026-12-01",
+      "modified": "2026-12-02",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 4104,
-          "length_ratio_vs_ru": 0.888,
+          "text_characters": 4876,
+          "length_ratio_vs_ru": 0.902,
           "suspected_incomplete": false,
           "published": "2026-12-01",
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1375,
-          "length_ratio_vs_ru": 0.297,
-          "suspected_incomplete": true,
+          "text_characters": 1783,
+          "length_ratio_vs_ru": 0.33,
+          "suspected_incomplete": false,
           "published": "2026-12-01",
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         "ar": {
           "exists": true,
-          "text_characters": 3396,
-          "length_ratio_vs_ru": 0.735,
+          "text_characters": 4115,
+          "length_ratio_vs_ru": 0.761,
           "suspected_incomplete": false,
           "published": "2026-12-01",
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       }
     },
@@ -1594,25 +1574,25 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 1607,
-          "length_ratio_vs_ru": 0.101,
-          "suspected_incomplete": true,
+          "text_characters": 11840,
+          "length_ratio_vs_ru": 0.745,
+          "suspected_incomplete": false,
           "published": null,
           "modified": null
         },
         "zh": {
           "exists": true,
-          "text_characters": 485,
-          "length_ratio_vs_ru": 0.031,
+          "text_characters": 3588,
+          "length_ratio_vs_ru": 0.226,
           "suspected_incomplete": true,
           "published": null,
           "modified": null
         },
         "ar": {
           "exists": true,
-          "text_characters": 1248,
-          "length_ratio_vs_ru": 0.079,
-          "suspected_incomplete": true,
+          "text_characters": 9590,
+          "length_ratio_vs_ru": 0.604,
+          "suspected_incomplete": false,
           "published": null,
           "modified": null
         }
