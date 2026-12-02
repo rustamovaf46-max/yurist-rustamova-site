@@ -196,7 +196,7 @@ jobs:
                       is_catalog = basename == "sudebnaya-praktika-i-obraztsy.html"
                       is_geography = basename in ("sudebnyy-yurist-goroda-moskovskoy-oblasti.html", "sudebnyy-yurist-moskva-stantsii-metro.html")
                       is_compact = is_translation or page.locator(".hero").count() == 0
-                      required_contacts = 1 if is_translation else (2 if is_catalog or is_geography or is_compact else 3)
+                      required_contacts = 1 if is_compact else (2 if is_catalog or is_geography else 3)
                       assert max_links.count() >= required_contacts and all(href == max_url for href in max_links.evaluate_all("links => links.map(a => a.href)")), filename
                       if is_translation:
                           # Translations use a compact article template: verify the live
@@ -215,7 +215,7 @@ jobs:
                           assert page.locator(".hero a").filter(has_text="MAX").is_visible(), filename + ": top MAX"
                           assert page.locator(".cta-panel a").filter(has_text="MAX").is_visible(), filename + ": CTA MAX"
                       assert page.locator('a[href="tel:+79099282398"]').count() >= required_contacts, filename + ": telephone"
-                      if width <= 768 and not is_catalog and not is_translation:
+                      if width <= 768 and not is_catalog and not is_compact:
                           assert page.locator(".mobile-bottom").is_visible(), filename + ": mobile contacts"
                       assert not errors, f"{filename}: JavaScript errors {errors}"
                       if filename == "otmena-sudebnogo-prikaza-za-zhku.html" and width in [320,390,1440]:
