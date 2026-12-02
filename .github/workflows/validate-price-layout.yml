@@ -44,7 +44,7 @@ jobs:
           # Only explicitly catalogued editorial cards belong to the judicial library.
           import re
           catalog_source = pathlib.Path("sudebnaya-praktika-i-obraztsy.html").read_text(encoding="utf-8")
-          card_paths = re.findall(r'<a\\s+class="legal-article"[^>]+href="/([^"]+\\.html)"', catalog_source, re.I)
+          card_paths = re.findall(r'<a\s+class="legal-article"[^>]+href="/([^"]+\.html)"', catalog_source, re.I)
           assert len(card_paths) == len(set(card_paths)), "duplicate catalog article cards"
           expected_library = {urljoin(base, p) for p in card_paths}
           assert expected_library <= expected_articles, f"Catalogued article URLs absent from sitemap: {sorted(expected_library-expected_articles)}"
