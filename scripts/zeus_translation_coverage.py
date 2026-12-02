@@ -31,6 +31,7 @@ def main_text(path):
     html = path.read_text(encoding="utf-8", errors="replace")
     match = ARTICLE_RE.search(html) or MAIN_RE.search(html)
     text = match.group(1) if match else ""
+    text = re.sub(r'<section class="source-references">.*?</section>', "", text, flags=re.I | re.S)
     text = ELEMENT_RE.sub(" ", text)
     text = re.sub(r"\s+", " ", TAG_RE.sub(" ", unescape(text))).strip()
     publish = JSON_LD_RE.search(html)
