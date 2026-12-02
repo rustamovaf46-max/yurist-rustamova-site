@@ -445,20 +445,43 @@ jobs:
           echo "YANDEX VERIFIED FILE LIVE: HTTP 200 and correct token at ${url}"
 
 
-      - name: "Проверить улучшенный диплом и четыре языковые версии на REG.RU"
+      - name: "Проверить диплом Pro bono-300 и четыре языковые версии на REG.RU"
         if: ${{ always() }}
         shell: bash
         run: |
           python3 - <<'PY'
           from pathlib import Path
           from urllib.request import Request, urlopen
+          from html.parser import HTMLParser
           import hashlib
+          import re
           BASE = "https://xn--80aafwvmkbibjcl2m.xn--p1ai"
-          image = "assets/pro-bono-300-award-enhanced.webp"
+
+          class AwardImage(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.sources = set()
+
+              def handle_starttag(self, tag, attrs):
+                  source = dict(attrs).get("src") or ""
+                  if tag == "img" and re.fullmatch(r"/assets/pro-bono-300-award-enhanced-v[0-9]{8}\.webp", source):
+                      self.sources.add(source[1:])
+
+          def award_image(page):
+              parser = AwardImage()
+              parser.feed(Path(page).read_text(encoding="utf-8"))
+              if len(parser.sources) != 1:
+                  raise SystemExit("::error::Ожидалось одно версионное изображение Pro bono-300: " + page)
+              return parser.sources.pop()
+
           pages = ["diplom-pro-bono-300-pravovaya-opora-2026.html"] + [
               f"{lang}/diplom-pro-bono-300-pravovaya-opora-2026.html"
               for lang in ("en", "zh", "ar")
           ]
+          image = award_image(pages[0])
+          for page in pages[1:]:
+              if award_image(page) != image:
+                  raise SystemExit("::error::Версии страницы используют разные изображения Pro bono-300: " + page)
           for path in [image, *pages]:
               source = Path(path).read_bytes()
               if not source:
@@ -466,12 +489,12 @@ jobs:
               with urlopen(Request(BASE + "/" + path + "?diploma-check=1",
                                    headers={"Cache-Control": "no-cache",
                                             "User-Agent": "ZeusDiplomaVerifier/1.0"}), timeout=35) as res:
-                  if res.status != 200 or "text/html" in res.headers.get("Content-Type", "").lower() and path == image:
+                  mime = res.headers.get_content_type()
+                  expected_mime = "image/webp" if path == image else "text/html"
+                  if res.status != 200 or mime != expected_mime:
                       raise SystemExit("::error::Недоступен улучшенный диплом на REG.RU: " + path)
                   actual = res.read()
               if actual != source:
                   raise SystemExit("::error::REG.RU ещё не опубликовал актуальный диплом/страницу: " + path)
-              if path != image and b"pro-bono-300-award-enhanced.webp" not in actual:
-                  raise SystemExit("::error::Страница не ссылается на улучшенный диплом: " + path)
               print("DIPLOMA LIVE PASS:", path, "HTTP 200 SHA256=" + hashlib.sha256(actual).hexdigest())
           PY
