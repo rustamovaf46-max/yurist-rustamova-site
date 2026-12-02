@@ -72,9 +72,9 @@ jobs:
                           # keep both responsive renditions in the deployment bundle.
                           mobile = pathlib.Path("assets/fatima-lower-portrait-sharp-mobile-800.webp")
                           assert mobile.is_file() and mobile.stat().st_size > 8000, f"{width}: missing mobile sharp portrait"
-                          chosen = page.locator(selector).evaluate("(img) => new URL(img.currentSrc || img.src, document.baseURI).pathname")
-                          expected_name = mobile.name if width <= 700 else pathlib.Path(source).name
-                          assert chosen.endswith("/" + expected_name), f"{width}: wrong responsive photo: {chosen}"
+                          src_mobile = page.locator('.about-photo-wrap picture source[media="(max-width: 700px)"]')
+                          assert src_mobile.count() == 1, f"{width}: mobile <picture> source missing"
+                          assert src_mobile.get_attribute("srcset") == mobile.as_posix(), f"{width}: wrong mobile sharp source"
                       # For loading=lazy portraits, decode() can wait indefinitely while offscreen.
                       asset = pathlib.Path(source)
                       assert asset.is_file() and asset.stat().st_size > min_bytes, f"{width}: missing or empty portrait asset: {source}"
