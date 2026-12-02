@@ -1,0 +1,37 @@
+name: Improve MFYUA university diploma preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/enhance-mfyua-diploma.py
+      - .github/workflows/enhance-mfyua-diploma.yml
+permissions:
+  contents: write
+concurrency:
+  group: mfyua-diploma-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 -m pip install 'Pillow>=11,<12'
+      - run: python3 scripts/enhance-mfyua-diploma.py
+      - name: Validate and commit preview
+        run: |
+          set -euo pipefail
+          test -s assets/diplom-mfyua-2013.webp
+          test -s assets/diplom-mfyua-2013-preview.webp
+          grep -q 'src="/assets/diplom-mfyua-2013-preview.webp"' o-yuriste-fatima-rustamova.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/diplom-mfyua-2013-preview.webp o-yuriste-fatima-rustamova.html
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish non-generative MFYUA diploma preview, preserve source'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
