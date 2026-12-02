@@ -20,12 +20,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0  # full history needed to verify substantive diffs
       - name: "Проверить редактуру старой статьи по московской дате"
         shell: bash
         run: |
           python3 - <<'PY'
           from datetime import datetime
+          # Date metadata is insufficient: inspect actual Git body diffs.
+          from scripts.audit_editorial_backlog import rewrite_days
           from pathlib import Path
           from zoneinfo import ZoneInfo
           from urllib.parse import urlparse
@@ -40,6 +42,7 @@ jobs:
               catalog, flags=re.I
           ))
           candidates = []
+          date_only_candidates = []
           for loc in root.iter():
               if not loc.tag.endswith("loc") or not loc.text:
                   continue
@@ -53,7 +56,11 @@ jobs:
               published = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"', html)
               modified = re.search(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"', html)
               if published and modified and published.group(1) < today and modified.group(1) == today:
-                  candidates.append(path)
+                  date_only_candidates.append(path)
+                  if today in rewrite_days(path, datetime.fromisoformat(today).date()):
+                      candidates.append(path)
+          if date_only_candidates and not candidates:
+              print("::error::Есть dateModified, но нет подтверждённой содержательной переработки:", ", ".join(date_only_candidates))
           if not candidates:
               raise SystemExit(
                   f"::error::Не найдена ни одна старая статья с dateModified={today}. "
@@ -62,6 +69,6 @@ jobs:
           print(f"REWRITE FOUND {today}: {len(candidates)}")
           for path in candidates:
               print("REWRITTEN:", path)
-          print("NOTICE: дата dateModified — только предварительный сигнал. "
-                "Качество переработки и точную выкладку REG.RU проверять отдельно.")
+          print("NOTICE: content changes exceed 100 added words and 7% of body, according to Git diff; "
+                "legal/editorial quality and exact REG.RU live HTML still require separate verification.")
           PY
