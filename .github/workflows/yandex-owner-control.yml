@@ -11,7 +11,7 @@ on:
         description: 'Audit or explicitly authorized operation'
         required: true
         type: choice
-        options: [audit, verify, recrawl]
+        options: [audit, verify, recrawl, backlinks]
         default: audit
       url:
         description: 'One full canonical HTTPS URL for recrawl'
@@ -58,6 +58,10 @@ jobs:
           case "$ACTION" in
             audit)
               python3 scripts/yandex_webmaster.py audit
+              ;;
+            backlinks)
+              [[ "$EVENT_NAME" == 'workflow_dispatch' && -z "$TARGET_URL" ]] || exit 1
+              python3 scripts/yandex_webmaster.py backlinks
               ;;
             verify)
               [[ "$EVENT_NAME" == 'workflow_dispatch' ]] || exit 1
