@@ -2,6 +2,7 @@
 """Yandex Webmaster API control for the owner's HTTPS website."""
 import argparse
 import json
+import re
 import os
 import sys
 import time
@@ -13,6 +14,12 @@ API = "https://api.webmaster.yandex.net/v4"
 SITE = "https://xn--80aafwvmkbibjcl2m.xn--p1ai/"
 HOST = urlparse(SITE).hostname
 TIMEOUT = 20
+BACKLINK_SAMPLE_LIMIT = 100
+# Only these known, non-personal public platforms may appear in public CI.
+PUBLIC_BACKLINK_DOMAINS = frozenset({
+    "github.com", "probono-300.ru", "intellect-volonter.ru", "zakon.ru",
+    "avito.ru", "manyweb.ru", "addcatalogs.manyweb.ru",
+})
 
 class ApiError(RuntimeError):
     pass
@@ -24,11 +31,12 @@ def request(method, path, data=None):
     url = API + path
     body = json.dumps(data, ensure_ascii=False).encode("utf-8") if data is not None else None
     req = Request(url, method=method, data=body, headers={
-        "Authorization": "OAuth " + token,
         "Accept": "application/json",
         "Content-Type": "application/json",
         "User-Agent": "Zeus-Site-Monitor/1.0",
     })
+    # Never carry OAuth credentials to a redirect destination.
+    req.add_unredirected_header("Authorization", "OAuth " + token)
     # Яндекс периодически отвечает 429/5xx даже при подтверждённом доступе.
     # Повторяем только временные ошибки, никогда — 400/401/403.
     for attempt in range(3):
@@ -141,6 +149,70 @@ def audit(uid, hosts):
         print(json.dumps(info, ensure_ascii=False))
     return 0 if any(h.get("verified") and urlparse(h.get("ascii_host_url", "")).scheme == "https" for h in matches) else 2
 
+def backlink_hostname(url):
+    if not isinstance(url, str):
+        return None
+    try:
+        parts = urlparse(url)
+        if (parts.scheme not in ("http", "https") or
+                parts.username is not None or parts.password is not None or
+                parts.port not in (None, 80, 443) or not parts.hostname):
+            return None
+        name = parts.hostname.rstrip(".").encode("idna").decode("ascii").lower()
+        # Require a DNS-style hostname with an alphabetic or IDN suffix, not an IP.
+        if not re.fullmatch(r"(?:[a-z0-9-]+\.)+(?:[a-z]+|xn--[a-z0-9-]+)", name):
+            return None
+        return name
+    except (ValueError, UnicodeError):
+        return None
+
+
+def backlink_sample(uid, hosts):
+    host = select_https(hosts)
+    if not host.get("verified") or not host.get("host_id"):
+        raise ApiError("HTTPS property not verified; refusing backlink audit")
+    try:
+        result = request("GET", endpoint(uid, host["host_id"],
+                                        f"links/external/samples?limit={BACKLINK_SAMPLE_LIMIT}"))
+    except ApiError as exc:
+        # Never pass provider error messages or payloads into public CI output.
+        status = re.match(r"Yandex Webmaster HTTP ([1-5][0-9][0-9]):", str(exc))
+        detail = f"HTTP {status.group(1)}" if status else "request failed"
+        raise ApiError(f"Yandex backlink sample unavailable ({detail})") from None
+    if (not isinstance(result, dict) or type(result.get("count")) is not int or
+            result["count"] < 0 or not isinstance(result.get("links"), list) or
+            len(result["links"]) > min(result["count"], BACKLINK_SAMPLE_LIMIT)):
+        raise ApiError("Unexpected Yandex backlink sample response")
+    public_domains = {}
+    other = set()
+    ignored = 0
+    external_rows = 0
+    for row in result["links"]:
+        if not isinstance(row, dict):
+            ignored += 1
+            continue
+        source = backlink_hostname(row.get("source_url"))
+        dest = backlink_hostname(row.get("destination_url"))
+        if not source or source == HOST or source.endswith("." + HOST) or dest != HOST:
+            ignored += 1
+            continue
+        external_rows += 1
+        public_name = source.removeprefix("www.")
+        if public_name in PUBLIC_BACKLINK_DOMAINS:
+            public_domains[public_name] = public_domains.get(public_name, 0) + 1
+        else:
+            other.add(source)
+    return {
+        "provider_available_examples": result["count"],
+        "sample_rows": len(result["links"]),
+        "external_rows": external_rows,
+        "ignored_rows": ignored,
+        "public_platform_row_counts": public_domains,
+        "other_unique_source_host_count": len(other),
+        "other_source_rows": external_rows - sum(public_domains.values()),
+    }
+
+
 def execute(uid, hosts, operation, urls, confirmed):
     host = select_https(hosts)
     if operation == "verify":
@@ -191,10 +263,28 @@ def execute(uid, hosts, operation, urls, confirmed):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("operation", choices=("audit", "verify", "recrawl"))
+    parser.add_argument("operation", choices=("audit", "verify", "recrawl", "backlinks"))
     parser.add_argument("--url", action="append", default=[])
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args()
+    if args.operation == "backlinks":
+        if args.url or args.execute:
+            parser.error("backlinks is read-only and accepts no options")
+        try:
+            uid, hosts = get_context()
+        except (ApiError, ValueError, AttributeError):
+            print("ERROR: Yandex backlink audit could not read the property context", file=sys.stderr)
+            return 1
+        try:
+            report = backlink_sample(uid, hosts)
+        except (ApiError, ValueError, AttributeError) as exc:
+            # Report only an allowlisted status, never raw provider exception content.
+            status = re.fullmatch(r"Yandex backlink sample unavailable \(HTTP ([1-5][0-9][0-9])\)", str(exc))
+            detail = f" (HTTP {status.group(1)})" if status else ""
+            print("ERROR: Yandex backlink sample unavailable" + detail, file=sys.stderr)
+            return 1
+        print(json.dumps({"yandex_backlink_sample": report}, sort_keys=True))
+        return 0
     try:
         uid, hosts = get_context()
         if args.operation == "audit":
