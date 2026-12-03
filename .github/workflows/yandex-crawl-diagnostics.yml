@@ -20,33 +20,61 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
+          import json
+          import re
+          import time
           import urllib.request
           import xml.etree.ElementTree as ET
+          from concurrent.futures import ThreadPoolExecutor
           from html.parser import HTMLParser
-          from urllib.parse import urljoin, urlparse
+          from pathlib import Path
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import urljoin, urlsplit
 
           base = "https://xn--80aafwvmkbibjcl2m.xn--p1ai"
           homepage = base + "/"
           library = base + "/sudebnaya-praktika-i-obraztsy.html"
           service = base + "/predstavitelstvo-v-sude-moskva.html"
           policy = base + "/privacy-policy.html"
+          navigation = {homepage, library, service, policy}
           bot = "Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)"
           browser = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/135.0 Safari/537.36"
+          # This pre-existing editorial page uses WebPage rather than Article.
+          legacy_editorial = {base + "/poryadok-polzovaniya-kvartiroy.html"}
+          # The award announcement is published separately from this library.
+          standalone_news = {"diplom-pro-bono-300-pravovaya-opora-2026.html"}
+          article_types = {"Article", "BlogPosting", "NewsArticle", "ScholarlyArticle"}
 
-          def fetch(path, ua, text=True):
+          def blocked(value):
+              return bool(re.search(r"(?<![\w-])(?:noindex|none)(?![\w-])", value, re.I))
+
+          def fetch(path, ua):
               req = urllib.request.Request(base + path, headers={
                   "User-Agent": ua, "Cache-Control": "no-cache"})
-              with urllib.request.urlopen(req, timeout=35) as response:
-                  url = response.geturl()
-                  status = response.status
-                  xrobots = response.headers.get("X-Robots-Tag", "")
-                  data = response.read()
-                  final = urlparse(url)
-                  if status != 200 or final.scheme != "https" or final.netloc != urlparse(base).netloc:
-                      raise RuntimeError(f"Unexpected response: {path}, {status}, final={url}")
-                  if "noindex" in xrobots.lower() or "none" in xrobots.lower():
-                      raise RuntimeError(f"Blocked X-Robots-Tag on {path}: {xrobots}")
-                  return data.decode("utf-8") if text else data
+              for attempt in range(2):
+                  try:
+                      with urllib.request.urlopen(req, timeout=15) as response:
+                          if response.status != 200 or response.geturl() != base + path:
+                              raise RuntimeError(f"Unexpected response: {path}, {response.status}, final={response.geturl()}")
+                          if blocked(response.headers.get("X-Robots-Tag", "")):
+                              raise RuntimeError(f"Blocked X-Robots-Tag on {path}")
+                          return response.read().decode("utf-8")
+                  except HTTPError as exc:
+                      if attempt or exc.code not in {429, 500, 502, 503, 504}:
+                          raise RuntimeError(f"{path}: HTTP {exc.code}") from exc
+                  except (TimeoutError, URLError) as exc:
+                      if attempt:
+                          raise RuntimeError(f"{path}: connection failed: {exc}") from exc
+                  time.sleep(2)
+
+          def schema_types(node):
+              if isinstance(node, dict):
+                  types = node.get("@type", [])
+                  yield from ([types] if isinstance(types, str) else types if isinstance(types, list) else [])
+                  yield from schema_types(node.get("@graph"))
+              elif isinstance(node, list):
+                  for item in node:
+                      yield from schema_types(item)
 
           class MetaCheck(HTMLParser):
               def __init__(self):
@@ -56,50 +84,125 @@ jobs:
                   self.h1 = 0
                   self.links = set()
                   self.cards = []
+                  self.is_article = False
+                  self.jsonld = None
+
               def handle_starttag(self, tag, attrs):
                   a = dict(attrs)
-                  if tag == "meta" and a.get("name", "").lower() in ("robots", "yandex", "yandexbot") and "noindex" in a.get("content", "").lower():
-                      self.noindex = True
-                  if tag == "link" and "canonical" in a.get("rel", "").lower().split():
-                      self.canonical.append(a.get("href", ""))
+                  if tag == "meta" and (a.get("name") or "").lower() in ("robots", "yandex", "yandexbot"):
+                      self.noindex = self.noindex or blocked(a.get("content") or "")
+                  if tag == "link" and "canonical" in (a.get("rel") or "").lower().split():
+                      self.canonical.append(a.get("href"))
                   if tag == "h1":
                       self.h1 += 1
+                  if tag == "script" and (a.get("type") or "").lower() == "application/ld+json":
+                      self.jsonld = []
                   if tag == "a" and a.get("href"):
-                      target = urlparse(urljoin(homepage, a["href"]))._replace(query="", fragment="").geturl()
+                      target = urlsplit(urljoin(homepage, a["href"]))._replace(query="", fragment="").geturl()
                       self.links.add(target)
                       if "legal-article" in (a.get("class") or "").split():
                           self.cards.append(target)
 
-          robots = fetch("/robots.txt", bot)
-          if "Disallow: /" in robots or base + "/sitemap.xml" not in robots:
-              raise RuntimeError("Robots must allow crawling and announce sitemap")
-          xml = fetch("/sitemap.xml", bot)
-          live_urls = [el.text.strip() for el in ET.fromstring(xml).iter()
-                       if el.tag.endswith("loc") and el.text]
-          navigation_pages = {homepage, library, service, policy}
-          if len(live_urls) != len(set(live_urls)) or not navigation_pages.issubset(live_urls):
-              raise RuntimeError("Published sitemap has duplicates or lacks a required page")
-          print(f"ROBOTS & SITEMAP PASS: {len(live_urls)} URLs, HTTPS, YandexBot user agent", flush=True)
+              def handle_data(self, data):
+                  if self.jsonld is not None:
+                      self.jsonld.append(data)
 
-          article_urls = set(live_urls) - navigation_pages
-          for url in live_urls:
-              parsed = urlparse(url)
-              if parsed.scheme != "https" or parsed.netloc != urlparse(base).netloc:
-                  raise RuntimeError("External or unsecure sitemap URL: " + url)
-              path = parsed.path or "/"
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.jsonld is not None:
+                      try:
+                          self.is_article |= any(t in article_types
+                                                 for t in schema_types(json.loads("".join(self.jsonld)))
+                                                 if isinstance(t, str))
+                      except ValueError:
+                          pass
+                      finally:
+                          self.jsonld = None
+
+          def inspect(page):
+              result = MetaCheck()
+              result.feed(page)
+              result.close()
+              return result
+
+          def sitemap_urls(xml):
+              namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+              return [(loc.text or "").strip() for loc in ET.fromstring(xml).findall(
+                      f"{namespace}url/{namespace}loc")]
+
+          def valid_sitemap(urls, required, label):
+              if len(urls) != len(set(urls)) or not required.issubset(urls):
+                  raise RuntimeError(f"{label} sitemap has duplicates or lacks required URLs: {sorted(required - set(urls))}")
+              for url in urls:
+                  parsed = urlsplit(url)
+                  if parsed.scheme != "https" or parsed.netloc != urlsplit(base).netloc or parsed.query or parsed.fragment:
+                      raise RuntimeError(f"{label} sitemap contains a noncanonical-origin URL: {url}")
+
+          def validate_robots(robots):
+              # Parse directives rather than rejecting unrelated rules such as
+              # "Disallow: /internal/" or commented-out example rules.
+              rules = [line.partition("#")[0].partition(":") for line in robots.splitlines()]
+              disallow = {value.strip() for key, colon, value in rules
+                          if colon and key.strip().lower() == "disallow"}
+              announced = {value.strip() for key, colon, value in rules
+                           if colon and key.strip().lower() == "sitemap"}
+              if disallow & {"/", "/*", "/$", "/*$"} or base + "/sitemap.xml" not in announced:
+                  raise RuntimeError("Robots must allow crawling the homepage and announce the canonical sitemap")
+
+          def validate_cards(cards, expected, label):
+              actual = set(cards)
+              if actual != expected or len(cards) != len(actual):
+                  raise RuntimeError(f"{label} library cards: missing={sorted(expected - actual)}, "
+                                     f"unexpected={sorted(actual - expected)}, duplicates={len(cards) - len(actual)}")
+
+          # Editorial scope is defined independently from the catalog and live
+          # sitemap. Court landing pages reuse Article markup, but belong to
+          # their own directories/links, not the editorial library.
+          sources = (f for f in Path(".").glob("*.html")
+                     if f.name not in standalone_news and not f.name.startswith(("sud-mo-", "sud-msk-")))
+          expected = legacy_editorial | {base + "/" + f.name for f in sources
+                                        if inspect(f.read_text(encoding="utf-8")).is_article}
+          source_urls = sitemap_urls(Path("sitemap.xml").read_text(encoding="utf-8"))
+          source_library = inspect(Path(library.rsplit("/", 1)[1]).read_text(encoding="utf-8"))
+          validate_cards(source_library.cards, expected, "Source")
+          valid_sitemap(source_urls, navigation | expected, "Source")
+
+          validate_robots(fetch("/robots.txt", bot))
+          live_urls = sitemap_urls(fetch("/sitemap.xml", bot))
+          valid_sitemap(live_urls, navigation | expected, "Published")
+          print(f"ROBOTS & SITEMAP PASS: {len(live_urls)} published URLs, canonical HTTPS origin", flush=True)
+
+          # Check all editorial cards, not the ~366 sitemap URLs. Also check
+          # the key navigation pages, one court URL, and a single translation
+          # per language of the first listed editorial card.
+          first_path = urlsplit(next(card for card in source_library.cards if card not in legacy_editorial)).path
+          samples = {base + "/" + lang + first_path for lang in ("en", "zh", "ar")}
+          court_samples = sorted(u for u in source_urls if urlsplit(u).path.startswith(("/sud-mo-", "/sud-msk-")))
+          if court_samples:
+              samples.add(court_samples[0])
+          valid_sitemap(live_urls, samples, "Published")
+          targets = navigation | expected | samples
+
+          def check(url):
+              path = urlsplit(url).path or "/"
               page = fetch(path, bot)
-              p = MetaCheck()
-              p.feed(page)
+              p = inspect(page)
               if p.noindex or p.h1 != 1 or p.canonical != [url]:
-                  raise RuntimeError(f"YandexBot page problem {url}: noindex={p.noindex}, h1={p.h1}, canonicals={p.canonical}")
+                  raise RuntimeError(f"{url}: noindex={p.noindex}, h1={p.h1}, canonicals={p.canonical}")
+              if url in expected - legacy_editorial and not p.is_article:
+                  raise RuntimeError(f"{url}: published editorial page has no Article JSON-LD")
               if url == homepage and (p.cards or not {library, service}.issubset(p.links)):
                   raise RuntimeError("Homepage must link to the library and court service without article cards")
-              if url == library and (set(p.cards) != article_urls or len(p.cards) != len(article_urls)):
-                  raise RuntimeError("Library article cards differ from the published sitemap")
+              if url == library:
+                  validate_cards(p.cards, expected, "Published")
               if url in (homepage, service):
                   other = fetch(path, browser)
                   if not ("Судеб" in page and "Судеб" in other):
-                      raise RuntimeError("Significant content unavailable to visitor or Yandex UA: " + path)
-              print("YANDEX-UA PASS:", url, "HTTP 200, one H1, canonical, indexable", flush=True)
-          print(f"RESULT: {len(live_urls)} pages fetched with YandexBot User-Agent, {len(article_urls)} article cards verified in the library.", flush=True)
+                      raise RuntimeError(f"{url}: significant content unavailable to visitor or Yandex UA")
+              return f"YANDEX-UA PASS: {url}, HTTP 200, one H1, canonical, indexable"
+
+          with ThreadPoolExecutor(max_workers=5) as pool:
+              for result in pool.map(check, sorted(targets)):
+                  print(result, flush=True)
+          print(f"RESULT: {len(targets)} live pages fetched with YandexBot User-Agent; "
+                f"all {len(expected)} article cards verified; {len(live_urls)} sitemap URLs checked structurally.", flush=True)
           PY
