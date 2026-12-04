@@ -8,6 +8,10 @@
 
 Материалы о российском праве публикуются на русском языке и переводятся на английский, китайский и арабский языки.
 
+### Посвящение
+
+[Памяти Саламудина Джаруфовича Рустамова](https://xn--80aafwvmkbibjcl2m.xn--p1ai/pamyati-salamudina-rustamova.html) — биография геофизика и объяснение, почему материалы и инструменты сайта доступны бесплатно.
+
 ### Профессиональные сведения об авторе
 
 В [официальных результатах PRO Bono 300 за 2026 год](https://probono-300.ru/rezultaty-rejtinga-2026/) Фатима Саламудиновна Рустамова указана в номинации «Правовая опора». На сайте можно посмотреть [диплом рейтинга](https://xn--80aafwvmkbibjcl2m.xn--p1ai/diplom-pro-bono-300-pravovaya-opora-2026.html) и [документы о юридическом образовании](https://xn--80aafwvmkbibjcl2m.xn--p1ai/o-yuriste-fatima-rustamova.html#education-and-membership-credentials).
