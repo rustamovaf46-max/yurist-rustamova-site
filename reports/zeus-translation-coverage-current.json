@@ -5,11 +5,21 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 54,
-  "pages_expected": 216,
-  "language_sets_suspected_incomplete": 40,
+  "russian_originals": 55,
+  "pages_expected": 220,
+  "language_sets_suspected_incomplete": 41,
   "individual_translations_suspected_incomplete": 64,
   "debt": [
+    {
+      "original": "nasledstvennaya-transmissiya-naslednik-umer.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.286,
+          "text_characters": 3054
+        }
+      }
+    },
     {
       "original": "obespechenie-dokazatelstv-do-suda-notarius-gpk.html",
       "suspect_languages": {
@@ -75,8 +85,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.263,
-          "text_characters": 1887
+          "length_ratio": 0.286,
+          "text_characters": 2045
         }
       }
     },
@@ -178,20 +188,15 @@
     {
       "original": "samovolnaya-rekonstruktsiya-chastnogo-doma-cherez-sud.html",
       "suspect_languages": {
-        "en": {
-          "exists": true,
-          "length_ratio": 0.555,
-          "text_characters": 15476
-        },
         "zh": {
           "exists": true,
-          "length_ratio": 0.217,
-          "text_characters": 6047
+          "length_ratio": 0.225,
+          "text_characters": 6265
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.395,
-          "text_characters": 11020
+          "length_ratio": 0.441,
+          "text_characters": 12300
         }
       }
     },
@@ -400,18 +405,18 @@
       "suspect_languages": {
         "en": {
           "exists": true,
-          "length_ratio": 0.403,
-          "text_characters": 7848
+          "length_ratio": 0.461,
+          "text_characters": 8973
         },
         "zh": {
           "exists": true,
-          "length_ratio": 0.132,
-          "text_characters": 2561
+          "length_ratio": 0.148,
+          "text_characters": 2878
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.302,
-          "text_characters": 5870
+          "length_ratio": 0.346,
+          "text_characters": 6739
         }
       }
     },
@@ -460,18 +465,18 @@
       "suspect_languages": {
         "en": {
           "exists": true,
-          "length_ratio": 0.583,
-          "text_characters": 8425
+          "length_ratio": 0.596,
+          "text_characters": 8613
         },
         "zh": {
           "exists": true,
-          "length_ratio": 0.176,
-          "text_characters": 2542
+          "length_ratio": 0.181,
+          "text_characters": 2609
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.431,
-          "text_characters": 6228
+          "length_ratio": 0.441,
+          "text_characters": 6374
         }
       }
     },
@@ -490,8 +495,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.276,
-          "text_characters": 3062
+          "length_ratio": 0.275,
+          "text_characters": 3825
         }
       }
     },
@@ -532,6 +537,38 @@
     }
   ],
   "page_details": [
+    {
+      "original": "nasledstvennaya-transmissiya-naslednik-umer.html",
+      "ru_text_characters": 10669,
+      "published": "2026-12-04",
+      "modified": "2026-12-04",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 9837,
+          "length_ratio_vs_ru": 0.922,
+          "suspected_incomplete": false,
+          "published": "2026-12-04",
+          "modified": "2026-12-04"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 3054,
+          "length_ratio_vs_ru": 0.286,
+          "suspected_incomplete": true,
+          "published": "2026-12-04",
+          "modified": "2026-12-04"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 7413,
+          "length_ratio_vs_ru": 0.695,
+          "suspected_incomplete": false,
+          "published": "2026-12-04",
+          "modified": "2026-12-04"
+        }
+      }
+    },
     {
       "original": "obespechenie-dokazatelstv-do-suda-notarius-gpk.html",
       "ru_text_characters": 7623,
@@ -796,27 +833,27 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 5730,
-          "length_ratio_vs_ru": 0.8,
+          "text_characters": 6332,
+          "length_ratio_vs_ru": 0.884,
           "suspected_incomplete": false,
           "published": "2026-11-29",
-          "modified": "2026-11-29"
+          "modified": "2026-12-04"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1887,
-          "length_ratio_vs_ru": 0.263,
+          "text_characters": 2045,
+          "length_ratio_vs_ru": 0.286,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-11-29"
+          "modified": "2026-12-04"
         },
         "ar": {
           "exists": true,
-          "text_characters": 4627,
-          "length_ratio_vs_ru": 0.646,
+          "text_characters": 5079,
+          "length_ratio_vs_ru": 0.709,
           "suspected_incomplete": false,
           "published": "2026-11-29",
-          "modified": "2026-11-29"
+          "modified": "2026-12-04"
         }
       }
     },
@@ -1436,27 +1473,27 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 15476,
-          "length_ratio_vs_ru": 0.555,
-          "suspected_incomplete": true,
+          "text_characters": 16940,
+          "length_ratio_vs_ru": 0.607,
+          "suspected_incomplete": false,
           "published": "2026-11-11",
-          "modified": "2026-12-01"
+          "modified": "2026-12-04"
         },
         "zh": {
           "exists": true,
-          "text_characters": 6047,
-          "length_ratio_vs_ru": 0.217,
+          "text_characters": 6265,
+          "length_ratio_vs_ru": 0.225,
           "suspected_incomplete": true,
           "published": "2026-11-11",
-          "modified": "2026-12-01"
+          "modified": "2026-12-04"
         },
         "ar": {
           "exists": true,
-          "text_characters": 11020,
-          "length_ratio_vs_ru": 0.395,
+          "text_characters": 12300,
+          "length_ratio_vs_ru": 0.441,
           "suspected_incomplete": true,
           "published": "2026-11-11",
-          "modified": "2026-12-01"
+          "modified": "2026-12-04"
         }
       }
     },
@@ -1948,27 +1985,27 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 7848,
-          "length_ratio_vs_ru": 0.403,
+          "text_characters": 8973,
+          "length_ratio_vs_ru": 0.461,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-11-29"
+          "modified": "2026-12-04"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2561,
-          "length_ratio_vs_ru": 0.132,
+          "text_characters": 2878,
+          "length_ratio_vs_ru": 0.148,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-11-29"
+          "modified": "2026-12-04"
         },
         "ar": {
           "exists": true,
-          "text_characters": 5870,
-          "length_ratio_vs_ru": 0.302,
+          "text_characters": 6739,
+          "length_ratio_vs_ru": 0.346,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-11-29"
+          "modified": "2026-12-04"
         }
       }
     },
@@ -2044,27 +2081,27 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 8425,
-          "length_ratio_vs_ru": 0.583,
+          "text_characters": 8613,
+          "length_ratio_vs_ru": 0.596,
           "suspected_incomplete": true,
           "published": "2026-11-28",
-          "modified": "2026-11-28"
+          "modified": "2026-12-04"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2542,
-          "length_ratio_vs_ru": 0.176,
+          "text_characters": 2609,
+          "length_ratio_vs_ru": 0.181,
           "suspected_incomplete": true,
           "published": "2026-11-28",
-          "modified": "2026-11-28"
+          "modified": "2026-12-04"
         },
         "ar": {
           "exists": true,
-          "text_characters": 6228,
-          "length_ratio_vs_ru": 0.431,
+          "text_characters": 6374,
+          "length_ratio_vs_ru": 0.441,
           "suspected_incomplete": true,
           "published": "2026-11-28",
-          "modified": "2026-11-28"
+          "modified": "2026-12-04"
         }
       }
     },
@@ -2102,13 +2139,13 @@
     },
     {
       "original": "poryadok-polzovaniya-kvartiroy.html",
-      "ru_text_characters": 11078,
+      "ru_text_characters": 13885,
       "published": "2026-10-11",
-      "modified": "2026-11-24",
+      "modified": "2026-12-04",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 10189,
+          "text_characters": 12777,
           "length_ratio_vs_ru": 0.92,
           "suspected_incomplete": false,
           "published": null,
@@ -2116,16 +2153,16 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 3062,
-          "length_ratio_vs_ru": 0.276,
+          "text_characters": 3825,
+          "length_ratio_vs_ru": 0.275,
           "suspected_incomplete": true,
           "published": null,
           "modified": null
         },
         "ar": {
           "exists": true,
-          "text_characters": 8038,
-          "length_ratio_vs_ru": 0.726,
+          "text_characters": 10122,
+          "length_ratio_vs_ru": 0.729,
           "suspected_incomplete": false,
           "published": null,
           "modified": null
