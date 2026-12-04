@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PHOTOS = re.compile(r'<img src="(/assets/pro-bono-300-ceremony/[^"]+\.webp)" width="1024" height="1536" loading="lazy" decoding="async" alt="([^"]+)">')
+PHOTOS = re.compile(r'<img src="(/assets/pro-bono-300-ceremony-[^"]+\.webp)" width="1024" height="1536" loading="lazy" decoding="async" alt="([^"]+)">')
 SLUG = "diplom-pro-bono-300-pravovaya-opora-2026.html"
 
 
