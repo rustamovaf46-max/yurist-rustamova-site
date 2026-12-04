@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Python and headless browser
         run: |
           python -m pip install --upgrade playwright
@@ -226,7 +226,7 @@ jobs:
           PY
       - name: Mobile screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: price-responsive-screenshots
           path: |
