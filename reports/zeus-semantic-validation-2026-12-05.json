@@ -1,0 +1,28 @@
+{
+  "sitemap_urls": 395,
+  "baseline_queries": 538,
+  "baseline_urls": 218,
+  "covered_urls": 395,
+  "unique_queries": 907,
+  "measured_queries": 14,
+  "measured_observations": 19,
+  "court_reference_queries_added": 2,
+  "queries_by_language": {
+    "ru": 475,
+    "en": 144,
+    "zh": 144,
+    "ar": 144
+  },
+  "urls_by_language": {
+    "ar": 72,
+    "en": 72,
+    "ru": 179,
+    "zh": 72
+  },
+  "utility_urls": [
+    "https://xn--80aafwvmkbibjcl2m.xn--p1ai/analytics-consent.html",
+    "https://xn--80aafwvmkbibjcl2m.xn--p1ai/privacy-policy.html"
+  ],
+  "promotion_urls": 393,
+  "unmapped_or_duplicate": 0
+}
