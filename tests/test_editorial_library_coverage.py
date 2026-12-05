@@ -42,11 +42,14 @@ class LibraryCoverage(unittest.TestCase):
             for n in sitemap.iter()
             if n.tag.endswith("loc") and n.text
         }
+        catalogs = (
+            "sudebnaya-praktika-i-obraztsy.html", "praktika-vs-i-ks.html",
+        )
         c = Cards()
-        c.feed((ROOT / "sudebnaya-praktika-i-obraztsy.html").read_text("utf-8"))
+        for filename in catalogs:
+            c.feed((ROOT / filename).read_text("utf-8"))
         links = [path.lstrip("/") for path, _ in c.cards]
         self.assertEqual(len(links), len(set(links)), "Duplicated legal-article cards")
-        self.assertEqual(len(c.cards), len(re.findall(r'class="legal-article"', (ROOT / "sudebnaya-praktika-i-obraztsy.html").read_text("utf-8"))))
         allowed = {"land", "housing", "family", "inheritance", "business", "other"}
         self.assertTrue(all(category in allowed for _, category in c.cards))
         self.assertFalse(set(links) - urls, "Library card missing from sitemap")

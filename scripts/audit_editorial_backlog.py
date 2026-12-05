@@ -105,8 +105,9 @@ def rewrite_days(path, since):
     return sorted(days)
 
 def collect(today):
-    catalog_html = (ROOT / "sudebnaya-praktika-i-obraztsy.html").read_text(encoding="utf-8")
-    a = Anchors(); a.feed(catalog_html)
+    a = Anchors()
+    for catalog in ("sudebnaya-praktika-i-obraztsy.html", "praktika-vs-i-ks.html"):
+        a.feed((ROOT / catalog).read_text(encoding="utf-8"))
     listed = [urlparse(u).path.lstrip("/") for u in a.article_urls]
     names = sorted(set(p for p in listed if p.endswith(".html") and "/" not in p))
     indexed = {urlparse(x.text.strip()).path.lstrip("/") for x in
