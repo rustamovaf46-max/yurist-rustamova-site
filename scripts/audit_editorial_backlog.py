@@ -67,6 +67,14 @@ def git(*args):
     p = subprocess.run(["git", *args], cwd=ROOT, text=True, capture_output=True)
     return p.stdout if p.returncode == 0 else ""
 
+def require_complete_history():
+    state = git("rev-parse", "--is-shallow-repository").strip()
+    if state != "false":
+        raise RuntimeError(
+            "Cannot count editorial dates without complete Git history. "
+            "Use checkout fetch-depth: 0 or run git fetch --unshallow."
+        )
+
 def when(s):
     try:
         return datetime.fromisoformat(s.strip()).astimezone(MOSCOW).date()
@@ -105,6 +113,7 @@ def rewrite_days(path, since):
     return sorted(days)
 
 def collect(today):
+    require_complete_history()
     a = Anchors()
     for catalog in ("sudebnaya-praktika-i-obraztsy.html", "praktika-vs-i-ks.html"):
         a.feed((ROOT / catalog).read_text(encoding="utf-8"))
@@ -193,7 +202,10 @@ if __name__ == "__main__":
     p.add_argument("--out", default="editorial-backlog.json")
     args = p.parse_args()
     today = datetime.now(MOSCOW).date()
-    report = collect(today)
+    try:
+        report = collect(today)
+    except RuntimeError as error:
+        p.exit(2, f"{error}\n")
     Path(args.out).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8")
     concise = {k:v for k,v in report.items() if k not in
