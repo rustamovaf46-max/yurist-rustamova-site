@@ -3,15 +3,16 @@
   "baseline_queries": 538,
   "baseline_urls": 218,
   "covered_urls": 395,
-  "unique_queries": 907,
+  "unique_queries": 979,
   "measured_queries": 14,
   "measured_observations": 19,
   "court_reference_queries_added": 2,
+  "service_queries_added": 72,
   "queries_by_language": {
-    "ru": 475,
-    "en": 144,
-    "zh": 144,
-    "ar": 144
+    "ru": 493,
+    "en": 162,
+    "zh": 162,
+    "ar": 162
   },
   "urls_by_language": {
     "ar": 72,

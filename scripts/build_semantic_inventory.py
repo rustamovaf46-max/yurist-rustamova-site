@@ -110,6 +110,17 @@ def main():
     )
     for q, slug in observed:
         rows.append(row(q,'ru','Московская область','Найти данные конкретного суда','Справочник судов','P3',BASE+'/'+slug,'Редакционный справочный вариант по точному названию суда','Данные о частотности не публикуются'))
+    service_file=a.repo/'reports'/f'zeus-semantic-service-intents-{DATE}.tsv'
+    n_service_queries=0
+    if service_file.is_file():
+        with service_file.open(encoding='utf-8',newline='') as f:
+            for x in csv.DictReader(f,delimiter='\t'):
+                for lang in ('ru','en','zh','ar'):
+                    prefix='' if lang=='ru' else '/'+lang
+                    u=BASE+prefix+'/'+x['slug']+'.html'
+                    if u not in sitemap: raise SystemExit('missing service target: '+u)
+                    rows.append(row(x[lang],lang,'Москва / МО',x['intent'],'Услуги: '+x['slug'],'P1',u,'Редакционный вариант по подтверждённому сценарию услуги','Частотность отдельно не измерена'))
+                    n_service_queries+=1
     targets=set()
     queries={}
     types={}
@@ -132,7 +143,7 @@ def main():
         w=csv.DictWriter(f,fieldnames=COLUMNS,lineterminator='\n'); w.writeheader(); w.writerows(rows)
     stats={
       'sitemap_urls':len(sitemap), 'baseline_queries':len(baseline), 'baseline_urls':len(set(x['Основная страница'] for x in baseline)),
-      'covered_urls':len(targets), 'unique_queries':len(queries), 'measured_queries':len(measured), 'measured_observations':len(evidence), 'court_reference_queries_added':len(observed), 'queries_by_language':dict(collections.Counter(x['Язык'] for x in rows)),
+      'covered_urls':len(targets), 'unique_queries':len(queries), 'measured_queries':len(measured), 'measured_observations':len(evidence), 'court_reference_queries_added':len(observed), 'service_queries_added':n_service_queries, 'queries_by_language':dict(collections.Counter(x['Язык'] for x in rows)),
       'urls_by_language': dict(sorted(collections.Counter(language(x) for x in targets).items())),
       'utility_urls':sorted(u for u,t in types.items() if not t.startswith('Поисковый')),
       'promotion_urls':sum(1 for t in types.values() if t.startswith('Поисковый')), 'unmapped_or_duplicate':0
