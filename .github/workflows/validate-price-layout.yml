@@ -195,10 +195,15 @@ jobs:
                       basename = filename.rsplit("/", 1)[-1]
                       is_catalog = basename == "sudebnaya-praktika-i-obraztsy.html"
                       is_geography = basename in ("sudebnyy-yurist-goroda-moskovskoy-oblasti.html", "sudebnyy-yurist-moskva-stantsii-metro.html")
-                      is_compact = is_translation or page.locator(".hero").count() == 0
+                      # The memorial uses its hero for its subject, not a services CTA.
+                      is_memorial = filename == "pamyati-salamudina-rustamova.html"
+                      is_compact = is_translation or is_memorial or page.locator(".hero").count() == 0
                       required_contacts = 1 if is_compact else (2 if is_catalog or is_geography else 3)
                       assert max_links.count() >= required_contacts and all(href == max_url for href in max_links.evaluate_all("links => links.map(a => a.href)")), filename
-                      if is_translation:
+                      if is_memorial:
+                          assert page.locator("footer a").filter(has_text="MAX").is_visible(), filename + ": footer MAX"
+                          assert page.locator('footer a[href="tel:+79099282398"]').is_visible(), filename + ": footer telephone"
+                      elif is_translation:
                           # Translations use a compact article template: verify the live
                           # contacts, H1 and overflow, without Russian catalog controls.
                           pass
