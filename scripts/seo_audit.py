@@ -17,7 +17,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://xn--80aafwvmkbibjcl2m.xn--p1ai/"
 HOST = urlparse(SITE).hostname
-EXCLUDED = {"analytics-consent.html", "googled3be2855f213bfb7.html",
+EXCLUDED = {"googled3be2855f213bfb7.html",
             "yandex_f716343b29761cf2.html"}
 
 class Scan(HTMLParser):
