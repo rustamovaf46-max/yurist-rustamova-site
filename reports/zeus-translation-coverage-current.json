@@ -15,8 +15,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.224,
-          "text_characters": 1619
+          "length_ratio": 0.229,
+          "text_characters": 1693
         }
       }
     },
@@ -75,8 +75,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.269,
-          "text_characters": 3296
+          "length_ratio": 0.273,
+          "text_characters": 3415
         }
       }
     },
@@ -496,30 +496,30 @@
     },
     {
       "original": "advokatskaya-monopoliya-predlozheniya-rustamovoy.html",
-      "ru_text_characters": 7221,
+      "ru_text_characters": 7397,
       "published": "2026-12-05",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 5527,
-          "length_ratio_vs_ru": 0.765,
+          "text_characters": 5717,
+          "length_ratio_vs_ru": 0.773,
           "suspected_incomplete": false,
           "published": "2026-12-05",
           "modified": "2026-12-05"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1619,
-          "length_ratio_vs_ru": 0.224,
+          "text_characters": 1693,
+          "length_ratio_vs_ru": 0.229,
           "suspected_incomplete": true,
           "published": "2026-12-05",
           "modified": "2026-12-05"
         },
         "ar": {
           "exists": true,
-          "text_characters": 4000,
-          "length_ratio_vs_ru": 0.554,
+          "text_characters": 4165,
+          "length_ratio_vs_ru": 0.563,
           "suspected_incomplete": false,
           "published": "2026-12-05",
           "modified": "2026-12-05"
@@ -720,30 +720,30 @@
     },
     {
       "original": "kompensatsiya-zouit-ogranichenie-zemelnogo-uchastka-2026.html",
-      "ru_text_characters": 12245,
+      "ru_text_characters": 12523,
       "published": "2026-12-01",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 10521,
-          "length_ratio_vs_ru": 0.859,
+          "text_characters": 10826,
+          "length_ratio_vs_ru": 0.864,
           "suspected_incomplete": false,
           "published": "2026-12-01",
           "modified": "2026-12-05"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3296,
-          "length_ratio_vs_ru": 0.269,
+          "text_characters": 3415,
+          "length_ratio_vs_ru": 0.273,
           "suspected_incomplete": true,
           "published": "2026-12-01",
           "modified": "2026-12-05"
         },
         "ar": {
           "exists": true,
-          "text_characters": 8608,
-          "length_ratio_vs_ru": 0.703,
+          "text_characters": 8880,
+          "length_ratio_vs_ru": 0.709,
           "suspected_incomplete": false,
           "published": "2026-12-01",
           "modified": "2026-12-05"
