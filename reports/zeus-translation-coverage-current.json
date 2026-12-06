@@ -5,8 +5,8 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 50,
-  "pages_expected": 200,
+  "russian_originals": 51,
+  "pages_expected": 204,
   "language_sets_suspected_incomplete": 38,
   "individual_translations_suspected_incomplete": 52,
   "debt": [
@@ -105,7 +105,7 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.289,
+          "length_ratio": 0.284,
           "text_characters": 2997
         }
       }
@@ -310,18 +310,18 @@
       "suspect_languages": {
         "en": {
           "exists": true,
-          "length_ratio": 0.515,
-          "text_characters": 9801
+          "length_ratio": 0.568,
+          "text_characters": 12049
         },
         "zh": {
           "exists": true,
-          "length_ratio": 0.177,
-          "text_characters": 3363
+          "length_ratio": 0.19,
+          "text_characters": 4037
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.403,
-          "text_characters": 7676
+          "length_ratio": 0.446,
+          "text_characters": 9467
         }
       }
     },
@@ -462,6 +462,38 @@
     }
   ],
   "page_details": [
+    {
+      "original": "obzhalovanie-otkaza-notariusa-nasledstvo.html",
+      "ru_text_characters": 8666,
+      "published": "2026-12-06",
+      "modified": "2026-12-06",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 8774,
+          "length_ratio_vs_ru": 1.012,
+          "suspected_incomplete": false,
+          "published": "2026-12-06",
+          "modified": "2026-12-06"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 2693,
+          "length_ratio_vs_ru": 0.311,
+          "suspected_incomplete": false,
+          "published": "2026-12-06",
+          "modified": "2026-12-06"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 6542,
+          "length_ratio_vs_ru": 0.755,
+          "suspected_incomplete": false,
+          "published": "2026-12-06",
+          "modified": "2026-12-06"
+        }
+      }
+    },
     {
       "original": "advokatskaya-monopoliya-predlozheniya-rustamovoy.html",
       "ru_text_characters": 7221,
@@ -944,14 +976,14 @@
     },
     {
       "original": "elektronnye-dokazatelstva-perepiska-v-sude-2026.html",
-      "ru_text_characters": 10368,
+      "ru_text_characters": 10547,
       "published": "2026-11-23",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 9697,
-          "length_ratio_vs_ru": 0.935,
+          "length_ratio_vs_ru": 0.919,
           "suspected_incomplete": false,
           "published": "2026-11-23",
           "modified": "2026-12-05"
@@ -959,7 +991,7 @@
         "zh": {
           "exists": true,
           "text_characters": 2997,
-          "length_ratio_vs_ru": 0.289,
+          "length_ratio_vs_ru": 0.284,
           "suspected_incomplete": true,
           "published": "2026-11-23",
           "modified": "2026-12-05"
@@ -967,7 +999,7 @@
         "ar": {
           "exists": true,
           "text_characters": 7700,
-          "length_ratio_vs_ru": 0.743,
+          "length_ratio_vs_ru": 0.73,
           "suspected_incomplete": false,
           "published": "2026-11-23",
           "modified": "2026-12-05"
@@ -1680,33 +1712,33 @@
     },
     {
       "original": "vyselenie-byvshego-supruga-iz-kvartiry.html",
-      "ru_text_characters": 19027,
+      "ru_text_characters": 21207,
       "published": "2026-10-22",
-      "modified": "2026-11-23",
+      "modified": "2026-12-06",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 9801,
-          "length_ratio_vs_ru": 0.515,
+          "text_characters": 12049,
+          "length_ratio_vs_ru": 0.568,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-05"
+          "modified": "2026-12-06"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3363,
-          "length_ratio_vs_ru": 0.177,
+          "text_characters": 4037,
+          "length_ratio_vs_ru": 0.19,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-05"
+          "modified": "2026-12-06"
         },
         "ar": {
           "exists": true,
-          "text_characters": 7676,
-          "length_ratio_vs_ru": 0.403,
+          "text_characters": 9467,
+          "length_ratio_vs_ru": 0.446,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-05"
+          "modified": "2026-12-06"
         }
       }
     },
