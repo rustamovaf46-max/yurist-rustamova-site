@@ -25,8 +25,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.287,
-          "text_characters": 3114
+          "length_ratio": 0.289,
+          "text_characters": 3261
         }
       }
     },
@@ -245,7 +245,7 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.225,
+          "length_ratio": 0.223,
           "text_characters": 3672
         }
       }
@@ -496,30 +496,30 @@
     },
     {
       "original": "nasledstvennaya-transmissiya-naslednik-umer.html",
-      "ru_text_characters": 10839,
+      "ru_text_characters": 11299,
       "published": "2026-12-04",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 10060,
-          "length_ratio_vs_ru": 0.928,
+          "text_characters": 10514,
+          "length_ratio_vs_ru": 0.931,
           "suspected_incomplete": false,
           "published": "2026-12-04",
           "modified": "2026-12-05"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3114,
-          "length_ratio_vs_ru": 0.287,
+          "text_characters": 3261,
+          "length_ratio_vs_ru": 0.289,
           "suspected_incomplete": true,
           "published": "2026-12-04",
           "modified": "2026-12-05"
         },
         "ar": {
           "exists": true,
-          "text_characters": 7592,
-          "length_ratio_vs_ru": 0.7,
+          "text_characters": 7994,
+          "length_ratio_vs_ru": 0.707,
           "suspected_incomplete": false,
           "published": "2026-12-04",
           "modified": "2026-12-05"
@@ -1488,14 +1488,14 @@
     },
     {
       "original": "vzyskanie-dolga-po-dogovoru-postavki.html",
-      "ru_text_characters": 16289,
+      "ru_text_characters": 16445,
       "published": "2026-10-29",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 12265,
-          "length_ratio_vs_ru": 0.753,
+          "length_ratio_vs_ru": 0.746,
           "suspected_incomplete": false,
           "published": "2026-11-29",
           "modified": "2026-12-05"
@@ -1503,7 +1503,7 @@
         "zh": {
           "exists": true,
           "text_characters": 3672,
-          "length_ratio_vs_ru": 0.225,
+          "length_ratio_vs_ru": 0.223,
           "suspected_incomplete": true,
           "published": "2026-11-29",
           "modified": "2026-12-05"
@@ -1511,7 +1511,7 @@
         "ar": {
           "exists": true,
           "text_characters": 9532,
-          "length_ratio_vs_ru": 0.585,
+          "length_ratio_vs_ru": 0.58,
           "suspected_incomplete": false,
           "published": "2026-11-29",
           "modified": "2026-12-05"
