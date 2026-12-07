@@ -33,3 +33,8 @@ RewriteRule (^|/)\.env([./]|$) - [F,NC,L]
 RewriteRule \.(sql|sqlite|db|bak|old|swp|swo|log|ini|conf|pem|key|p12|pfx|zip|tar|tgz)$ - [F,NC,L]
 </IfModule>
 # END ZEUS SECURITY
+
+# WebVTT subtitles need an explicit media type.
+<IfModule mod_mime.c>
+AddType text/vtt .vtt
+</IfModule>
