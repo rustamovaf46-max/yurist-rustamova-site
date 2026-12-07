@@ -670,6 +670,7 @@ body{overflow-x:hidden;overflow-x:clip}
 <h2 id="video-title">За каждым делом — <em>человек и его права</em></h2>
 <p>Небольшой фильм о моей работе, подходе к судебной защите и внимании к интересам доверителей.</p>
 <div class="video-meta"><span>30 секунд</span><span>Видео со звуком</span><span>16:9</span></div>
+<details class="video-transcript" style="margin:0 0 1rem"><summary style="cursor:pointer;text-decoration:underline">Прочитать текст с экрана</summary><p>Фатима Рустамова, ваш юрист. В ролике последовательно появляются надписи: защита интересов, анализ документов, правовая стратегия, на стороне закона, внимание к деталям, уверенность, ответственность, профессионализм, сила аргументов, работа на результат, ваш юрист, защита ваших прав, доверие. На финальном кадре: «Ваш юрист. Рустамова. Профессиональный защитник».</p></details>
 <a class="video-link" href="#contacts">Обсудить ваше дело <span aria-hidden="true">↗</span></a>
 </div>
 <div class="video-player-frame">
@@ -754,7 +755,8 @@ body{overflow-x:hidden;overflow-x:clip}
     v.setAttribute('aria-label','Рекламный ролик Фатимы Рустамовой');
     v.poster='assets/video-poster.webp';
     const src=document.createElement('source');src.type='video/mp4';src.src='assets/fatima-promo.mp4';
-    v.appendChild(src);stage.replaceChildren(v);
+    const track=document.createElement('track');track.kind='subtitles';track.srclang='ru';track.label='Русский — текст на экране';track.src='/assets/fatima-promo-screen-ru.vtt';
+    v.append(src,track);stage.replaceChildren(v);
     const playResult=v.play();if(playResult&&typeof playResult.catch==='function'){playResult.catch(()=>{});}
   },{once:true});}
 })();</script>
