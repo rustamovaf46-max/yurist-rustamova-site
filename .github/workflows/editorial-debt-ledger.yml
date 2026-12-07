@@ -24,10 +24,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/audit_editorial_backlog.py --out editorial-backlog.json > editorial-debt-console.json
           python3 - <<'PY'
           import json, os
-          j=json.load(open("editorial-backlog.json",encoding="utf-8"))
+          from datetime import datetime, time, timedelta
+          from pathlib import Path
+          from scripts.audit_editorial_backlog import collect, MOSCOW
+          now = datetime.now(MOSCOW)
+          day = now.date()
+          # Actions can queue a scheduled 21:15 MSK run past midnight.
+          # Count the last due evening, not the next morning's work.
+          if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and now.time() < time(21, 15):
+              day -= timedelta(days=1)
+          j = collect(day)
+          Path("editorial-backlog.json").write_text(
+              json.dumps(j, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          if j["invalid_source_or_sitemap"]:
+              raise SystemExit("ERROR: missing article files or sitemap entries")
           print("ZEUS_LEDGER_SUMMARY", json.dumps({k:j[k] for k in ("as_of_moscow","catalog_unique_articles","new_articles_expected","new_articles_confirmed_in_git","new_articles_source_deficit","rewrites_expected","substantial_rewrite_candidates_in_git","rewrite_source_deficit_lower_bound")}, ensure_ascii=False))
           print("ZEUS_LEDGER_MISSING_NEW_DAYS", ",".join(j["new_article_missing_calendar_days"]))
           print("ZEUS_LEDGER_MISSING_REWRITE_DAYS", ",".join(j["rewrite_absent_calendar_days"]))
@@ -45,7 +57,7 @@ jobs:
               f.write(f"- Translation sets flagged: {len(j['translation_sets_missing_or_abbreviated_by_heuristic'])}\n")
               f.write("\nCredits require live REG.RU verification before they can be called published.\n")
           PY
-      - name: Fail the nightly audit when today's editorial obligations are missing
+      - name: Fail the nightly audit when the due editorial obligations are missing
         if: github.event_name == 'schedule'
         shell: bash
         run: |
@@ -59,9 +71,9 @@ jobs:
           print("ZEUS NIGHTLY", day, "new", new_today, "rewrites", rewrite_today)
           errors = []
           if not new_today:
-              errors.append("No new Russian article source committed today in Moscow time")
+              errors.append("No new Russian article source committed for the due Moscow date")
           if not rewrite_today:
-              errors.append("No substantial existing-article rewrite committed today in Moscow time")
+              errors.append("No substantial existing-article rewrite committed for the due Moscow date")
           # Catch a backlog masked by extra publications on other days.
           if j["new_articles_source_deficit"] > 0:
               errors.append("Cumulative new-article source deficit: " + str(j["new_articles_source_deficit"]))
@@ -71,7 +83,7 @@ jobs:
               print("::error::" + reason)
           if errors:
               raise SystemExit(1)
-          print("PASS: today's new article and substantial rewrite are present in source history.")
+          print("PASS: the due day's new article and substantial rewrite are present in source history.")
           PY
       - name: Store precise date-by-date debt and multilingual gaps
         if: ${{ always() && hashFiles('editorial-backlog.json') != '' }}

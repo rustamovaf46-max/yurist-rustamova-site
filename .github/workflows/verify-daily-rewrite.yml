@@ -25,7 +25,8 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          from datetime import datetime
+          from datetime import datetime, time, timedelta
+          import os
           # Date metadata is insufficient: inspect actual Git body diffs.
           from scripts.audit_editorial_backlog import rewrite_days
           from pathlib import Path
@@ -34,7 +35,12 @@ jobs:
           import re
           import xml.etree.ElementTree as ET
 
-          today = datetime.now(ZoneInfo("Europe/Moscow")).date().isoformat()
+          now = datetime.now(ZoneInfo("Europe/Moscow"))
+          event = os.environ.get("GITHUB_EVENT_NAME")
+          before_window = now.time() < time(17, 25)
+          delayed_schedule = event == "schedule" and before_window
+          checked_day = now.date() - timedelta(days=1) if delayed_schedule else now.date()
+          today = checked_day.isoformat()
           root = ET.parse("sitemap.xml").getroot()
           catalog = Path("sudebnaya-praktika-i-obraztsy.html").read_text(encoding="utf-8")
           article_paths = set(re.findall(
@@ -55,13 +61,22 @@ jobs:
               html = file.read_text(encoding="utf-8")
               published = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"', html)
               modified = re.search(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"', html)
-              if published and modified and published.group(1) < today and modified.group(1) == today:
+              if published and published.group(1) < today and delayed_schedule:
+                  # A later edit may have replaced yesterday's dateModified.
+                  if today in rewrite_days(path, checked_day):
+                      candidates.append(path)
+              elif published and modified and published.group(1) < today and modified.group(1) == today:
                   date_only_candidates.append(path)
-                  if today in rewrite_days(path, datetime.fromisoformat(today).date()):
+                  if today in rewrite_days(path, checked_day):
                       candidates.append(path)
           if date_only_candidates and not candidates:
               print("::error::Есть dateModified, но нет подтверждённой содержательной переработки:", ", ".join(date_only_candidates))
+          if not candidates and not date_only_candidates and event == "push" and before_window:
+              print(f"REWRITE PENDING {today}: scheduled deadline 17:25 MSK has not passed")
+              raise SystemExit(0)
           if not candidates:
+              if delayed_schedule:
+                  raise SystemExit(f"::error::Нет содержательной переработки за завершённую московскую дату {today}.")
               raise SystemExit(
                   f"::error::Не найдена ни одна старая статья с dateModified={today}. "
                   "Нужна реальная переработка; изменение даты без изменения текста недопустимо."
