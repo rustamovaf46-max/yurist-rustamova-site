@@ -5,7 +5,169 @@
 <meta property="og:locale" content="ar_SA">
 <meta property="og:image" content="https://xn--80aafwvmkbibjcl2m.xn--p1ai/assets/hero-handshake.webp">
 <meta name="twitter:card" content="summary_large_image">
+<!-- Localized analytics pilot start -->
+<style id="analytics-consent-style">.analytics-consent[hidden]{display:none!important}
+.analytics-consent{box-sizing:border-box;position:fixed;right:18px;bottom:18px;z-index:90;width:min(620px,calc(100% - 36px));max-height:70vh;overflow:auto;padding:19px 21px;border:1px solid #b38b57;border-radius:4px;background:#1b1916;color:#f4ebdf;box-shadow:0 8px 32px #0005;font:14px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif;text-align:left}
+.analytics-consent p{margin:0 0 10px;color:#f4ebdf;font:inherit}
+.analytics-consent strong{font-weight:650;color:#e8c18c}
+.analytics-consent a{color:#eed0a1;text-decoration:underline}
+.analytics-consent__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}
+.analytics-consent__actions button{min-height:44px;cursor:pointer;padding:10px 17px;border:1px solid #d1aa72;border-radius:3px;background:#e5c18b;color:#21180f;font:600 14px/1.35 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.analytics-consent__actions [data-analytics-reject]{background:transparent;color:#f2dfc2}
+.analytics-consent__actions button:focus-visible,.analytics-consent a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.analytics-preferences{margin:14px auto 0;max-width:1180px;padding:0 18px;font:12px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.analytics-preferences a{color:#d8b66f;text-decoration:underline}
+@media(max-width:700px){.analytics-consent{right:12px;bottom:calc(85px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-height:60vh;padding:15px;font-size:13px}.analytics-consent__actions button{flex:1}.analytics-preferences{padding:0 18px}}
+</style>
+<script id="analytics-consent-script">/* Яндекс.Метрика 113668938: загрузка только после отдельного согласия. */
+(function () {
+  'use strict';
+  if (window.rustamovaAnalyticsConsent) return;
+  var COUNTER = 113668938;
+  var VERSION = 'localized-contact-pilot-v1';
+  var KEY = 'rustamova_localized_analytics_consent_v1';
+  var LEGACY = 'rustamova_analytics_consent_v1';
+  var LIFETIME = 180 * 24 * 60 * 60 * 1000;
+  var started = false;
+  var choice = readChoice() || priorReject();
+  var panel;
+
+  function priorReject() {
+    try {
+      var old = JSON.parse(window.localStorage.getItem(LEGACY));
+      if (old && old.choice === 'rejected') return 'rejected';
+    } catch (_) {}
+    return null;
+  }
+
+  function readChoice() {
+    try {
+      var value = JSON.parse(window.localStorage.getItem(KEY));
+      if (value && value.version === VERSION &&
+          (value.choice === 'accepted' || value.choice === 'rejected') &&
+          typeof value.time === 'number' && value.time <= Date.now() &&
+          Date.now() - value.time < LIFETIME) return value.choice;
+    } catch (_) { /* Без хранилища решение действует на текущей странице. */ }
+    return null;
+  }
+
+  function pageUrl(value) {
+    try {
+      var url = new URL(value);
+      return /^https?:$/.test(url.protocol) ? url.origin + url.pathname : '';
+    } catch (_) { return ''; }
+  }
+
+  function start() {
+    if (started || choice !== 'accepted') return;
+    started = true;
+    // Официальный загрузчик Яндекса выполняется только после согласия.
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j=0;j<document.scripts.length;j++) {if(document.scripts[j].src===r) return;}
+      k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;
+      k.id='rustamova-metrika-tag';a.parentNode.insertBefore(k,a);
+    })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113668938','ym');
+    window.ym(COUNTER,'init',{
+      ssr:true,clickmap:false,webvisor:false,trackLinks:false,accurateTrackBounce:true,
+      referrer:pageUrl(document.referrer),url:pageUrl(window.location.href)
+    });
+  }
+
+  function removeMetrikaStorage() {
+    var domains = ['', window.location.hostname, '.' + window.location.hostname];
+    var paths = ['/'];
+    var parts = window.location.pathname.split('/');
+    for (var p=1;p<parts.length;p++) paths.push(parts.slice(0,p+1).join('/') || '/');
+    document.cookie.split(';').forEach(function (cookie) {
+      var name = cookie.trim().split('=')[0];
+      if (!/^_ym/.test(name)) return;
+      domains.forEach(function (domain) {
+        paths.forEach(function (path) {
+          document.cookie = name + '=; Max-Age=0; path=' + path +
+            (domain ? '; domain=' + domain : '') + '; SameSite=Lax';
+        });
+      });
+    });
+    ['localStorage', 'sessionStorage'].forEach(function (storageName) {
+      try {
+        var storage = window[storageName];
+        Object.keys(storage).forEach(function (name) {
+          if (/^_ym/.test(name)) storage.removeItem(name);
+        });
+      } catch (_) { /* Хранилище может быть отключено браузером. */ }
+    });
+  }
+
+  function stop() {
+    if (started && typeof window.ym === 'function') {
+      // Не оставляем отложенный init, если отказ дан до загрузки tag.js.
+      if (Array.isArray(window.ym.a)) window.ym.a.length = 0;
+      window.ym(COUNTER,'destruct');
+    }
+    started = false;
+    removeMetrikaStorage();
+  }
+
+  function choose(value) {
+    choice = value;
+    try {
+      window.localStorage.setItem(KEY,JSON.stringify({choice:value,time:Date.now(),version:VERSION}));
+    } catch (_) { /* Работа сайта не зависит от доступа к localStorage. */ }
+    if (value === 'accepted') start(); else stop();
+    panel.hidden = true;
+    document.querySelectorAll('[data-analytics-status]').forEach(function (node) {
+      node.textContent = value === 'accepted' ? "التحليلات مفعّلة." : "التحليلات معطّلة.";
+    });
+  }
+
+  function show() {
+    panel.hidden = false;
+    panel.querySelector('[data-analytics-reject]').focus();
+  }
+
+  function init() {
+    panel = document.createElement('section');
+    panel.className = 'analytics-consent ym-hide-content';
+    panel.setAttribute('role','region');
+    panel.setAttribute('dir','rtl');
+    panel.setAttribute('aria-label',"إعدادات التحليلات");
+    panel.innerHTML = "<p><strong>تحليلات الموقع الاختيارية</strong></p><p>إذا وافقت، تستخدم خدمة ياندكس متريكا ملفات تعريف الارتباط لقياس زيارات الصفحات والنقر على رابطَي الهاتف وMAX. تسجيل الجلسات معطّل في هذه الصفحة. يمكنك سحب موافقتك في أي وقت من إعدادات التحليلات. <a href=\"/analytics-consent.html#localized-pilot\" lang=\"ru\">نص الموافقة الكامل (بالروسية)</a>.</p><div class=\"analytics-consent__actions\"><button type=\"button\" data-analytics-accept>السماح بالتحليلات</button><button type=\"button\" data-analytics-reject>المتابعة دون تحليلات</button></div>";
+    panel.hidden = choice !== null;
+    document.body.appendChild(panel);
+    panel.querySelector('[data-analytics-accept]').addEventListener('click',function(){choose('accepted');});
+    panel.querySelector('[data-analytics-reject]').addEventListener('click',function(){choose('rejected');});
+    document.addEventListener('click',function(event){
+      var target = event.target;
+      if (!target || typeof target.closest !== 'function') return;
+      if (target.closest('[data-analytics-settings]')) { event.preventDefault(); show(); return; }
+      if (choice !== 'accepted' || !started || typeof window.ym !== 'function') return;
+      var link = target.closest('a[href]');
+      if (!link) return;
+      if (/^tel:/i.test(link.getAttribute('href'))) window.ym(COUNTER,'reachGoal','contact_phone');
+      else if (/^https:\/\/(www\.)?max\.ru\//i.test(link.href)) window.ym(COUNTER,'reachGoal','contact_max');
+    });
+    // Отзыв в другой вкладке останавливает сбор и в уже открытой странице.
+    window.addEventListener('storage',function(event){
+      if (event.key === LEGACY && priorReject()) { choose('rejected'); return; }
+      if (event.key !== KEY && event.key !== null) return;
+      choice = readChoice() || priorReject();
+      if (choice === 'accepted') start(); else stop();
+      panel.hidden = choice !== null;
+    });
+    if (choice === 'accepted') start();
+    document.querySelectorAll('[data-analytics-status]').forEach(function(node){
+      node.textContent = choice === 'accepted' ? "التحليلات مفعّلة." : "التحليلات معطّلة.";
+    });
+  }
+  window.rustamovaAnalyticsConsent = {open:show};
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+</script>
+<!-- Localized analytics pilot end -->
 </head><body><header><nav aria-label="Languages"><a href="/voennye-spory-vyplaty-semyam-moskva.html" hreflang="ru" >Русский</a> · <a href="/en/voennye-spory-vyplaty-semyam-moskva.html" hreflang="en" >English</a> · <a href="/zh/voennye-spory-vyplaty-semyam-moskva.html" hreflang="zh" >中文</a> · <a href="/ar/voennye-spory-vyplaty-semyam-moskva.html" hreflang="ar" aria-current="page">العربية</a></nav></header><main><h1>محامية حقوق العسكريين وأسرهم في روسيا | موسكو</h1><p class="notice">تعرض هذه الصفحة القانون الروسي المتعلق بالخدمة العسكرية والحماية القضائية. يتوقف الاستحقاق والاختصاص على صفة الخدمة والقرارات والقواعد المطبقة.</p><section><h2>منازعات الخدمة العسكرية وفق القانون الروسي</h2><p>تساعد فاطمة روستاموفا في المنازعات القضائية الناشئة عن الخدمة العسكرية وقرارات القيادة وحقوق العسكريين وأسرهم. تختلف وسائل الحماية بحسب صفة الشخص والعمل المطعون فيه والمحكمة المختصة. يجب أن تستند المطالبة إلى المستندات الفعلية لا إلى افتراض النتيجة.</p></section><section><h2>التسريح والوضع الوظيفي العسكري</h2><p>قد تتعلق المنازعات بالأسباب القانونية للتسريح ومعالجة تقارير العسكري وإصدار الأوامر وتنفيذ القرارات. ولا يمنع تقديم طلب التسريح بحد ذاته بالضرورة كل نقل أو قرار آخر من القيادة. يجب فحص النص القانوني والأمر والظروف والضمانات الإجرائية.</p></section><section><h2>البدلات والمزايا والتعويضات</h2><p>قد تشمل المطالبات الرواتب والبدلات والمزايا القانونية والتعويضات والمدفوعات المستحقة لأفراد الأسرة المؤهلين. يعتمد الاستحقاق على الفئة القانونية والواقعة ذات الصلة والوثائق واللوائح. وقد تختلف جهات القرار ومتطلبات الإثبات بين أنواع المدفوعات.</p></section><section><h2>الفحص الطبي واللياقة للخدمة</h2><p>قد تتطلب منازعات اللياقة الطبية أو الإعاقة أو التأهيل سجلات طبية واستنتاجات اللجنة الطبية العسكرية المختصة ووثائق تقييم الإعاقة. ولا يثبت التشخيص وحده تلقائياً سبباً محدداً للتسريح أو استحقاقاً مالياً. يجب التعامل مع البيانات الطبية بسرية.</p></section><section><h2>الطعن في قرارات القيادة والامتناع عن الرد</h2><p>قد يلزم الحصول على نسخ الأوامر والتقارير المقدمة وإثبات استلامها والردود وسجلات الخدمة. يجب تقييم عدم الرد وفق الواجبات والمواعيد القانونية. يتوقف الاختيار بين الشكوى الإدارية والطعن القضائي على طبيعة القرار والقواعد الإجرائية.</p></section><section><h2>المحاكم العسكرية والمواعيد</h2><p>تدخل بعض منازعات الخدمة العسكرية ضمن اختصاص المحاكم العسكرية. يجب تحديد الاختصاص ومواعيد رفع الدعوى وأي إجراءات أولية واجبة لكل حالة. لا ينبغي افتراض أن مراسلة القائد أو النيابة توقف موعد الطعن أمام المحكمة.</p></section><section><h2>التمثيل القضائي والأتعاب</h2><p>قد تشمل الخدمات تحليل الأوامر والمستندات الطبية وصياغة التقارير والشكاوى والطلبات القضائية وحضور الجلسات وتقييم الطعون. تبدأ أتعاب التمثيل من 50,000 روبل روسي لكل درجة تقاضٍ، وتُحدد المصروفات الخارجية والنطاق النهائي مسبقاً. لا تُضمن النتيجة.</p></section><section><h2>التواصل الأول</h2><p>اذكر نوع الخدمة والأمر أو الامتناع محل النزاع وتواريخ التقارير والردود وأي نقل أو جلسة مرتقبة وأقرب موعد. تجنب إرسال السجلات العسكرية أو الطبية الحساسة عبر قنوات عامة، واتفق أولاً على وسيلة آمنة.</p></section><section><h2>Contact / 联系方式 / التواصل</h2><p><a class="btn" href="tel:+79099282398">+7 909 928-23-98</a><a class="btn" href="https://max.ru/u/f9LHodD0cOJXOThelfL4zEZsDHL2apF2b_WxxjVt948nXhHX6XZt-opsspM" rel="noopener noreferrer">MAX</a><a href="/ar/kontakty.html">Contact details</a></p></section><section><h2>مدفوعات الأسرة وتنازع المستفيدين</h2><p>يجب تحديد الطبيعة القانونية لكل إعانة مقطوعة أو مبلغ تأمين أو دفعة حكومية أخرى. قد يتوقف الاستحقاق على الزواج والقرابة والإعالة والعمر والإعاقة والصفة الخاصة وظروف الوفاة أو المرض. تختلف قوائم المستفيدين بحسب نوع الدفعة. عند النزاع بين الزوج والأبوين والأبناء وغيرهم تُراجع قواعد التوزيع والاستثناءات وسجلات الأحوال المدنية والأدلة الطبية ووثائق الجهة المختصة. لا يجوز الخلط بين المطالبة بدفعة خاصة والميراث إذا كانت الدفعة خارج التركة.</p><h2>الأدلة الطبية والاختصاص القضائي</h2><p>يجب التمييز بين اختصاص اللجنة الطبية العسكرية VVK وهيئة التقييم الطبي والاجتماعي للإعاقة MSE والمحكمة. تُدرس العلاقة السببية بالخدمة والإحالات والنتائج الطبية والإجراءات الفعلية. لا يشخص المحامي المرض ولا يحل محل الخبير. قد تخضع طعون العسكريين في أعمال الإدارة العسكرية للقضاء الإداري أمام المحكمة العسكرية للحامية، بينما قد تختص المحاكم المدنية العادية ببعض المنازعات المالية بين الأقارب. يُحدد المدعى عليه الصحيح والطلب والميعاد.</p><h2>المصادر القانونية والأدلة</h2><p>القوانين الاتحادية الروسية رقم 76-ФЗ بشأن وضع العسكريين، ورقم 306-ФЗ بشأن الأجور والمدفوعات الخاصة، ورقم 52-ФЗ بشأن التأمين الحكومي الإلزامي على الحياة والصحة، واللوائح المختصة. تُراجع النصوص السارية بحسب التاريخ والصفة ونوع الدفعة. تُجمع التقارير المسجلة وإثبات الاستلام والردود وسجلات الخدمة ووثائق القرابة والإعالة وقرارات المدفوعات والوثائق الطبية المتاحة قانوناً والحسابات المالية. لا ترسل البيانات الشخصية والطبية الحساسة عبر نماذج عامة أو خدمات ذكاء اصطناعي عامة.</p><p><a href="/esv-seme-pogibshego-sotrudnika-mvd-sud-2026.html">دفعة الإسكان الاجتماعية لأسرة موظف متوفى بوزارة الداخلية (بالروسية)</a> تخضع لنظام قانوني مستقل لا تُنقل شروطه تلقائياً إلى العسكريين.</p><h2>مراحل التقاضي والنطاق الجغرافي</h2><p>قبل الدعوى تُقيّم الأدلة والاختصاص والمخاطر؛ وأثناء المحاكمة تُعد الاعتراضات والطلبات وأسئلة الخبرة؛ وبعد الحكم تُدرس أسباب الاستئناف والنقض؛ وبعد اكتسابه القوة القانونية تُبحث مسائل التنفيذ واسترداد مصروفات التقاضي. تُتفق الرسوم والخبرة والتقييم والسفر بصورة منفصلة. تشمل الخدمة موسكو ومقاطعتها دون ادعاء وجود مكتب في كل موقع، ويُتفق على الانتقال إلى المحكمة بصورة فردية.</p></section><section aria-labelledby="pervichnyy-razbor-zaprosa"><h2 id="pervichnyy-razbor-zaprosa">مستحقات أسرة العسكري المتوفى: هل رُفض الطلب أم لم يصدر قرار؟</h2><p>للمراجعة الأولية، يكفي بيان نوع المستحقات والجهة التي قدمت إليها الطلب وتاريخه، وهل تلقيت قراراً مكتوباً. إذا رُفض، فاذكر سبب الرفض المذكور والجهة التي أصدرته. وإن لم يصدر قرار، فاذكر تاريخ الإيداع وما يثبت الاستلام. يساعد ذلك على التمييز بين النزاع حول الاستحقاق والطعن على عدم اتخاذ إجراء. لا حاجة إلى الأسماء أو أرقام الوحدات أو المستندات في الرسالة الأولى.</p></section>
 
 <section class="editorial-crosslinks" aria-label="محامي الاستحقاقات العسكرية: رفض الدفعة المقطوعة والنزاع حول المستحقين" data-seo-block="service-next-steps"><h2>محامي الاستحقاقات العسكرية: رفض الدفعة المقطوعة والنزاع حول المستحقين</h2><p>عند رفض استحقاق الأسرة، احصل على القرار المكتوب واسم الاستحقاق الدقيق ومستندات الأهلية. ويتناول الدليل أدناه إعانة سكن خاصة بأسر موظفي الداخلية بقواعد مختلفة.</p><ul><li><a href="/ar/esv-seme-pogibshego-sotrudnika-mvd-sud-2026.html">إعانة السكن لأسرة شرطي روسي متوفى</a></li></ul></section>
-</main><footer><a href="/privacy-policy.html">Политика обработки персональных данных (RU)</a> · <a href="/analytics-consent.html">Согласие на аналитику (RU)</a></footer></body></html>
+</main><footer><a href="/privacy-policy.html">Политика обработки персональных данных (RU)</a> · <a href="/analytics-consent.html">Согласие на аналитику (RU)</a><div class="analytics-preferences"><button type="button" data-analytics-settings>إعدادات التحليلات</button></div></footer></body></html>
