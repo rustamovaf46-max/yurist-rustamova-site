@@ -7,8 +7,8 @@
   },
   "russian_originals": 51,
   "pages_expected": 204,
-  "language_sets_suspected_incomplete": 38,
-  "individual_translations_suspected_incomplete": 52,
+  "language_sets_suspected_incomplete": 37,
+  "individual_translations_suspected_incomplete": 51,
   "debt": [
     {
       "original": "advokatskaya-monopoliya-predlozheniya-rustamovoy.html",
@@ -117,16 +117,6 @@
           "exists": true,
           "length_ratio": 0.239,
           "text_characters": 3521
-        }
-      }
-    },
-    {
-      "original": "zevs-avtonomnyy-ii-upravlyayushchiy-biznesom.html",
-      "suspect_languages": {
-        "zh": {
-          "exists": true,
-          "length_ratio": 0.207,
-          "text_characters": 2703
         }
       }
     },
@@ -462,6 +452,38 @@
     }
   ],
   "page_details": [
+    {
+      "original": "zachet-neustoyki-v-oplatu-rabot-srok-davnosti.html",
+      "ru_text_characters": 7805,
+      "published": "2026-12-07",
+      "modified": "2026-12-07",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 7600,
+          "length_ratio_vs_ru": 0.974,
+          "suspected_incomplete": false,
+          "published": "2026-12-07",
+          "modified": "2026-12-07"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 2487,
+          "length_ratio_vs_ru": 0.319,
+          "suspected_incomplete": false,
+          "published": "2026-12-07",
+          "modified": "2026-12-07"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 6302,
+          "length_ratio_vs_ru": 0.807,
+          "suspected_incomplete": false,
+          "published": "2026-12-07",
+          "modified": "2026-12-07"
+        }
+      }
+    },
     {
       "original": "obzhalovanie-otkaza-notariusa-nasledstvo.html",
       "ru_text_characters": 8666,
@@ -1162,38 +1184,6 @@
           "length_ratio_vs_ru": 0.541,
           "suspected_incomplete": false,
           "published": "2026-12-02",
-          "modified": "2026-12-05"
-        }
-      }
-    },
-    {
-      "original": "zevs-avtonomnyy-ii-upravlyayushchiy-biznesom.html",
-      "ru_text_characters": 13065,
-      "published": "2026-11-13",
-      "modified": "2026-12-05",
-      "translations": {
-        "en": {
-          "exists": true,
-          "text_characters": 8705,
-          "length_ratio_vs_ru": 0.666,
-          "suspected_incomplete": false,
-          "published": "2026-11-13",
-          "modified": "2026-12-05"
-        },
-        "zh": {
-          "exists": true,
-          "text_characters": 2703,
-          "length_ratio_vs_ru": 0.207,
-          "suspected_incomplete": true,
-          "published": "2026-11-13",
-          "modified": "2026-12-05"
-        },
-        "ar": {
-          "exists": true,
-          "text_characters": 7130,
-          "length_ratio_vs_ru": 0.546,
-          "suspected_incomplete": false,
-          "published": "2026-11-13",
           "modified": "2026-12-05"
         }
       }
