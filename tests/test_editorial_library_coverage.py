@@ -3,7 +3,8 @@
 
 New Russian legal research pages must have a visible indexed card in the
 library, not a hidden sitemap-only URL. Court directories, service pages and
-the owner's diploma are deliberately not editorial articles.
+the owner's diploma are deliberately not legal editorial articles. Technical
+articles must stay reachable from their dedicated project showcase instead.
 """
 import re
 import unittest
@@ -17,6 +18,13 @@ START = "2026-11-12"
 EXCLUDED_PREFIXES = (
     "sud-msk-", "sud-mo-", "sudebnyy-yurist-",
     "diplom-", "o-yuriste-", "predstavitelstvo-",
+)
+TECHNICAL_SHOWCASES = {
+    "zevs-avtonomnyy-ii-upravlyayushchiy-biznesom.html":
+        "zevs-kak-sozdavali-yuridicheskiy-sayt.html",
+}
+CATALOGS = (
+    "sudebnaya-praktika-i-obraztsy.html", "praktika-vs-i-ks.html",
 )
 ARTICLE_TYPE = re.compile(r'"@type"\s*:\s*"(?:Article|NewsArticle)"')
 DATE_PUBLISHED = re.compile(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"')
@@ -42,11 +50,8 @@ class LibraryCoverage(unittest.TestCase):
             for n in sitemap.iter()
             if n.tag.endswith("loc") and n.text
         }
-        catalogs = (
-            "sudebnaya-praktika-i-obraztsy.html", "praktika-vs-i-ks.html",
-        )
         c = Cards()
-        for filename in catalogs:
+        for filename in CATALOGS:
             c.feed((ROOT / filename).read_text("utf-8"))
         links = [path.lstrip("/") for path, _ in c.cards]
         self.assertEqual(len(links), len(set(links)), "Duplicated legal-article cards")
@@ -58,6 +63,8 @@ class LibraryCoverage(unittest.TestCase):
         for path in sorted(urls):
             if "/" in path or not path.endswith(".html") or path.startswith(EXCLUDED_PREFIXES):
                 continue
+            if path in TECHNICAL_SHOWCASES:
+                continue
             source_path = ROOT / path
             if not source_path.is_file():
                 continue
@@ -68,7 +75,36 @@ class LibraryCoverage(unittest.TestCase):
         self.assertTrue(required, "No recent Russian articles found")
         missing = sorted(set(required) - set(links))
         self.assertFalse(missing, "New legal articles absent from editorial library: " + ", ".join(missing))
-        print("EDITORIAL LIBRARY PASS:", len(links), "cards, all", len(required), "recent Article/NewsArticle pages included")
+        print("EDITORIAL LIBRARY PASS:", len(links), "cards, all", len(required), "recent legal Article/NewsArticle pages included")
+
+    def test_technical_articles_are_in_the_project_showcase_not_legal_catalogs(self):
+        catalogs = Cards()
+        for filename in CATALOGS:
+            catalogs.feed((ROOT / filename).read_text("utf-8"))
+        legal_paths = {urlparse(link).path.lstrip("/") for link, _ in catalogs.cards}
+        sitemap = ET.parse(ROOT / "sitemap.xml")
+        sitemap_locations = {
+            n.text.strip() for n in sitemap.iter() if n.tag.endswith("loc") and n.text
+        }
+        sitemap_by_path = {urlparse(url).path.lstrip("/"): url for url in sitemap_locations}
+        canonical = re.compile(r'<link\b[^>]*\brel="canonical"[^>]*\bhref="([^"]+)"', re.I)
+        project_section = re.compile(
+            r'<section\b[^>]*\bid="tehnologii"[^>]*>(.*?)</section\s*>', re.I | re.S,
+        )
+        for article, project in TECHNICAL_SHOWCASES.items():
+            for prefix in ("", "en/", "zh/", "ar/"):
+                article_path = prefix + article
+                project_path = prefix + project
+                with self.subTest(article=article_path, project=project_path):
+                    self.assertNotIn(article_path, legal_paths)
+                    for path in (article_path, project_path):
+                        self.assertIn(path, sitemap_by_path)
+                        html = (ROOT / path).read_text("utf-8")
+                        self.assertEqual(canonical.findall(html), [sitemap_by_path[path]])
+                    story = (ROOT / project_path).read_text("utf-8")
+                    sections = project_section.findall(story)
+                    self.assertEqual(len(sections), 1)
+                    self.assertIn(f'href="/{article_path}"', sections[0])
 
 
 if __name__ == "__main__":
