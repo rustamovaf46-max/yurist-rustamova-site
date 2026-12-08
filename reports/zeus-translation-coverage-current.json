@@ -45,8 +45,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.241,
-          "text_characters": 2550
+          "length_ratio": 0.256,
+          "text_characters": 3279
         }
       }
     },
@@ -235,7 +235,7 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.223,
+          "length_ratio": 0.221,
           "text_characters": 3672
         }
       }
@@ -646,33 +646,33 @@
     },
     {
       "original": "istreborovanie-dokazatelstv-sudom-gpk-2026.html",
-      "ru_text_characters": 10569,
+      "ru_text_characters": 12797,
       "published": "2026-12-01",
-      "modified": "2026-12-05",
+      "modified": "2026-12-07",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 9348,
-          "length_ratio_vs_ru": 0.884,
+          "text_characters": 11630,
+          "length_ratio_vs_ru": 0.909,
           "suspected_incomplete": false,
           "published": "2026-12-01",
-          "modified": "2026-12-05"
+          "modified": "2026-12-07"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2550,
-          "length_ratio_vs_ru": 0.241,
+          "text_characters": 3279,
+          "length_ratio_vs_ru": 0.256,
           "suspected_incomplete": true,
           "published": "2026-12-01",
-          "modified": "2026-12-05"
+          "modified": "2026-12-07"
         },
         "ar": {
           "exists": true,
-          "text_characters": 6726,
-          "length_ratio_vs_ru": 0.636,
+          "text_characters": 8562,
+          "length_ratio_vs_ru": 0.669,
           "suspected_incomplete": false,
           "published": "2026-12-01",
-          "modified": "2026-12-05"
+          "modified": "2026-12-07"
         }
       }
     },
@@ -1510,14 +1510,14 @@
     },
     {
       "original": "vzyskanie-dolga-po-dogovoru-postavki.html",
-      "ru_text_characters": 16445,
+      "ru_text_characters": 16628,
       "published": "2026-10-29",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 12265,
-          "length_ratio_vs_ru": 0.746,
+          "length_ratio_vs_ru": 0.738,
           "suspected_incomplete": false,
           "published": "2026-11-29",
           "modified": "2026-12-05"
@@ -1525,7 +1525,7 @@
         "zh": {
           "exists": true,
           "text_characters": 3672,
-          "length_ratio_vs_ru": 0.223,
+          "length_ratio_vs_ru": 0.221,
           "suspected_incomplete": true,
           "published": "2026-11-29",
           "modified": "2026-12-05"
@@ -1533,7 +1533,7 @@
         "ar": {
           "exists": true,
           "text_characters": 9532,
-          "length_ratio_vs_ru": 0.58,
+          "length_ratio_vs_ru": 0.573,
           "suspected_incomplete": false,
           "published": "2026-11-29",
           "modified": "2026-12-05"
