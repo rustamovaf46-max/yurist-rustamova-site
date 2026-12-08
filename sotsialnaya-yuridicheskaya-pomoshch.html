@@ -25,18 +25,18 @@ a:focus-visible{outline:3px solid #9a5d26;outline-offset:4px}
 .top,.foot{background:var(--dark);color:#f2e5d1}
 .top .shell{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.45rem 1.4rem;padding:1rem 0}
 .top a,.foot a{color:#f3d9b8}
-.top a:focus-visible,.foot a:focus-visible,.hero a:focus-visible{outline-color:var(--gold)}
+.top a:focus-visible,.foot a:focus-visible,.social-intro a:focus-visible{outline-color:var(--gold)}
 .brand{font:1.55rem/1.2 Georgia,serif;text-decoration:none}
 .nav{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.95rem}
 .skip{position:absolute;left:-100rem}
 .skip:focus{z-index:5;left:1rem;top:1rem;padding:.65rem;background:white;color:#211a13}
-.hero{background:radial-gradient(ellipse at 92% 8%,#62492f,var(--dark) 64%);color:#fff3e5;padding:clamp(2.5rem,7vw,5.75rem) 0}
+.social-intro{background:radial-gradient(ellipse at 92% 8%,#62492f,var(--dark) 64%);color:#fff3e5;padding:clamp(2.5rem,7vw,5.75rem) 0}
 .eyebrow{letter-spacing:.11em;text-transform:uppercase;font-size:.79rem;color:var(--gold);font-weight:bold}
 h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.18}
 h1{font-size:clamp(2.05rem,6vw,4.2rem);margin:.55rem 0 1.15rem;max-width:49rem}
-.hero p{max-width:43rem;margin:.5rem 0}
-.hero nav{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.3rem}
-.hero nav a{border:1px solid #d5a467;color:#fff4e5;display:inline-flex;align-items:center;min-height:44px;padding:.5rem .85rem}
+.social-intro p{max-width:43rem;margin:.5rem 0}
+.social-intro nav{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.3rem}
+.social-intro nav a{border:1px solid #d5a467;color:#fff4e5;display:inline-flex;align-items:center;min-height:44px;padding:.5rem .85rem}
 main{padding:1.7rem 0 3rem}
 h2{font-size:clamp(1.65rem,4vw,2.4rem);margin:.15rem 0 .7rem}
 h3{margin:.65rem 0 .2rem;line-height:1.3}
@@ -48,7 +48,7 @@ h3{margin:.65rem 0 .2rem;line-height:1.3}
 blockquote{margin:1rem 0 0;padding:.9rem 1rem;border-left:3px solid #a47746;background:#f0e7d8}
 .foot{padding:1.75rem 0;font-size:.95rem}
 .foot p{margin:.55rem 0}
-@media(max-width:35rem){.top .shell{align-items:flex-start;flex-direction:column}.hero nav a{width:100%}}
+@media(max-width:35rem){.top .shell{align-items:flex-start;flex-direction:column}.social-intro nav a{width:100%}}
 </style>
 <!-- Analytics consent start -->
 <style id="analytics-consent-style">
@@ -213,7 +213,7 @@ blockquote{margin:1rem 0 0;padding:.9rem 1rem;border-left:3px solid #a47746;back
 <a class="brand" href="/">Фатима Рустамова</a>
 <nav class="nav" aria-label="Навигация"><a href="/">Главная</a><a href="/sudebnaya-praktika-i-obraztsy.html">Юридическая библиотека</a></nav>
 </div></header>
-<section class="hero"><div class="shell">
+<section class="social-intro"><div class="shell">
 <p class="eyebrow">Социальная колонка · Москва и Московская область</p>
 <h1>Где получить бесплатную юридическую помощь</h1>
 <p>Если нужна помощь с правовым вопросом, а оплатить услуги юриста трудно, сначала проверьте, можете ли вы получить помощь за счёт государства. Отдельно можно запросить поддержку через волонтёрскую ассоциацию или уточнить возможность обращения через профессиональный союз.</p>
@@ -238,7 +238,7 @@ blockquote{margin:1rem 0 0;padding:.9rem 1rem;border-left:3px solid #a47746;back
 </section>
 <section id="soyuz" class="panel" aria-labelledby="soyuz-title">
 <h2 id="soyuz-title">Что можно уточнить через Союз юристов</h2>
-<p>По <a href="https://legalsro.ru/contacts">общим контактам Союза юристов судебных представителей</a> можно уточнить, рассматривает ли Союз такие обращения и может ли передать запрос Фатиме Саламудиновне Рустамовой. Общая почта Союза: <a href="mailto:zakon@zakon.ru">zakon@zakon.ru</a>. Это не приёмная государственной бесплатной юридической помощи. Направление запроса, формат и бесплатность помощи нужно подтвердить отдельно.</p>
+<p>По <a href="https://legalsro.ru/contacts">общим контактам Союза юристов судебных представителей</a> можно уточнить, рассматривает ли Союз такие обращения и может ли передать запрос Фатиме Саламудиновне Рустамовой. Общая почта Союза: <span>zakon@zakon.ru</span>. Это не приёмная государственной бесплатной юридической помощи. Направление запроса, формат и бесплатность помощи нужно подтвердить отдельно.</p>
 </section>
 <section class="panel" aria-labelledby="message-title">
 <h2 id="message-title">Что написать в первом обращении</h2>
