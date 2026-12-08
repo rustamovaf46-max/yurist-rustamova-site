@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+  <title>69-П</title>
+  <rect width="1000" height="420" rx="22" fill="#241e19"/>
+  <rect x="36" y="34" width="928" height="352" rx="18" fill="#30261e" stroke="#87684b" stroke-width="2"/>
+  <circle cx="500" cy="106" r="44" fill="#3f3023" stroke="#d8ae75" stroke-width="2"/>
+  <path d="M473 105l27-17 27 17h-54m7 5v18m13-18v18m14-18v18m13-18v18m-46 4h52" fill="none" stroke="#ffe0ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="500" y="174" text-anchor="middle" fill="#ffe0ad" font-family="system-ui,sans-serif" font-size="26" font-weight="650">69-П</text>
+  <path d="M165 286H486" fill="none" stroke="#e0b782" stroke-width="7" stroke-linecap="round"/>
+  <path d="M500 286H830" fill="none" stroke="#e0b782" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/>
+  <path d="M512 228v106" fill="none" stroke="#c1aa91" stroke-width="2" stroke-dasharray="4 7"/>
+  <circle cx="165" cy="286" r="9" fill="#e0b782"/>
+  <circle cx="512" cy="286" r="12" fill="#30261e" stroke="#ffe0ad" stroke-width="4"/>
+  <circle cx="830" cy="286" r="9" fill="#30261e" stroke="#e0b782" stroke-width="3"/>
+  <g fill="#ffe0ad" font-family="system-ui,sans-serif" font-size="32" font-weight="650" text-anchor="middle">
+    <text x="315" y="261">6 / 12 / 18</text>
+    <text x="676" y="261">≤ 3</text>
+  </g>
+</svg>
