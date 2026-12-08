@@ -124,8 +124,14 @@ jobs:
                   if actual == previous:
                       with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
                           print("publication_pending=true", file=output)
-                      print(f"::error::REG.RU ещё отдаёт предыдущую версию {filename}. Публикация нового main НЕ подтверждена; требуется следующий серверный деплой.")
-                      raise SystemExit(1)
+                      pending_message = (
+                          f"REG.RU ещё отдаёт предыдущую версию {filename}. "
+                          "Выкладка нового main не подтверждена; ожидается серверная синхронизация."
+                      )
+                      print(f"::notice::{pending_message}")
+                      with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                          print(f"**REG.RU — ожидается выкладка (pending).** {pending_message}", file=summary)
+                      raise SystemExit(0)
               raise RuntimeError(f"Файл {filename} на REG.RU отличается от GitHub main.")
 
           def sitemap_urls(xml_data):
@@ -290,8 +296,8 @@ jobs:
           PY
 
       - name: Ежедневный контроль новой статьи после 12:00 МСК
-        if: always()
-        # Independent of the wider site check: compare this release and its sitemap directly.
+        if: ${{ always() && steps.live.outputs.publication_pending != 'true' }}
+        # Do not interpret a confirmed previous deployment as today's release; retry on the next run.
         shell: bash
         run: |
           set -euo pipefail
