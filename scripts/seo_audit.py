@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -19,6 +20,21 @@ SITE = "https://xn--80aafwvmkbibjcl2m.xn--p1ai/"
 HOST = urlparse(SITE).hostname
 EXCLUDED = {"googled3be2855f213bfb7.html",
             "yandex_f716343b29761cf2.html"}
+
+ZEN_VERIFICATION_FILE = re.compile(r"zen_([A-Za-z0-9]{64})\.html")
+
+
+def is_zen_verification_file(path, relative):
+    """Exclude only root confirmation files containing their matching token."""
+    match = ZEN_VERIFICATION_FILE.fullmatch(relative)
+    if not match:
+        return False
+    expected = f'<meta name="zen-verification" content="{match[1]}" />'
+    try:
+        return path.read_text(encoding="utf-8").strip() == expected
+    except (OSError, UnicodeError):
+        return False  # Leave malformed/unreadable files under normal audit.
+
 
 class Scan(HTMLParser):
     def __init__(self):
@@ -91,9 +107,17 @@ def local_name(url):
 def main():
     errors = []
     warnings = []
-    published = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html")
-                 if p.name not in EXCLUDED and not any(part.startswith(".") for part in p.relative_to(ROOT).parts)
-                 and p.relative_to(ROOT).parts[0] not in {"tests", "_site", "node_modules", "seo-drafts"}}
+    published = set()
+    for path in ROOT.rglob("*.html"):
+        relative = path.relative_to(ROOT)
+        if (path.name in EXCLUDED or any(part.startswith(".") for part in relative.parts)
+                or relative.parts[0] in {"tests", "_site", "node_modules", "seo-drafts"}):
+            continue
+        name = relative.as_posix()
+        if not is_zen_verification_file(path, name):
+            published.add(name)
+    # Sitemap membership is checked independently below: verification URLs
+    # are not editorial pages and must not appear in sitemap.xml.
     try:
         doc = ElementTree.parse(ROOT / "sitemap.xml")
         sitemap = []
