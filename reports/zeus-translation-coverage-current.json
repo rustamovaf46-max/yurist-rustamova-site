@@ -7,9 +7,29 @@
   },
   "russian_originals": 51,
   "pages_expected": 204,
-  "language_sets_suspected_incomplete": 37,
-  "individual_translations_suspected_incomplete": 51,
+  "language_sets_suspected_incomplete": 39,
+  "individual_translations_suspected_incomplete": 53,
   "debt": [
+    {
+      "original": "zachet-neustoyki-v-oplatu-rabot-srok-davnosti.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.299,
+          "text_characters": 2487
+        }
+      }
+    },
+    {
+      "original": "obzhalovanie-otkaza-notariusa-nasledstvo.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.295,
+          "text_characters": 2693
+        }
+      }
+    },
     {
       "original": "advokatskaya-monopoliya-predlozheniya-rustamovoy.html",
       "suspect_languages": {
@@ -25,7 +45,7 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.289,
+          "length_ratio": 0.275,
           "text_characters": 3261
         }
       }
@@ -410,7 +430,7 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.281,
+          "length_ratio": 0.278,
           "text_characters": 3901
         }
       }
@@ -454,14 +474,14 @@
   "page_details": [
     {
       "original": "zachet-neustoyki-v-oplatu-rabot-srok-davnosti.html",
-      "ru_text_characters": 7805,
+      "ru_text_characters": 8319,
       "published": "2026-12-07",
       "modified": "2026-12-07",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 7600,
-          "length_ratio_vs_ru": 0.974,
+          "length_ratio_vs_ru": 0.914,
           "suspected_incomplete": false,
           "published": "2026-12-07",
           "modified": "2026-12-07"
@@ -469,15 +489,15 @@
         "zh": {
           "exists": true,
           "text_characters": 2487,
-          "length_ratio_vs_ru": 0.319,
-          "suspected_incomplete": false,
+          "length_ratio_vs_ru": 0.299,
+          "suspected_incomplete": true,
           "published": "2026-12-07",
           "modified": "2026-12-07"
         },
         "ar": {
           "exists": true,
           "text_characters": 6302,
-          "length_ratio_vs_ru": 0.807,
+          "length_ratio_vs_ru": 0.758,
           "suspected_incomplete": false,
           "published": "2026-12-07",
           "modified": "2026-12-07"
@@ -486,14 +506,14 @@
     },
     {
       "original": "obzhalovanie-otkaza-notariusa-nasledstvo.html",
-      "ru_text_characters": 8666,
+      "ru_text_characters": 9121,
       "published": "2026-12-06",
       "modified": "2026-12-06",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 8774,
-          "length_ratio_vs_ru": 1.012,
+          "length_ratio_vs_ru": 0.962,
           "suspected_incomplete": false,
           "published": "2026-12-06",
           "modified": "2026-12-06"
@@ -501,15 +521,15 @@
         "zh": {
           "exists": true,
           "text_characters": 2693,
-          "length_ratio_vs_ru": 0.311,
-          "suspected_incomplete": false,
+          "length_ratio_vs_ru": 0.295,
+          "suspected_incomplete": true,
           "published": "2026-12-06",
           "modified": "2026-12-06"
         },
         "ar": {
           "exists": true,
           "text_characters": 6542,
-          "length_ratio_vs_ru": 0.755,
+          "length_ratio_vs_ru": 0.717,
           "suspected_incomplete": false,
           "published": "2026-12-06",
           "modified": "2026-12-06"
@@ -550,14 +570,14 @@
     },
     {
       "original": "nasledstvennaya-transmissiya-naslednik-umer.html",
-      "ru_text_characters": 11299,
+      "ru_text_characters": 11851,
       "published": "2026-12-04",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 10514,
-          "length_ratio_vs_ru": 0.931,
+          "length_ratio_vs_ru": 0.887,
           "suspected_incomplete": false,
           "published": "2026-12-04",
           "modified": "2026-12-05"
@@ -565,7 +585,7 @@
         "zh": {
           "exists": true,
           "text_characters": 3261,
-          "length_ratio_vs_ru": 0.289,
+          "length_ratio_vs_ru": 0.275,
           "suspected_incomplete": true,
           "published": "2026-12-04",
           "modified": "2026-12-05"
@@ -573,7 +593,7 @@
         "ar": {
           "exists": true,
           "text_characters": 7994,
-          "length_ratio_vs_ru": 0.707,
+          "length_ratio_vs_ru": 0.675,
           "suspected_incomplete": false,
           "published": "2026-12-04",
           "modified": "2026-12-05"
@@ -1030,14 +1050,14 @@
     },
     {
       "original": "intellektualnoe-volonterstvo-aiv-fpa-pomoshch.html",
-      "ru_text_characters": 12506,
+      "ru_text_characters": 12658,
       "published": "2026-11-18",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 13170,
-          "length_ratio_vs_ru": 1.053,
+          "length_ratio_vs_ru": 1.04,
           "suspected_incomplete": false,
           "published": "2026-11-18",
           "modified": "2026-12-05"
@@ -1045,7 +1065,7 @@
         "zh": {
           "exists": true,
           "text_characters": 4494,
-          "length_ratio_vs_ru": 0.359,
+          "length_ratio_vs_ru": 0.355,
           "suspected_incomplete": false,
           "published": "2026-11-18",
           "modified": "2026-12-05"
@@ -1053,7 +1073,7 @@
         "ar": {
           "exists": true,
           "text_characters": 12354,
-          "length_ratio_vs_ru": 0.988,
+          "length_ratio_vs_ru": 0.976,
           "suspected_incomplete": false,
           "published": "2026-11-18",
           "modified": "2026-12-05"
@@ -1926,14 +1946,14 @@
     },
     {
       "original": "poryadok-polzovaniya-kvartiroy.html",
-      "ru_text_characters": 13885,
+      "ru_text_characters": 14050,
       "published": "2026-10-11",
       "modified": "2026-12-04",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 13019,
-          "length_ratio_vs_ru": 0.938,
+          "length_ratio_vs_ru": 0.927,
           "suspected_incomplete": false,
           "published": "2026-10-11",
           "modified": "2026-12-04"
@@ -1941,7 +1961,7 @@
         "zh": {
           "exists": true,
           "text_characters": 3901,
-          "length_ratio_vs_ru": 0.281,
+          "length_ratio_vs_ru": 0.278,
           "suspected_incomplete": true,
           "published": "2026-10-11",
           "modified": "2026-12-04"
@@ -1949,7 +1969,7 @@
         "ar": {
           "exists": true,
           "text_characters": 10341,
-          "length_ratio_vs_ru": 0.745,
+          "length_ratio_vs_ru": 0.736,
           "suspected_incomplete": false,
           "published": "2026-10-11",
           "modified": "2026-12-04"
