@@ -254,10 +254,14 @@ jobs:
                   assert summary.is_visible(), width
                   assert summary.bounding_box()["height"] >= 24, width
                   assert menu.locator('a[href="mailto:rustamovaf46@gmail.com"]').is_hidden(), width
+                  if width >= 700:
+                      print("BEFORE", width, page.evaluate('''() => ({vw:innerWidth, dw:document.documentElement.scrollWidth,bw:document.body.scrollWidth, el:[...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth+.25).slice(0,14).map(e => [e.tagName,e.className?.baseVal ?? e.className,e.getBoundingClientRect().right]), menu:[...document.querySelectorAll('[data-contact-ways="header"] .contact-ways-links')].map(e=>[getComputedStyle(e).position,e.getBoundingClientRect().toJSON()])})'''), flush=True)
                   summary.focus()
                   summary.press("Space")
                   assert menu.locator('a[href="mailto:rustamovaf46@gmail.com"]').is_visible(), width
                   assert menu.locator('a[href="https://t.me/+ZZqxguqXeXNjZDJi"]').is_visible(), width
+                  if width >= 700:
+                      print("AFTER", width, page.evaluate('''() => ({vw:innerWidth, dw:document.documentElement.scrollWidth,bw:document.body.scrollWidth, el:[...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth+.25).slice(0,14).map(e => [e.tagName,e.className?.baseVal ?? e.className,e.getBoundingClientRect().right]), menu:[...document.querySelectorAll('[data-contact-ways="header"] .contact-ways-links')].map(e=>[getComputedStyle(e).position,e.getBoundingClientRect().toJSON()])})'''), flush=True)
                   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width, "open menu must not overflow")
                   box = menu.locator(".contact-ways-links").bounding_box()
                   assert box and box["x"] >= 0 and box["x"] + box["width"] <= width + 1, (width, box)
