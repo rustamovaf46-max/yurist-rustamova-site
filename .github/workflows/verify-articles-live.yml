@@ -40,7 +40,6 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          from datetime import datetime, timezone
           from html.parser import HTMLParser
           from pathlib import Path
           from urllib.parse import urlparse, unquote
@@ -85,6 +84,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
+          from datetime import datetime, timezone
           from html.parser import HTMLParser
           from pathlib import Path
           from urllib.parse import urljoin, urlparse
