@@ -28,3 +28,11 @@
 .contact-ways[data-contact-ways="bar"] > summary > span{min-inline-size:0}
 .contact-ways[data-contact-ways="header"] > summary{background:#231d18;color:#f8eedb}
 .spotlight-aside > .contact-ways{margin-block-start:.5rem}
+
+/* Keep the open desktop menu out of the header's intrinsic flex sizing. */
+.contact-ways[data-contact-ways="header"][open] > .contact-ways-links{
+  position:absolute;inset-block-start:calc(100% + .35rem);inset-inline-end:0;z-index:2;
+  box-sizing:border-box;inline-size:max-content;max-inline-size:min(23rem,calc(100vw - 2rem));
+  padding:.45rem;background:#231d18;color:#f8eedb;border:1px solid #d5af77;
+  border-radius:.45rem;box-shadow:0 .4rem 1rem #0005
+}
