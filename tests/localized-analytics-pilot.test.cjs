@@ -87,6 +87,7 @@ test('Блокировка хранилища браузером не мешае
 });
 test('Контактные события передаются только после согласия',()=>{
   const p=page();p.accept();p.clickLink('tel:+79099282398');p.clickLink('https://max.ru/u/public-contact');
+  p.clickLink('mailto:rustamovaf46@gmail.com');p.clickLink('https://t.me/+ZZqxguqXeXNjZDJi');
   assert.deepEqual(p.calls().filter(x=>x[1]==='reachGoal').map(x=>x[2]),['contact_phone','contact_max']);
 });
 test('Отзыв в другой вкладке останавливает открытый счётчик',()=>{

@@ -72,9 +72,12 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
         max_link = "https://max.ru/u/f9LHodD0cOJXOThelfL4zEZsDHL2apF2b_WxxjVt948nXhHX6XZt-opsspM"
         self.assertIn(phone, home.links, "Main phone contact removed or changed")
         self.assertIn(max_link, home.links, "Main MAX contact removed or changed")
+        business_email = "mailto:rustamovaf46@gmail.com"
+        self.assertIn(business_email, home.links, "Approved public business email missing")
+        self.assertIn("https://t.me/+ZZqxguqXeXNjZDJi", home.links, "Approved Telegram group missing")
         for href in home.links:
             if href.startswith(("tel:", "sms:", "mailto:")):
-                self.assertEqual(href, phone, "Unexpected direct contact destination")
+                self.assertIn(href, {phone, business_email}, "Unexpected direct contact destination")
             if urlparse(href).hostname == "max.ru":
                 self.assertEqual(href, max_link, "Unexpected MAX contact destination")
 
@@ -114,7 +117,7 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
                             )
                         )
                         self.assertTrue(
-                            href in {phone, email} or official_court_email,
+                            href in {phone, email, "mailto:rustamovaf46@gmail.com"} or official_court_email,
                             "Unapproved direct contact destination",
                         )
                     if urlparse(href).hostname == "max.ru":
