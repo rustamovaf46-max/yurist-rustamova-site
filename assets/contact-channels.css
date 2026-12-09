@@ -50,7 +50,7 @@
 
 /* At mid-size desktop widths expose the site's existing compact navigation
    rather than clipping the full nav, contact menu, or existing MAX action. */
-@media(min-width:1001px) and (max-width:1320px){
+@media(min-width:1001px) and (max-width:1420px){
   .site-header:has(.contact-ways[data-contact-ways="header"]) .desktop-nav{display:none}
   .site-header:has(.contact-ways[data-contact-ways="header"]) .menu-toggle{display:block;margin-inline-start:auto}
   .site-header:has(.contact-ways[data-contact-ways="header"]) .mobile-nav:not([hidden]){display:flex;flex-direction:column}
