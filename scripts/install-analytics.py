@@ -19,6 +19,10 @@ for page in sorted(ROOT.glob('*.html')):
     if page.name.startswith(('yandex_', 'google')):
         continue
     old = page.read_text(encoding='utf-8')
+    # A standalone Dzen ownership token is not an editorial HTML page.
+    zen_verification = re.fullmatch(r'zen_([A-Za-z0-9]{64})\.html', page.name)
+    if zen_verification and old.strip() == f'<meta name="zen-verification" content="{zen_verification[1]}" />':
+        continue
     new = old
     if '<!-- Analytics consent start -->' in new:
         new = re.sub(r'<!-- Analytics consent start -->.*?<!-- Analytics consent end -->\n?',
