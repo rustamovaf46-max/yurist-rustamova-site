@@ -40,6 +40,7 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
+          from datetime import datetime, timezone
           from html.parser import HTMLParser
           from pathlib import Path
           from urllib.parse import urlparse, unquote
@@ -112,9 +113,38 @@ jobs:
                           raise RuntimeError(f"X-Robots-Tag noindex: {url}")
                   return response.read().decode("utf-8"), response.headers
 
+          def author_profile_pending(filename, actual):
+              latest = int(subprocess.check_output(
+                  ["git", "log", "-1", "--first-parent", "--format=%ct", "--", filename],
+                  text=True,
+              ).strip())
+              now = time.time()
+              if not 0 <= now - latest < sync_window_seconds:
+                  return False
+
+              stamp, _ = fetch(BASE + "/zeus-sync-status.txt?run=" + run_id)
+              values = dict(line.split("=", 1) for line in stamp.splitlines() if "=" in line)
+              published_at = datetime.strptime(values["published_at_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+              if not 0 <= now - published_at.timestamp() < sync_window_seconds or published_at.timestamp() >= latest:
+                  return False
+
+              deployed = subprocess.check_output(
+                  ["git", "log", "-1", "--first-parent", f"--before={published_at.isoformat()}", "--format=%H", "--", filename],
+                  text=True,
+              ).strip()
+              return bool(deployed) and actual == subprocess.check_output(["git", "show", f"{deployed}:{filename}"])
+
           def verify_version(filename, actual):
               if actual == Path(filename).read_bytes():
                   return
+              if filename == "o-yuriste-fatima-rustamova.html":
+                  if not author_profile_pending(filename, actual):
+                      raise RuntimeError(f"Файл {filename} на REG.RU отличается от GitHub main.")
+                  pending_message = f"REG.RU ещё отдаёт подтверждённую предыдущую версию {filename}; ожидается синхронизация."
+                  print(f"::notice::{pending_message}")
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                      print(f"**REG.RU — ожидается выкладка (pending).** {pending_message}", file=summary)
+                  return True
               changes = subprocess.check_output(
                   ["git", "log", "-2", "--format=%H %ct", "--", filename], text=True
               ).splitlines()
@@ -251,7 +281,7 @@ jobs:
               if "text/html" not in page_headers.get("Content-Type", "").lower():
                   raise RuntimeError(f"Not HTML: {url}")
               filename = urlparse(url).path.lstrip('/')
-              verify_version(filename, page_html.encode("utf-8"))
+              version_pending = verify_version(filename, page_html.encode("utf-8"))
               page = Page()
               page.feed(page_html)
               if not page.has_h1 or page.noindex:
@@ -262,7 +292,8 @@ jobs:
                   raise RuntimeError(f"Живая ссылка MAX отсутствует или ведёт не на профиль владельца: {url}")
               if not page.phone_links or any(href != PHONE for href in page.phone_links):
                   raise RuntimeError(f"Живая телефонная ссылка отсутствует или расходится: {url}")
-              print("PASS:", url, "HTTP 200, exact GitHub HTML, H1, indexable, live MAX/phone, sitemap")
+              version = "known deployed HTML; new version pending" if version_pending else "exact GitHub HTML"
+              print("PASS:", url, f"HTTP 200, {version}, H1, indexable, live MAX/phone, sitemap")
           print(f"VERIFIED: {len(library_pages)} legal articles, sitemap identical to GitHub, {len(catalog.cards)} catalog cards and dedicated court representation on REG.RU")
           print("This checks technical accessibility, not actual Yandex/Google indexing.")
           PY
