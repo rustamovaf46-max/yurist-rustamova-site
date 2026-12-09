@@ -227,6 +227,13 @@ jobs:
             price-*.png
             article-*.png
           if-no-files-found: ignore
+  menu-interaction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          python -m pip install --upgrade playwright
+          python -m playwright install chromium --with-deps
       - name: Verify the new contact menu with mouse and keyboard
         shell: bash
         run: |
@@ -251,7 +258,9 @@ jobs:
                   summary.press("Space")
                   assert menu.locator('a[href="mailto:rustamovaf46@gmail.com"]').is_visible(), width
                   assert menu.locator('a[href="https://t.me/+ZZqxguqXeXNjZDJi"]').is_visible(), width
-                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width, "open menu must not overflow")
+                  box = menu.locator(".contact-ways-links").bounding_box()
+                  assert box and box["x"] >= 0 and box["x"] + box["width"] <= width + 1, (width, box)
                   if width < 700:
                       assert page.locator('.floating-contact > a[href^="tel:"]').is_visible(), width
                       assert page.locator('.floating-contact > a[href^="https://max.ru/"]').is_visible(), width
