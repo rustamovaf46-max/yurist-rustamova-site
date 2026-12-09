@@ -8,6 +8,225 @@ permissions:
   contents: read
 
 jobs:
+  responsive-price:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Python and headless browser
+        run: |
+          python -m pip install --upgrade playwright
+          python -m playwright install chromium --with-deps
+      - name: Verify mobile gutters, overflow, opening position and price layout
+        shell: bash
+        run: |
+          python - <<'PY'
+          import pathlib
+          import xml.etree.ElementTree as ET
+          from urllib.parse import urljoin, urlparse
+          expected_articles = {el.text.strip() for el in ET.parse("sitemap.xml").iter()
+                               if el.tag.endswith("loc") and el.text and
+                               urlparse(el.text.strip()).path.endswith(".html") and
+                               not urlparse(el.text.strip()).path.endswith("/privacy-policy.html")}
+          base = "https://xn--80aafwvmkbibjcl2m.xn--p1ai/"
+          catalog_url = base + "sudebnaya-praktika-i-obraztsy.html"
+          service_url = base + "predstavitelstvo-v-sude-moskva.html"
+          land_service_url = base + "zemelnye-spory-yurist-moskva.html"
+          # The sitemap also includes service, court-directory, privacy, and diploma pages.
+          # Only explicitly catalogued editorial cards belong to the judicial library.
+          import re
+          catalog_source = pathlib.Path("sudebnaya-praktika-i-obraztsy.html").read_text(encoding="utf-8")
+          card_paths = re.findall(r'<a\s+class="legal-article"[^>]+href="/([^"]+\.html)"', catalog_source, re.I)
+          assert len(card_paths) == len(set(card_paths)), "duplicate catalog article cards"
+          expected_library = {urljoin(base, p) for p in card_paths}
+          assert expected_library <= expected_articles, f"Catalogued article URLs absent from sitemap: {sorted(expected_library-expected_articles)}"
+          assert expected_library, "No legal articles in sitemap"
+          from playwright.sync_api import sync_playwright
+          url = pathlib.Path("index.html").resolve().as_uri()
+          with sync_playwright() as p:
+              browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+              for width in [280, 320, 360, 375, 390, 414, 430, 700, 768, 1024, 1440]:
+                  page = browser.new_page(viewport={"width": width, "height": 880}, device_scale_factor=1)
+                  page.goto(url)
+                  # Protect the owner-approved photo assets from regression to older versions.
+                  for selector, source, min_bytes in (
+                      (".hero-photo", "assets/fatima-white-suit-hero.avif", 10000),
+                      (".about-photo-wrap img", "assets/fatima-lower-portrait-sharp-1080.webp", 8000),
+                  ):
+                      pic = page.locator(selector)
+                      assert pic.count() == 1, f"{width}: missing approved photo: {selector}"
+                      assert pic.get_attribute("src") == source, f"{width}: wrong photo: {selector}"
+                      if selector == ".about-photo-wrap img":
+                          # <picture> selects the mobile sharp source at small viewports;
+                          # keep both responsive renditions in the deployment bundle.
+                          mobile = pathlib.Path("assets/fatima-lower-portrait-sharp-mobile-800.webp")
+                          assert mobile.is_file() and mobile.stat().st_size > 8000, f"{width}: missing mobile sharp portrait"
+                          src_mobile = page.locator('.about-photo-wrap picture source[media="(max-width: 700px)"]')
+                          assert src_mobile.count() == 1, f"{width}: mobile <picture> source missing"
+                          assert src_mobile.get_attribute("srcset") == mobile.as_posix(), f"{width}: wrong mobile sharp source"
+                      # For loading=lazy portraits, decode() can wait indefinitely while offscreen.
+                      asset = pathlib.Path(source)
+                      assert asset.is_file() and asset.stat().st_size > min_bytes, f"{width}: missing or empty portrait asset: {source}"
+                  for section_id in ("iski-i-vozrazheniya", "predstavitelstvo-v-sude",
+                                     "apellyaciya-i-kassaciya", "hodataystva-i-ekspertizy"):
+                      link = "/predstavitelstvo-v-sude-moskva.html#" + section_id
+                      assert page.locator(f'.spotlight-points a[href="{link}"]').count() == 1, f"{width}: service button not linked: {link}"
+                      assert f'id="{section_id}"' in pathlib.Path("predstavitelstvo-v-sude-moskva.html").read_text(), f"missing destination anchor: {section_id}"
+                  initial_y = page.evaluate("window.scrollY")
+                  assert initial_y <= 1, f"{width}: page did not open at top: {initial_y}"
+                  section = page.locator(".section-price")
+                  section.scroll_into_view_if_needed()
+                  data = page.evaluate("""() => {
+                    const sel=(s)=>document.querySelector(s);
+                    const box=(s)=>{let x=sel(s), r=x.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,clientWidth:x.clientWidth,scrollWidth:x.scrollWidth, height:r.height}};
+                    const overflow=(s)=>Array.from(document.querySelectorAll(s)).map(x=>({text:(x.textContent||"").trim().slice(0,80),clientWidth:x.clientWidth,scrollWidth:x.scrollWidth}));
+                    return {eyebrow:box(".section-price .eyebrow"),
+                      heading:box(".section-price h2"),
+                      word:box(".section-price h2 em"),
+                      panel:box(".section-price .price-panel"),
+                      price:box(".section-price .price-amount"),
+                      video:box(".section-video .video-player-frame"),
+                      pageScrollWidth:document.documentElement.scrollWidth,
+                      bodyScrollWidth:document.body.scrollWidth,
+                      videoText:overflow(".video-player-top span,.video-player-bottom span"),
+                      leftBorder:getComputedStyle(sel(".section-price .price-panel")).borderLeftWidth,
+                      rightBorder:getComputedStyle(sel(".section-price .price-panel")).borderRightWidth,
+                      viewport:window.innerWidth
+                    };
+                  }""")
+                  print(width, data, flush=True)
+                  for name in ["eyebrow","word","panel","price"]:
+                      b=data[name]
+                      assert b["left"] >= -1 and b["right"] <= width+1, f"{width}: {name} visually clipped: {b}"
+                  if width <= 700:
+                      for name in ["heading","eyebrow","panel"]:
+                          left=data[name]["left"]
+                          right_gap=width-data[name]["right"]
+                          assert 16 <= left <= 20, f"{width}: {name} left gutter is not aligned: {data[name]}"
+                          assert 16 <= right_gap <= 20, f"{width}: {name} right gutter is not aligned: {data[name]}"
+                      assert 16 <= data["video"]["left"] <= 20 and 16 <= width-data["video"]["right"] <= 20, f"{width}: video frame gutters differ: {data['video']}"
+                      assert data["pageScrollWidth"] <= width and data["bodyScrollWidth"] <= width, f"{width}: horizontal page overflow: {data}"
+                      for item in data["videoText"]:
+                          assert item["scrollWidth"] <= item["clientWidth"]+2, f"{width}: clipped video text: {item}"
+                  articles=page.locator(".legal-article")
+                  assert expected_articles, "no articles in sitemap"
+                  actual_articles = {urljoin(base, href) for href in articles.evaluate_all("cards => cards.map(card => card.getAttribute('href'))")}
+                  home_source = pathlib.Path("index.html").read_text()
+                  forbidden_homepage_markers = (
+                      'class="legal-article"',
+                      'class="legal-articles-grid"',
+                      "Избранные разборы",
+                      "Три актуальных материала",
+                  )
+                  assert articles.count() == 0 and not actual_articles, f"{width}: homepage must not contain article cards: {actual_articles}"
+                  assert not any(marker in home_source for marker in forbidden_homepage_markers), f"{width}: forbidden homepage article marker restored"
+                  assert page.locator('a[href="/sudebnaya-praktika-i-obraztsy.html"]').count() >= 1, f"{width}: library navigation is missing"
+                  assert page.locator('.representation-focus a[href="/predstavitelstvo-v-sude-moskva.html"]').count() >= 1, f"{width}: highlighted court representation is missing"
+                  assert page.locator('.mobile-nav a[href="/sudebnaya-praktika-i-obraztsy.html"]').count()==1, "missing Yandex Android library navigation"
+                  catalog = browser.new_page(viewport={"width": width, "height": 880}, device_scale_factor=1)
+                  catalog.goto(pathlib.Path("sudebnaya-praktika-i-obraztsy.html").resolve().as_uri())
+                  library_cards = catalog.locator("#library-grid .legal-article")
+                  library_urls = {urljoin(base, href) for href in library_cards.evaluate_all("cards => cards.map(card => card.getAttribute('href'))")}
+                  assert library_cards.count()==len(expected_library) and library_urls==expected_library, f"{width}: library differs from sitemap"
+                  assert catalog.evaluate("document.documentElement.scrollWidth")<=width, f"{width}: library horizontal overflow"
+                  assert catalog.locator("h1").count()==1, f"{width}: library needs one H1"
+                  catalog.close()
+                  assert float(data["leftBorder"].replace("px","")) >= 1, f"{width}: missing price card left border"
+                  assert float(data["rightBorder"].replace("px","")) >= 1, f"{width}: missing price card right border"
+                  for label in ["word","eyebrow","price"]:
+                      b=data[label]
+                      assert b["scrollWidth"] <= b["clientWidth"]+2, f"{width}: text overflow in {label}: {b}"
+                  if width in [320,390,1440]:
+                      page.screenshot(path=f"price-{width}.png",full_page=True)
+                  if width <= 430:
+                      page.evaluate("window.scrollTo(0, Math.floor(document.body.scrollHeight/2))")
+                      page.reload()
+                      page.wait_for_timeout(80)
+                      restored_y=page.evaluate("window.scrollY")
+                      assert restored_y <= 1, f"{width}: reload restored a middle-page position: {restored_y}"
+                  page.close()
+              browser.close()
+          PY
+      - name: Проверить мобильную вёрстку всех статей из sitemap
+        shell: bash
+        run: |
+          python - <<'PY'
+          import pathlib
+          import xml.etree.ElementTree as ET
+          from urllib.parse import urlparse
+          from playwright.sync_api import sync_playwright
+          max_url = "https://max.ru/u/f9LHodD0cOJXOThelfL4zEZsDHL2apF2b_WxxjVt948nXhHX6XZt-opsspM"
+          # Preserve language subdirectories: basename-only checks silently opened the
+          # Russian root file instead of /en/, /zh/ and /ar/ pages.
+          files = [urlparse(el.text.strip()).path.lstrip("/")
+                   for el in ET.parse("sitemap.xml").iter()
+                   if el.tag.endswith("loc") and el.text and
+                   urlparse(el.text.strip()).path.endswith(".html") and
+                   not urlparse(el.text.strip()).path.endswith("/privacy-policy.html") and
+                   not urlparse(el.text.strip()).path.endswith("/kontakty.html")]
+          assert files, "No articles"
+          with sync_playwright() as p:
+              browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+              for filename in files:
+                  for width in [320, 360, 375, 390, 414, 768, 1440]:
+                      page = browser.new_page(viewport={"width": width, "height": 900})
+                      errors = []
+                      page.on("pageerror", lambda error: errors.append(str(error)))
+                      page.goto(pathlib.Path(filename).resolve().as_uri())
+                      assert page.locator("h1").count() == 1, filename
+                      scroll_width = page.evaluate("document.documentElement.scrollWidth")
+                      if scroll_width > width:
+                          offenders = page.evaluate("""() => [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > window.innerWidth + 1 || e.getBoundingClientRect().left < -1).slice(0,8).map(e => ({tag:e.tagName,classes:e.className,excerpt:e.textContent.slice(0,75),left:Math.round(e.getBoundingClientRect().left),right:Math.round(e.getBoundingClientRect().right)}))""")
+                          print("OVERFLOW", filename, width, scroll_width, offenders, flush=True)
+                      assert scroll_width <= width, f"{filename}: overflow at {width}"
+                      max_links = page.locator('a[href^="https://max.ru/"]')
+                      is_translation = "/" in filename
+                      basename = filename.rsplit("/", 1)[-1]
+                      is_catalog = basename == "sudebnaya-praktika-i-obraztsy.html"
+                      is_geography = basename in ("sudebnyy-yurist-goroda-moskovskoy-oblasti.html", "sudebnyy-yurist-moskva-stantsii-metro.html")
+                      # The memorial uses its hero for its subject, not a services CTA.
+                      is_memorial = filename == "pamyati-salamudina-rustamova.html"
+                      is_compact = is_translation or is_memorial or page.locator(".hero").count() == 0
+                      required_contacts = 1 if is_compact else (2 if is_catalog or is_geography else 3)
+                      assert max_links.count() >= required_contacts and all(href == max_url for href in max_links.evaluate_all("links => links.map(a => a.href)")), filename
+                      if is_memorial:
+                          assert page.locator("footer a").filter(has_text="MAX").is_visible(), filename + ": footer MAX"
+                          assert page.locator('footer a[href="tel:+79099282398"]').is_visible(), filename + ": footer telephone"
+                      elif is_translation:
+                          # Translations use a compact article template: verify the live
+                          # contacts, H1 and overflow, without Russian catalog controls.
+                          pass
+                      elif is_geography:
+                          assert page.locator('input[type="search"]').count()==1, filename + ": geographical search"
+                          if filename.endswith("goroda-moskovskoy-oblasti.html"):
+                              assert page.locator(".city-item").count()==74, filename + ": all 74 cities"
+                          else:
+                              assert page.locator(".metro-station").count()==278, filename + ": all 278 metro stations"
+                      elif is_catalog:
+                          assert page.locator(".library-toolbar input").count()==1, filename + ": library search"
+                          assert page.locator("#library-grid .legal-article").count()>=1, filename + ": library cards"
+                      elif not is_compact:
+                          assert page.locator(".hero a").filter(has_text="MAX").is_visible(), filename + ": top MAX"
+                          assert page.locator(".cta-panel a").filter(has_text="MAX").is_visible(), filename + ": CTA MAX"
+                      assert page.locator('a[href="tel:+79099282398"]').count() >= required_contacts, filename + ": telephone"
+                      if width <= 768 and not is_catalog and not is_compact:
+                          assert page.locator(".mobile-bottom").is_visible(), filename + ": mobile contacts"
+                      assert not errors, f"{filename}: JavaScript errors {errors}"
+                      if filename == "otmena-sudebnogo-prikaza-za-zhku.html" and width in [320,390,1440]:
+                          page.screenshot(path=f"article-{width}.png", full_page=True)
+                      print(f"ARTICLE MOBILE PASS: {filename} width={width}, no overflow, H1, MAX and phone")
+                      page.close()
+              browser.close()
+          PY
+      - name: Mobile screenshots
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: price-responsive-screenshots
+          path: |
+            price-*.png
+            article-*.png
+          if-no-files-found: ignore
   menu-interaction:
     runs-on: ubuntu-latest
     steps:
@@ -23,7 +242,7 @@ jobs:
           from playwright.sync_api import sync_playwright
           with sync_playwright() as p:
               browser = p.chromium.launch(headless=True)
-              for width in (280, 320, 390, 430, 701, 768, 1024, 1200, 1320, 1366, 1440):
+              for width in (280, 320, 390, 430, 701, 768, 1024, 1200, 1320, 1366, 1420, 1421, 1440):
                   page = browser.new_page(viewport={"width":width,"height":880})
                   page.goto(Path("index.html").resolve().as_uri())
                   reject = page.locator("[data-analytics-reject]")
@@ -56,8 +275,51 @@ jobs:
                       assert page.locator('.floating-contact > a[href^="https://max.ru/"]').is_visible(), width
                   summary.click()
                   assert menu.locator('a[href="mailto:rustamovaf46@gmail.com"]').is_hidden(), width
+                  if 1000 < width <= 1420:
+                      nav = page.locator("#mobile-nav")
+                      burger = page.locator(".menu-toggle")
+                      assert page.locator(".top-cta").is_visible(), width
+                      assert nav.is_hidden() and burger.is_visible(), width
+                      burger.click()
+                      assert nav.is_visible(), width
+                      burger.click()
+                      assert nav.is_hidden(), width
                   page.close()
                   print(f"Contact menu PASS {width}px")
               browser.close()
           PY
-
+  axe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser audit tools
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium --with-deps
+          npm install --no-save --ignore-scripts axe-core@4.10.3
+      - name: Analyze real rendered pages (not a WCAG certificate)
+        run: python scripts/a11y_axe_audit.py
+      - name: Retain accessibility findings even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zeus-wcag22-browser-audit
+          path: |
+            reports/zeus-wcag22-browser-audit.json
+            reports/zeus-wcag22-browser-audit.md
+          if-no-files-found: warn
+  public-surface:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/install-contact-channels.py --check
+      - run: python3 -m unittest discover -s tests -p test_contact_channels.py
+      - run: python3 -m unittest discover -s tests -p test_public_page_attack_surface.py
+      - run: node --test tests/analytics-consent.test.cjs tests/localized-analytics-pilot.test.cjs
