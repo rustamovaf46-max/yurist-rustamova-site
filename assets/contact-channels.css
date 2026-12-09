@@ -1,0 +1,24 @@
+/* Supplemental owner contact links. Existing action buttons are not restyled. */
+.contact-ways{display:inline-block;position:relative;max-inline-size:100%;margin:.22rem .2rem;vertical-align:middle;font:initial;color:inherit}
+.contact-ways[data-contact-ways="direct"]{display:block;margin:.5rem 0}
+.contact-ways > summary{display:flex;align-items:center;justify-content:center;gap:.45em;box-sizing:border-box;min-block-size:44px;padding:.25rem .65rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;cursor:pointer;text-align:center;font:600 .85rem/1.2 system-ui,sans-serif;list-style:none}
+.contact-ways > summary::-webkit-details-marker{display:none}
+.contact-ways > summary::after{content:"▾";font-size:.9em}
+.contact-ways[open] > summary::after{content:"▴"}
+.contact-ways summary:focus-visible,.contact-ways a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.contact-ways .contact-ways-links{display:flex;flex-wrap:wrap;gap:.25rem .5rem;margin:0;padding:0;list-style:none}
+.contact-ways:not([open]) .contact-ways-links{display:none}
+.contact-ways[data-contact-ways="direct"] .contact-ways-links{display:flex}
+.contact-ways > .contact-ways-links > li{margin:0;padding:0;list-style:none;min-inline-size:0}
+.contact-ways .contact-ways-links li a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-block-size:44px;min-inline-size:0;max-inline-size:100%;margin:0;padding:.28rem .6rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;box-shadow:none;text-decoration:underline;text-underline-offset:.18em;white-space:normal;overflow-wrap:anywhere;font:600 .85rem/1.2 system-ui,sans-serif}
+.contact-ways:not([data-contact-ways="bar"]) .contact-ways-short{display:none}
+/* A sticky mobile bar keeps Phone/MAX and reserves a compact, tap-size third slot. */
+.contact-ways[data-contact-ways="bar"]{flex:0 0 auto;align-self:stretch;display:flex;align-items:center;margin:0;position:static}
+.contact-ways[data-contact-ways="bar"] > summary{color:#f7e7c7;border-color:#dab781;font-size:.78rem;padding-inline:.35rem}
+.contact-ways[data-contact-ways="bar"] .contact-ways-long{display:none}
+.contact-ways[data-contact-ways="bar"][open] > .contact-ways-links{position:absolute;inset:auto .55rem calc(100% + .35rem);z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr));gap:.35rem;box-sizing:border-box;padding:.45rem;background:#231d18;color:#f8eedb;border:1px solid #d5af77;border-radius:.45rem;box-shadow:0 .4rem 1rem #0005}
+.mobile-bottom .contact-ways li a,.mobile-contact .contact-ways li a,.floating-contact .contact-ways li a{inline-size:100%;min-block-size:44px;padding:.3rem .42rem;background:#231d18;color:#f8eedb;border:1px solid #c8a47a;font:600 .85rem/1.2 system-ui,sans-serif}
+@media (max-width:390px){.contact-ways[data-contact-ways="bar"] > summary{gap:.15em;padding-inline:.23rem}}
+/* Keep the site's narrow sticky heading and its navigation toggle uncluttered;
+   the same header options are present in its mobile bar. */
+@media(max-width:700px){.site-header .header-content > .contact-ways[data-contact-ways="header"]{display:none}}
