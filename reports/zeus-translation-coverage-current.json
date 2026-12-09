@@ -5,8 +5,8 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 51,
-  "pages_expected": 204,
+  "russian_originals": 52,
+  "pages_expected": 208,
   "language_sets_suspected_incomplete": 39,
   "individual_translations_suspected_incomplete": 53,
   "debt": [
@@ -350,18 +350,18 @@
       "suspect_languages": {
         "en": {
           "exists": true,
-          "length_ratio": 0.554,
-          "text_characters": 10783
+          "length_ratio": 0.587,
+          "text_characters": 12395
         },
         "zh": {
           "exists": true,
-          "length_ratio": 0.17,
-          "text_characters": 3306
+          "length_ratio": 0.18,
+          "text_characters": 3810
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.417,
-          "text_characters": 8120
+          "length_ratio": 0.446,
+          "text_characters": 9409
         }
       }
     },
@@ -472,6 +472,38 @@
     }
   ],
   "page_details": [
+    {
+      "original": "ventilyatsiya-kvartira-akt-upravlyayushchaya-kompaniya.html",
+      "ru_text_characters": 3500,
+      "published": "2026-12-09",
+      "modified": "2026-12-09",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 3186,
+          "length_ratio_vs_ru": 0.91,
+          "suspected_incomplete": false,
+          "published": "2026-12-09",
+          "modified": "2026-12-09"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 1066,
+          "length_ratio_vs_ru": 0.305,
+          "suspected_incomplete": false,
+          "published": "2026-12-09",
+          "modified": "2026-12-09"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 2263,
+          "length_ratio_vs_ru": 0.647,
+          "suspected_incomplete": false,
+          "published": "2026-12-09",
+          "modified": "2026-12-09"
+        }
+      }
+    },
     {
       "original": "zachet-neustoyki-v-oplatu-rabot-srok-davnosti.html",
       "ru_text_characters": 8319,
@@ -1786,33 +1818,33 @@
     },
     {
       "original": "zaliv-kvartiry-sosed-ili-upravlyayushchaya-kompaniya.html",
-      "ru_text_characters": 19465,
+      "ru_text_characters": 21115,
       "published": "2026-10-20",
-      "modified": "2026-11-15",
+      "modified": "2026-12-09",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 10783,
-          "length_ratio_vs_ru": 0.554,
+          "text_characters": 12395,
+          "length_ratio_vs_ru": 0.587,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-05"
+          "modified": "2026-12-09"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3306,
-          "length_ratio_vs_ru": 0.17,
+          "text_characters": 3810,
+          "length_ratio_vs_ru": 0.18,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-05"
+          "modified": "2026-12-09"
         },
         "ar": {
           "exists": true,
-          "text_characters": 8120,
-          "length_ratio_vs_ru": 0.417,
+          "text_characters": 9409,
+          "length_ratio_vs_ru": 0.446,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-05"
+          "modified": "2026-12-09"
         }
       }
     },
