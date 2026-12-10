@@ -5,8 +5,8 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 53,
-  "pages_expected": 212,
+  "russian_originals": 54,
+  "pages_expected": 216,
   "language_sets_suspected_incomplete": 37,
   "individual_translations_suspected_incomplete": 51,
   "debt": [
@@ -35,8 +35,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.276,
-          "text_characters": 3288
+          "length_ratio": 0.283,
+          "text_characters": 3766
         }
       }
     },
@@ -453,6 +453,38 @@
   ],
   "page_details": [
     {
+      "original": "otkaz-v-socpodderzhke-invalidnost-besplatnaya-yurpomoshch.html",
+      "ru_text_characters": 3350,
+      "published": "2026-12-10",
+      "modified": "2026-12-10",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 3312,
+          "length_ratio_vs_ru": 0.989,
+          "suspected_incomplete": false,
+          "published": "2026-12-10",
+          "modified": "2026-12-10"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 1026,
+          "length_ratio_vs_ru": 0.306,
+          "suspected_incomplete": false,
+          "published": "2026-12-10",
+          "modified": "2026-12-10"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 2760,
+          "length_ratio_vs_ru": 0.824,
+          "suspected_incomplete": false,
+          "published": "2026-12-10",
+          "modified": "2026-12-10"
+        }
+      }
+    },
+    {
       "original": "uhod-za-pozhilym-80-let-stazh-sfr.html",
       "ru_text_characters": 2894,
       "published": "2026-12-09",
@@ -614,33 +646,33 @@
     },
     {
       "original": "nasledstvennaya-transmissiya-naslednik-umer.html",
-      "ru_text_characters": 11902,
+      "ru_text_characters": 13315,
       "published": "2026-12-04",
-      "modified": "2026-12-05",
+      "modified": "2026-12-10",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 10565,
-          "length_ratio_vs_ru": 0.888,
+          "text_characters": 12058,
+          "length_ratio_vs_ru": 0.906,
           "suspected_incomplete": false,
           "published": "2026-12-04",
-          "modified": "2026-12-05"
+          "modified": "2026-12-10"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3288,
-          "length_ratio_vs_ru": 0.276,
+          "text_characters": 3766,
+          "length_ratio_vs_ru": 0.283,
           "suspected_incomplete": true,
           "published": "2026-12-04",
-          "modified": "2026-12-05"
+          "modified": "2026-12-10"
         },
         "ar": {
           "exists": true,
-          "text_characters": 8050,
-          "length_ratio_vs_ru": 0.676,
+          "text_characters": 9206,
+          "length_ratio_vs_ru": 0.691,
           "suspected_incomplete": false,
           "published": "2026-12-04",
-          "modified": "2026-12-05"
+          "modified": "2026-12-10"
         }
       }
     },
