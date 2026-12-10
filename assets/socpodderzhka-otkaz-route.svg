@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+<title id="title">Решение → проверка документов → жалоба</title><desc id="description">Три фигуры: лист с отметкой об отказе, документы под лупой и исходящее обращение.</desc>
+<rect width="1200" height="630" fill="#262b37"/><path d="M0 508 Q310 438 605 496T1200 489V630H0Z" fill="#343f52"/>
+<g fill="#f3e8ce"><rect x="95" y="126" width="255" height="340" rx="26"/><rect x="473" y="126" width="255" height="340" rx="26"/><rect x="851" y="126" width="255" height="340" rx="26"/></g>
+<g fill="none" stroke="#dcad6a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M378 294h65m-21-19 21 19-21 19m334-19h65m-21-19 21 19-21 19"/></g>
+<g fill="none" stroke="#262b37" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M147 190h149v212H147zm27 49h91m-91 35h91m-91 35h49"/><circle cx="266" cy="359" r="44" fill="#f3e8ce" stroke="#a74540"/><path d="m248 341 36 36m0-36-36 36" stroke="#a74540"/>
+<path d="M521 371V215h103v156zm24-159v-27h104v111m-109-38h62m-62 31h30"/><circle cx="626" cy="324" r="41" fill="#f3e8ce" stroke="#427470"/><path d="m657 353 33 33" stroke="#427470"/>
+<path d="M905 245h147v111H905zm0 0 74 61 73-61"/><path d="M974 218v-42m-27 21 27-21 27 21" stroke="#427470"/>
+</g></svg>
