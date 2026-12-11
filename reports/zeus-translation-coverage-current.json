@@ -15,8 +15,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.297,
-          "text_characters": 2720
+          "length_ratio": 0.293,
+          "text_characters": 2773
         }
       }
     },
@@ -170,18 +170,18 @@
       "suspect_languages": {
         "en": {
           "exists": true,
-          "length_ratio": 0.417,
-          "text_characters": 10834
+          "length_ratio": 0.431,
+          "text_characters": 11265
         },
         "zh": {
           "exists": true,
-          "length_ratio": 0.133,
-          "text_characters": 3457
+          "length_ratio": 0.138,
+          "text_characters": 3608
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.343,
-          "text_characters": 8903
+          "length_ratio": 0.356,
+          "text_characters": 9296
         }
       }
     },
@@ -190,8 +190,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.216,
-          "text_characters": 2679
+          "length_ratio": 0.236,
+          "text_characters": 3500
         }
       }
     },
@@ -582,33 +582,33 @@
     },
     {
       "original": "obzhalovanie-otkaza-notariusa-nasledstvo.html",
-      "ru_text_characters": 9172,
+      "ru_text_characters": 9467,
       "published": "2026-12-06",
-      "modified": "2026-12-06",
+      "modified": "2026-12-10",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 8825,
-          "length_ratio_vs_ru": 0.962,
+          "text_characters": 8936,
+          "length_ratio_vs_ru": 0.944,
           "suspected_incomplete": false,
           "published": "2026-12-06",
-          "modified": "2026-12-06"
+          "modified": "2026-12-10"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2720,
-          "length_ratio_vs_ru": 0.297,
+          "text_characters": 2773,
+          "length_ratio_vs_ru": 0.293,
           "suspected_incomplete": true,
           "published": "2026-12-06",
-          "modified": "2026-12-06"
+          "modified": "2026-12-10"
         },
         "ar": {
           "exists": true,
-          "text_characters": 6598,
-          "length_ratio_vs_ru": 0.719,
+          "text_characters": 6734,
+          "length_ratio_vs_ru": 0.711,
           "suspected_incomplete": false,
           "published": "2026-12-06",
-          "modified": "2026-12-06"
+          "modified": "2026-12-10"
         }
       }
     },
@@ -1414,30 +1414,30 @@
     },
     {
       "original": "osparivanie-arhivnoy-kadastrovoy-stoimosti-dlya-naloga.html",
-      "ru_text_characters": 25993,
+      "ru_text_characters": 26110,
       "published": "2026-11-10",
       "modified": "2026-12-01",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 10834,
-          "length_ratio_vs_ru": 0.417,
+          "text_characters": 11265,
+          "length_ratio_vs_ru": 0.431,
           "suspected_incomplete": true,
           "published": "2026-11-10",
           "modified": "2026-12-05"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3457,
-          "length_ratio_vs_ru": 0.133,
+          "text_characters": 3608,
+          "length_ratio_vs_ru": 0.138,
           "suspected_incomplete": true,
           "published": "2026-11-10",
           "modified": "2026-12-05"
         },
         "ar": {
           "exists": true,
-          "text_characters": 8903,
-          "length_ratio_vs_ru": 0.343,
+          "text_characters": 9296,
+          "length_ratio_vs_ru": 0.356,
           "suspected_incomplete": true,
           "published": "2026-11-10",
           "modified": "2026-12-05"
@@ -1446,33 +1446,33 @@
     },
     {
       "original": "servitut-dlya-prohoda-cherez-sosedniy-uchastok.html",
-      "ru_text_characters": 12398,
+      "ru_text_characters": 14834,
       "published": "2026-11-05",
-      "modified": "2026-12-03",
+      "modified": "2026-12-11",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 8675,
-          "length_ratio_vs_ru": 0.7,
+          "text_characters": 11165,
+          "length_ratio_vs_ru": 0.753,
           "suspected_incomplete": false,
           "published": "2026-11-28",
-          "modified": "2026-12-02"
+          "modified": "2026-12-11"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2679,
-          "length_ratio_vs_ru": 0.216,
+          "text_characters": 3500,
+          "length_ratio_vs_ru": 0.236,
           "suspected_incomplete": true,
           "published": "2026-11-28",
-          "modified": "2026-12-02"
+          "modified": "2026-12-11"
         },
         "ar": {
           "exists": true,
-          "text_characters": 6852,
-          "length_ratio_vs_ru": 0.553,
+          "text_characters": 9005,
+          "length_ratio_vs_ru": 0.607,
           "suspected_incomplete": false,
           "published": "2026-11-28",
-          "modified": "2026-12-02"
+          "modified": "2026-12-11"
         }
       }
     },
