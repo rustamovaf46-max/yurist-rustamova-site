@@ -9,6 +9,8 @@ from urllib.parse import urlparse, unquote
 from xml.etree import ElementTree
 import unittest
 
+from test_editorial_max_scope import reviewed_editorial_max
+
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "xn--80aafwvmkbibjcl2m.xn--p1ai"
 
@@ -92,7 +94,8 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
                 continue
             path = unquote(urlparse(node.text.strip()).path.lstrip("/") or "index.html")
             checker = PublicSurface()
-            checker.feed((ROOT / path).read_text(encoding="utf-8"))
+            source = (ROOT / path).read_text(encoding="utf-8")
+            checker.feed(source)
             for href in checker.links:
                 with self.subTest(page=path, href=href):
                     scheme = urlparse(href).scheme.lower()
@@ -120,7 +123,7 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
                             href in {phone, email, "mailto:rustamovaf46@gmail.com"} or official_court_email,
                             "Unapproved direct contact destination",
                         )
-                    if urlparse(href).hostname == "max.ru":
+                    if urlparse(href).hostname == "max.ru" and not reviewed_editorial_max(path, source, href):
                         self.assertEqual(href, max_link, "Unapproved MAX destination")
 
     def test_consent_guard_is_the_only_yandex_loader(self):

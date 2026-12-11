@@ -11,6 +11,8 @@ import unittest
 from urllib.parse import urlparse
 from xml.etree import ElementTree
 
+from test_editorial_max_scope import reviewed_editorial_max
+
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "xn--80aafwvmkbibjcl2m.xn--p1ai"
 EXPECTED_PHONE = "+79099282398"
@@ -55,12 +57,14 @@ class ContactIntegrityTests(unittest.TestCase):
                         self.assertEqual(number, EXPECTED_PHONE, "Unexpected phone destination")
                         contact_count += 1
                     if href.lower().startswith(("https://max.ru/", "http://max.ru/", "https://www.max.ru/", "http://www.max.ru/")):
-                        self.assertEqual(href, EXPECTED_MAX, "Unexpected MAX account")
+                        editorial = reviewed_editorial_max(path, page, href)
+                        if not editorial:
+                            self.assertEqual(href, EXPECTED_MAX, "Unexpected MAX account")
                         if link.get("target") == "_blank":
                             rel = (link.get("rel") or "").lower().split()
                             self.assertIn("noopener", rel)
                             self.assertIn("noreferrer", rel)
-                        contact_count += 1
+                        contact_count += not editorial
                 self.assertGreater(contact_count, 0, "A page lacks all phone/MAX contact paths")
 
 if __name__ == "__main__":
