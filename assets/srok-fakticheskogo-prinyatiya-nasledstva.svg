@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320">
+  <rect x="1" y="1" width="958" height="318" rx="26" fill="#f3f6fa" stroke="#a9bacb"/>
+  <rect x="45" y="30" width="506" height="234" rx="24" fill="#e1edf7"/>
+  <rect x="679" y="30" width="227" height="234" rx="24" fill="#fff5e7"/>
+  <g fill="none" stroke="#224663" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M92 235h769m-16-12 16 12-16 12"/>
+    <path d="M573 73v169" stroke="#62778a" stroke-dasharray="7 10"/>
+    <circle cx="148" cy="235" r="13" fill="#224663"/>
+    <circle cx="415" cy="235" r="13" fill="#224663"/>
+    <circle cx="789" cy="235" r="13" fill="#9a5119" stroke="#9a5119"/>
+    <path d="M788 264c-60 42-314 42-373 0m18 2-18-2 7 15" stroke="#9a5119" stroke-dasharray="8 8"/>
+    <rect x="105" y="119" width="86" height="68" rx="10" fill="#fff"/><path d="M106 143h84m-63-35v24m41-24v24"/>
+    <path d="m370 148 45-36 45 36m-79-9v50h67v-50m-43 50v-31h20v31" fill="#fff"/>
+    <path d="M753 108h48l28 28v53h-76zm48 0v28h28m-61 16h43m-43 18h35" fill="#fff" stroke="#9a5119"/>
+  </g>
+  <g fill="#183957"><circle cx="148" cy="68" r="23"/><circle cx="415" cy="68" r="23"/><circle cx="789" cy="68" r="23" fill="#873f0d"/></g>
+  <g fill="#fff" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle">
+    <text x="148" y="77">1</text><text x="415" y="77">2</text><text x="789" y="77">3</text>
+  </g>
+</svg>
