@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title description">
+<title id="title">Условное наложение границ двух участков</title>
+<desc id="description">Два контура A и B. Пересечение показано штриховкой. Схема не в масштабе.</desc>
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#dacfc0" stroke-width="1"/></pattern><pattern id="overlap" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><rect width="15" height="15" fill="#fde7ae"/><path d="M0 0v15" stroke="#86541b" stroke-width="5"/></pattern></defs>
+<rect width="960" height="420" rx="24" fill="#f8f2e8"/><rect x="36" y="32" width="888" height="356" rx="17" fill="url(#grid)" stroke="#d2c1aa" stroke-width="2"/>
+<rect x="104" y="79" width="426" height="232" fill="#cfe3db"/><rect x="433" y="130" width="406" height="222" fill="#dbe4f3"/><rect x="433" y="130" width="97" height="181" fill="url(#overlap)"/>
+<rect x="104" y="79" width="426" height="232" fill="none" stroke="#24534c" stroke-width="6"/><rect x="433" y="130" width="406" height="222" fill="none" stroke="#274c80" stroke-width="6" stroke-dasharray="17 9"/>
+<g font-family="system-ui,sans-serif" font-size="54" font-weight="700" text-anchor="middle" dominant-baseline="central"><circle cx="266" cy="198" r="44" fill="#24534c"/><text x="266" y="198" fill="#fff">A</text><circle cx="685" cy="243" r="44" fill="#274c80"/><text x="685" y="243" fill="#fff">B</text></g></svg>
