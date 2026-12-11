@@ -11,7 +11,7 @@ import unittest
 from urllib.parse import urlparse
 from xml.etree import ElementTree
 
-from test_editorial_max_scope import reviewed_editorial_max
+from scripts.editorial_max import reviewed_editorial_max
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "xn--80aafwvmkbibjcl2m.xn--p1ai"

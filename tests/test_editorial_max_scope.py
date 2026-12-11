@@ -1,22 +1,6 @@
-"""One reviewed editorial MAX post, never an approved contact destination."""
-import re
 import unittest
 
-PAGE = "o-yuriste-fatima-rustamova.html"
-URL = "https://max.ru/roskvartal/AaJk-1DFNXY"
-LINK = f'<a href="{URL}" rel="noopener noreferrer">MAX — анонс РосКвартала</a>'
-SCOPE = 'id="publikatsii-i-issledovaniya"'
-CARD = '<article id="roskvartal-publication" aria-labelledby="roskvartal-title">'
-
-
-def reviewed_editorial_max(page_path, source, href):
-    if page_path != PAGE or href != URL or source.count(URL) != 1:
-        return False
-    section = re.search(r'<section ' + re.escape(SCOPE) + r'[^>]*>((?:(?!</section>).)*)</section>', source, re.S)
-    if not section:
-        return False
-    card = re.search(re.escape(CARD) + r'((?:(?!</article>).)*)</article>', section[1], re.S)
-    return bool(card and LINK in card[1])
+from scripts.editorial_max import CARD, LINK, PAGE, SCOPE, URL, owner_max_count, reviewed_editorial_max
 
 
 class EditorialMaxScopeTests(unittest.TestCase):
@@ -33,3 +17,20 @@ class EditorialMaxScopeTests(unittest.TestCase):
         unrelated = "https://max.ru/arbitrary/destination"
         self.assertFalse(reviewed_editorial_max(PAGE, area(LINK.replace(URL, unrelated)), unrelated))
         self.assertFalse(reviewed_editorial_max(PAGE, area(LINK.replace("MAX — анонс РосКвартала", "Написать в MAX")), URL))
+
+
+    def test_owner_count_keeps_editorial_and_contact_distinct(self):
+        owner = "https://max.ru/u/owner"
+        page = f"<section {SCOPE}>{CARD}{LINK}</article></section>"
+        self.assertEqual(owner_max_count(PAGE, page, [owner, owner, owner, URL, "/article"], owner), 3)
+        self.assertEqual(owner_max_count(PAGE, page, [URL], owner), 0)
+        self.assertEqual(owner_max_count(PAGE, page, [owner, URL], owner), 1)
+        for path, source, href in [
+            ("index.html", page, URL),
+            (PAGE, page.replace(CARD, "<article>"), URL),
+            (PAGE, page + LINK, URL),
+            (PAGE, page, "https://www.max.ru/u/other"),
+            (PAGE, page, URL + "?ref=test"),
+        ]:
+            with self.subTest(path=path, href=href), self.assertRaises(ValueError):
+                owner_max_count(path, source, [owner, href], owner)

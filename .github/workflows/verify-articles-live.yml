@@ -22,6 +22,7 @@ on:
       - robots.txt
       - 'assets/**'
       - scripts/reg-ru-deploy.sh
+      - scripts/editorial_max.py
 
 permissions:
   contents: read
@@ -45,6 +46,8 @@ jobs:
           from urllib.parse import urlparse, unquote
           from xml.etree import ElementTree as ET
 
+          from scripts.editorial_max import owner_max_count
+
           MAX = "https://max.ru/u/f9LHodD0cOJXOThelfL4zEZsDHL2apF2b_WxxjVt948nXhHX6XZt-opsspM"
           class Contacts(HTMLParser):
               def __init__(self):
@@ -65,8 +68,10 @@ jobs:
                   continue
               name = unquote(urlparse(loc.text.strip()).path).lstrip("/") or "index.html"
               parser = Contacts()
-              parser.feed(Path(name).read_text(encoding="utf-8"))
-              if not parser.max_links or any(href != MAX for href in parser.max_links):
+              source = Path(name).read_text(encoding="utf-8")
+              parser.feed(source)
+              owner_count = owner_max_count(name, source, parser.max_links, MAX)
+              if not owner_count:
                   raise RuntimeError("Нет ссылки MAX владельца или указан другой профиль: " + name)
               if name == "index.html":
                   if not parser.phone_links or len(set(parser.phone_links)) != 1:
@@ -74,7 +79,7 @@ jobs:
                   expected_phone = parser.phone_links[0]
               elif expected_phone is None or not parser.phone_links or any(href != expected_phone for href in parser.phone_links):
                   raise RuntimeError("Телефонная ссылка отсутствует или расходится с главной: " + name)
-              print("CONTACT SOURCE PASS:", name, "MAX:", len(parser.max_links), "phone:", len(parser.phone_links))
+              print("CONTACT SOURCE PASS:", name, "MAX:", owner_count, "phone:", len(parser.phone_links))
           print("Source validation only; live publication is checked separately.")
           PY
 
@@ -95,6 +100,8 @@ jobs:
           import time
 
           BASE = "https://xn--80aafwvmkbibjcl2m.xn--p1ai"
+          from scripts.editorial_max import owner_max_count
+
           MAX = "https://max.ru/u/f9LHodD0cOJXOThelfL4zEZsDHL2apF2b_WxxjVt948nXhHX6XZt-opsspM"
           PHONE = "tel:+79099282398"
           UA = "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 YaBrowser/24.12"
@@ -224,7 +231,7 @@ jobs:
           home.feed(homepage)
           if 'name="viewport"' not in homepage.lower():
               raise RuntimeError("В живой главной отсутствует viewport для мобильного отображения.")
-          if not home.max_links or any(href != MAX for href in home.max_links):
+          if not owner_max_count("index.html", homepage, home.max_links, MAX):
               raise RuntimeError("Живые ссылки MAX на главной отсутствуют или ведут не на профиль владельца.")
           if not home.phone_links or any(href != PHONE for href in home.phone_links):
               raise RuntimeError("Живые телефонные ссылки на главной отсутствуют или расходятся.")
@@ -288,7 +295,7 @@ jobs:
                   raise RuntimeError(f"No H1 or noindex: {url}")
               if 'name="viewport"' not in page_html.lower():
                   raise RuntimeError(f"В статье отсутствует viewport: {url}")
-              if not page.max_links or any(href != MAX for href in page.max_links):
+              if not owner_max_count(filename, page_html, page.max_links, MAX):
                   raise RuntimeError(f"Живая ссылка MAX отсутствует или ведёт не на профиль владельца: {url}")
               if not page.phone_links or any(href != PHONE for href in page.phone_links):
                   raise RuntimeError(f"Живая телефонная ссылка отсутствует или расходится: {url}")

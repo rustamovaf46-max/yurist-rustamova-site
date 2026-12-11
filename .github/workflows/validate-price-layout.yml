@@ -12,6 +12,7 @@ on:
       - 'zh/**'
       - 'ar/**'
       - sitemap.xml
+      - scripts/editorial_max.py
       - 'assets/**'
   workflow_dispatch:
 
@@ -166,6 +167,7 @@ jobs:
           import xml.etree.ElementTree as ET
           from urllib.parse import urlparse
           from playwright.sync_api import sync_playwright
+          from scripts.editorial_max import owner_max_count
           max_url = "https://max.ru/u/f9LHodD0cOJXOThelfL4zEZsDHL2apF2b_WxxjVt948nXhHX6XZt-opsspM"
           # Preserve language subdirectories: basename-only checks silently opened the
           # Russian root file instead of /en/, /zh/ and /ar/ pages.
@@ -179,6 +181,7 @@ jobs:
           with sync_playwright() as p:
               browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
               for filename in files:
+                  source = pathlib.Path(filename).read_text(encoding="utf-8")
                   for width in [320, 360, 375, 390, 414, 768, 1440]:
                       page = browser.new_page(viewport={"width": width, "height": 900})
                       errors = []
@@ -190,7 +193,7 @@ jobs:
                           offenders = page.evaluate("""() => [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > window.innerWidth + 1 || e.getBoundingClientRect().left < -1).slice(0,8).map(e => ({tag:e.tagName,classes:e.className,excerpt:e.textContent.slice(0,75),left:Math.round(e.getBoundingClientRect().left),right:Math.round(e.getBoundingClientRect().right)}))""")
                           print("OVERFLOW", filename, width, scroll_width, offenders, flush=True)
                       assert scroll_width <= width, f"{filename}: overflow at {width}"
-                      max_links = page.locator('a[href^="https://max.ru/"]')
+                      hrefs = page.locator('a[href]').evaluate_all("links => links.map(a => a.getAttribute('href'))")
                       is_translation = "/" in filename
                       basename = filename.rsplit("/", 1)[-1]
                       is_catalog = basename == "sudebnaya-praktika-i-obraztsy.html"
@@ -199,7 +202,7 @@ jobs:
                       is_memorial = filename == "pamyati-salamudina-rustamova.html"
                       is_compact = is_translation or is_memorial or page.locator(".hero").count() == 0
                       required_contacts = 1 if is_compact else (2 if is_catalog or is_geography else 3)
-                      assert max_links.count() >= required_contacts and all(href == max_url for href in max_links.evaluate_all("links => links.map(a => a.href)")), filename
+                      assert owner_max_count(filename, source, hrefs, max_url) >= required_contacts, filename + ": owner MAX contacts"
                       if is_memorial:
                           assert page.locator("footer a").filter(has_text="MAX").is_visible(), filename + ": footer MAX"
                           assert page.locator('footer a[href="tel:+79099282398"]').is_visible(), filename + ": footer telephone"
@@ -217,8 +220,8 @@ jobs:
                           assert page.locator(".library-toolbar input").count()==1, filename + ": library search"
                           assert page.locator("#library-grid .legal-article").count()>=1, filename + ": library cards"
                       elif not is_compact:
-                          assert page.locator(".hero a").filter(has_text="MAX").is_visible(), filename + ": top MAX"
-                          assert page.locator(".cta-panel a").filter(has_text="MAX").is_visible(), filename + ": CTA MAX"
+                          assert page.locator(f'.hero a[href="{max_url}"]').filter(has_text="MAX").is_visible(), filename + ": top MAX"
+                          assert page.locator(f'.cta-panel a[href="{max_url}"]').filter(has_text="MAX").is_visible(), filename + ": CTA MAX"
                       assert page.locator('a[href="tel:+79099282398"]').count() >= required_contacts, filename + ": telephone"
                       if width <= 768 and not is_catalog and not is_compact:
                           assert page.locator(".mobile-bottom").is_visible(), filename + ": mobile contacts"

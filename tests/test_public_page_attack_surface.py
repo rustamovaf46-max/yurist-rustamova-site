@@ -9,7 +9,7 @@ from urllib.parse import urlparse, unquote
 from xml.etree import ElementTree
 import unittest
 
-from test_editorial_max_scope import reviewed_editorial_max
+from scripts.editorial_max import reviewed_editorial_max
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "xn--80aafwvmkbibjcl2m.xn--p1ai"
