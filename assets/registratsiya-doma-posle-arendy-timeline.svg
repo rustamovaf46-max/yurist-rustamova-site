@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+<title>Timeline: house completion before the land lease expiry</title>
+<rect width="1200" height="630" fill="#192e32"/>
+<rect x="75" y="85" width="1050" height="460" rx="40" fill="#294549" stroke="#71938c" stroke-width="2"/>
+<path d="M170 395H1010l-37-23m37 23-37 23" fill="none" stroke="#a9c8b7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M230 395H690" stroke="#f0c181" stroke-width="15" stroke-linecap="round"/>
+<path d="M690 230V475" stroke="#f0c181" stroke-width="4" stroke-dasharray="8 12"/>
+<circle cx="230" cy="395" r="13" fill="#f0c181"/><circle cx="500" cy="395" r="14" fill="#f0c181"/><circle cx="865" cy="395" r="14" fill="#a9c8b7"/>
+<path d="M423 290l77-62 77 62m-135-8v68h116v-68m-77 68v-44h37v44" fill="none" stroke="#fff1d2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="816" y="248" width="99" height="104" rx="10" fill="none" stroke="#a9c8b7" stroke-width="7"/><path d="M840 280h50m-50 24h50m-50 24h30" stroke="#a9c8b7" stroke-width="5"/>
+</svg>
