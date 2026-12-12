@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220" role="img" aria-labelledby="t d" xml:lang="zh">
+<title id="t">发现因公用事业费欠款而被扣款</title>
+<desc id="d">发现扣款，先核查依据; 查明司法支付令的文号等信息; 获取副本和送达记录; 向签发支付令的治安法官提出异议</desc>
+<style>text{font-family:Arial,"Noto Sans Arabic","Noto Sans CJK SC",sans-serif}.head,.label{fill:#11314e;}.head{font-size:19px;font-weight:700}.label{font-size:15px;font-weight:600}.num{fill:#fff;font-size:13px;font-weight:700}</style>
+<rect x="1" y="1" width="418" height="218" rx="14" fill="#eef5fb" stroke="#bccfdf"/>
+<text x="20" y="29" class="head">发现因公用事业费欠款而被扣款</text>
+<rect x="18" y="46" width="384" height="33" rx="8" fill="#fff" stroke="#c0d0e0"/>
+<circle cx="38" cy="62.5" r="11" fill="#144c74"/>
+<text x="38" y="67.5" text-anchor="middle" class="num">1</text>
+<text x="57" y="68" class="label">发现扣款，先核查依据</text>
+<path d="M 38 80 v 5 m -3 -2 3 3 3 -3" fill="none" stroke="#245a81" stroke-width="1.3"/>
+<rect x="18" y="87" width="384" height="33" rx="8" fill="#fff" stroke="#c0d0e0"/>
+<circle cx="38" cy="103.5" r="11" fill="#144c74"/>
+<text x="38" y="108.5" text-anchor="middle" class="num">2</text>
+<text x="57" y="109" class="label">查明司法支付令的文号等信息</text>
+<path d="M 38 121 v 5 m -3 -2 3 3 3 -3" fill="none" stroke="#245a81" stroke-width="1.3"/>
+<rect x="18" y="128" width="384" height="33" rx="8" fill="#fff" stroke="#c0d0e0"/>
+<circle cx="38" cy="144.5" r="11" fill="#144c74"/>
+<text x="38" y="149.5" text-anchor="middle" class="num">3</text>
+<text x="57" y="150" class="label">获取副本和送达记录</text>
+<path d="M 38 162 v 5 m -3 -2 3 3 3 -3" fill="none" stroke="#245a81" stroke-width="1.3"/>
+<rect x="18" y="169" width="384" height="33" rx="8" fill="#fff" stroke="#c0d0e0"/>
+<circle cx="38" cy="185.5" r="11" fill="#144c74"/>
+<text x="38" y="190.5" text-anchor="middle" class="num">4</text>
+<text x="57" y="191" class="label">向签发支付令的治安法官提出异议</text>
+</svg>
