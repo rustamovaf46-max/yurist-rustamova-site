@@ -350,18 +350,18 @@
       "suspect_languages": {
         "en": {
           "exists": true,
-          "length_ratio": 0.509,
-          "text_characters": 10072
+          "length_ratio": 0.512,
+          "text_characters": 10223
         },
         "zh": {
           "exists": true,
-          "length_ratio": 0.163,
-          "text_characters": 3228
+          "length_ratio": 0.164,
+          "text_characters": 3275
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.407,
-          "text_characters": 8058
+          "length_ratio": 0.408,
+          "text_characters": 8158
         }
       }
     },
@@ -1958,30 +1958,30 @@
     },
     {
       "original": "otmena-sudebnogo-prikaza-za-zhku.html",
-      "ru_text_characters": 19785,
+      "ru_text_characters": 19984,
       "published": "2026-10-19",
       "modified": "2026-12-03",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 10072,
-          "length_ratio_vs_ru": 0.509,
+          "text_characters": 10223,
+          "length_ratio_vs_ru": 0.512,
           "suspected_incomplete": true,
           "published": "2026-11-29",
           "modified": "2026-12-05"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3228,
-          "length_ratio_vs_ru": 0.163,
+          "text_characters": 3275,
+          "length_ratio_vs_ru": 0.164,
           "suspected_incomplete": true,
           "published": "2026-11-29",
           "modified": "2026-12-05"
         },
         "ar": {
           "exists": true,
-          "text_characters": 8058,
-          "length_ratio_vs_ru": 0.407,
+          "text_characters": 8158,
+          "length_ratio_vs_ru": 0.408,
           "suspected_incomplete": true,
           "published": "2026-11-29",
           "modified": "2026-12-05"
