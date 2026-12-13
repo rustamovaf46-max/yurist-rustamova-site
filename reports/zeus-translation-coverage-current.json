@@ -5,8 +5,8 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 56,
-  "pages_expected": 224,
+  "russian_originals": 57,
+  "pages_expected": 228,
   "language_sets_suspected_incomplete": 37,
   "individual_translations_suspected_incomplete": 51,
   "debt": [
@@ -265,8 +265,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.24,
-          "text_characters": 4163
+          "length_ratio": 0.25,
+          "text_characters": 4758
         }
       }
     },
@@ -350,18 +350,18 @@
       "suspect_languages": {
         "en": {
           "exists": true,
-          "length_ratio": 0.512,
-          "text_characters": 10223
+          "length_ratio": 0.553,
+          "text_characters": 12268
         },
         "zh": {
           "exists": true,
-          "length_ratio": 0.164,
-          "text_characters": 3275
+          "length_ratio": 0.178,
+          "text_characters": 3952
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.408,
-          "text_characters": 8158
+          "length_ratio": 0.439,
+          "text_characters": 9749
         }
       }
     },
@@ -452,6 +452,38 @@
     }
   ],
   "page_details": [
+    {
+      "original": "vozvrat-avansa-proektnye-raboty.html",
+      "ru_text_characters": 4264,
+      "published": "2026-12-13",
+      "modified": "2026-12-13",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 4220,
+          "length_ratio_vs_ru": 0.99,
+          "suspected_incomplete": false,
+          "published": "2026-12-13",
+          "modified": "2026-12-13"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 1299,
+          "length_ratio_vs_ru": 0.305,
+          "suspected_incomplete": false,
+          "published": "2026-12-13",
+          "modified": "2026-12-13"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 3285,
+          "length_ratio_vs_ru": 0.77,
+          "suspected_incomplete": false,
+          "published": "2026-12-13",
+          "modified": "2026-12-13"
+        }
+      }
+    },
     {
       "original": "professiya-sudebnogo-predstavitelya-vosem-predlozheniy.html",
       "ru_text_characters": 11983,
@@ -1734,33 +1766,33 @@
     },
     {
       "original": "otkaz-sfr-vklyuchit-stazh-v-pensiyu.html",
-      "ru_text_characters": 17347,
+      "ru_text_characters": 19055,
       "published": "2026-10-26",
-      "modified": "2026-12-05",
+      "modified": "2026-12-13",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 10752,
-          "length_ratio_vs_ru": 0.62,
+          "text_characters": 12575,
+          "length_ratio_vs_ru": 0.66,
           "suspected_incomplete": false,
           "published": "2026-10-26",
-          "modified": "2026-12-05"
+          "modified": "2026-12-13"
         },
         "zh": {
           "exists": true,
-          "text_characters": 4163,
-          "length_ratio_vs_ru": 0.24,
+          "text_characters": 4758,
+          "length_ratio_vs_ru": 0.25,
           "suspected_incomplete": true,
           "published": "2026-10-26",
-          "modified": "2026-12-05"
+          "modified": "2026-12-13"
         },
         "ar": {
           "exists": true,
-          "text_characters": 9165,
-          "length_ratio_vs_ru": 0.528,
+          "text_characters": 10684,
+          "length_ratio_vs_ru": 0.561,
           "suspected_incomplete": false,
           "published": "2026-10-26",
-          "modified": "2026-12-05"
+          "modified": "2026-12-13"
         }
       }
     },
@@ -1958,33 +1990,33 @@
     },
     {
       "original": "otmena-sudebnogo-prikaza-za-zhku.html",
-      "ru_text_characters": 19984,
+      "ru_text_characters": 22197,
       "published": "2026-10-19",
-      "modified": "2026-12-03",
+      "modified": "2026-12-12",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 10223,
-          "length_ratio_vs_ru": 0.512,
+          "text_characters": 12268,
+          "length_ratio_vs_ru": 0.553,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-05"
+          "modified": "2026-12-12"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3275,
-          "length_ratio_vs_ru": 0.164,
+          "text_characters": 3952,
+          "length_ratio_vs_ru": 0.178,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-05"
+          "modified": "2026-12-12"
         },
         "ar": {
           "exists": true,
-          "text_characters": 8158,
-          "length_ratio_vs_ru": 0.408,
+          "text_characters": 9749,
+          "length_ratio_vs_ru": 0.439,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-05"
+          "modified": "2026-12-12"
         }
       }
     },
