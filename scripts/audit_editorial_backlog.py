@@ -132,9 +132,12 @@ def collect(today):
         # This is the first source commit, not necessarily first HTTP 200 on REG.RU.
         if introduced and NEW_START <= introduced <= today:
             new_credits.append({"date": introduced.isoformat(), "path": path})
-        for d in rewrite_days(path, REWRITE_START):
-            if d <= today.isoformat():
-                rewrites.append({"date": d, "path": path})
+        if introduced:
+            for d in rewrite_days(path, REWRITE_START):
+                # A substantial edit on the publication day is part of the new
+                # issue, not a second credit for rewriting an existing article.
+                if introduced.isoformat() < d <= today.isoformat():
+                    rewrites.append({"date": d, "path": path})
         base_body = article_html(ru)
         ru_chars = len(visible(ru))
         ru_headings = len(re.findall(r"<h[23]\b", base_body, re.I))
@@ -178,7 +181,10 @@ def collect(today):
         "original_library_articles": len(legacy),
         "original_articles_rewritten_candidates": len(rewritten_legacy),
         "original_articles_not_yet_rewritten": sorted(legacy - rewritten_legacy),
-        "rewrite_source_deficit_lower_bound": max(0, days_rewrite - len(rewritten_legacy)),
+        # Archive coverage is a fixed set of pages; the daily production
+        # obligation continues after all those pages have been rewritten.
+        # rewrite_days() gives at most one candidate for each path/date.
+        "rewrite_source_deficit_lower_bound": max(0, days_rewrite - len(rewrites)),
         "rewrite_absent_calendar_days": sorted(
             (REWRITE_START + timedelta(days=k)).isoformat() for k in range(days_rewrite)
             if (REWRITE_START + timedelta(days=k)).isoformat() not in {x["date"] for x in rewrites}
