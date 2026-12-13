@@ -3,6 +3,11 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '15 18 * * *' # 21:15 Europe/Moscow
+  pull_request:
+    paths:
+      - 'scripts/audit_editorial_backlog.py'
+      - 'tests/test_editorial_audit_history.py'
+      - '.github/workflows/editorial-debt-ledger.yml'
   push:
     branches: [main]
     paths:
@@ -20,6 +25,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Test editorial ledger accounting
+        run: python3 -m unittest discover -s tests -p 'test_editorial_audit_history.py' -v
       - name: Audit missed publications, rewrites, and incomplete translations
         shell: bash
         run: |
