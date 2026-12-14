@@ -5,11 +5,26 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 57,
-  "pages_expected": 228,
-  "language_sets_suspected_incomplete": 38,
-  "individual_translations_suspected_incomplete": 52,
+  "russian_originals": 59,
+  "pages_expected": 236,
+  "language_sets_suspected_incomplete": 40,
+  "individual_translations_suspected_incomplete": 55,
   "debt": [
+    {
+      "original": "kurenie-na-obshchey-kuhne-kompensatsiya-vs.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.199,
+          "text_characters": 670
+        },
+        "ar": {
+          "exists": true,
+          "length_ratio": 0.517,
+          "text_characters": 1738
+        }
+      }
+    },
     {
       "original": "vozvrat-avansa-proektnye-raboty.html",
       "suspect_languages": {
@@ -17,6 +32,16 @@
           "exists": true,
           "length_ratio": 0.297,
           "text_characters": 1299
+        }
+      }
+    },
+    {
+      "original": "pereplata-zarplaty-schetnaya-oshibka-vs-2026.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.276,
+          "text_characters": 2633
         }
       }
     },
@@ -463,6 +488,38 @@
   ],
   "page_details": [
     {
+      "original": "kurenie-na-obshchey-kuhne-kompensatsiya-vs.html",
+      "ru_text_characters": 3362,
+      "published": "2026-12-14",
+      "modified": "2026-12-14",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 2415,
+          "length_ratio_vs_ru": 0.718,
+          "suspected_incomplete": false,
+          "published": "2026-12-14",
+          "modified": "2026-12-14"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 670,
+          "length_ratio_vs_ru": 0.199,
+          "suspected_incomplete": true,
+          "published": "2026-12-14",
+          "modified": "2026-12-14"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 1738,
+          "length_ratio_vs_ru": 0.517,
+          "suspected_incomplete": true,
+          "published": "2026-12-14",
+          "modified": "2026-12-14"
+        }
+      }
+    },
+    {
       "original": "vozvrat-avansa-proektnye-raboty.html",
       "ru_text_characters": 4368,
       "published": "2026-12-13",
@@ -491,6 +548,38 @@
           "suspected_incomplete": false,
           "published": "2026-12-13",
           "modified": "2026-12-13"
+        }
+      }
+    },
+    {
+      "original": "pereplata-zarplaty-schetnaya-oshibka-vs-2026.html",
+      "ru_text_characters": 9531,
+      "published": "2026-11-22",
+      "modified": "2026-12-14",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 8753,
+          "length_ratio_vs_ru": 0.918,
+          "suspected_incomplete": false,
+          "published": "2026-11-22",
+          "modified": "2026-12-14"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 2633,
+          "length_ratio_vs_ru": 0.276,
+          "suspected_incomplete": true,
+          "published": "2026-11-22",
+          "modified": "2026-12-14"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 6575,
+          "length_ratio_vs_ru": 0.69,
+          "suspected_incomplete": false,
+          "published": "2026-11-22",
+          "modified": "2026-12-14"
         }
       }
     },
