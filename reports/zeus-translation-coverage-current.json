@@ -7,9 +7,19 @@
   },
   "russian_originals": 57,
   "pages_expected": 228,
-  "language_sets_suspected_incomplete": 37,
-  "individual_translations_suspected_incomplete": 51,
+  "language_sets_suspected_incomplete": 38,
+  "individual_translations_suspected_incomplete": 52,
   "debt": [
+    {
+      "original": "vozvrat-avansa-proektnye-raboty.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.297,
+          "text_characters": 1299
+        }
+      }
+    },
     {
       "original": "obzhalovanie-otkaza-notariusa-nasledstvo.html",
       "suspect_languages": {
@@ -330,17 +340,17 @@
       "suspect_languages": {
         "en": {
           "exists": true,
-          "length_ratio": 0.586,
+          "length_ratio": 0.581,
           "text_characters": 12446
         },
         "zh": {
           "exists": true,
-          "length_ratio": 0.181,
+          "length_ratio": 0.179,
           "text_characters": 3837
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.446,
+          "length_ratio": 0.442,
           "text_characters": 9465
         }
       }
@@ -454,14 +464,14 @@
   "page_details": [
     {
       "original": "vozvrat-avansa-proektnye-raboty.html",
-      "ru_text_characters": 4264,
+      "ru_text_characters": 4368,
       "published": "2026-12-13",
       "modified": "2026-12-13",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 4220,
-          "length_ratio_vs_ru": 0.99,
+          "length_ratio_vs_ru": 0.966,
           "suspected_incomplete": false,
           "published": "2026-12-13",
           "modified": "2026-12-13"
@@ -469,15 +479,15 @@
         "zh": {
           "exists": true,
           "text_characters": 1299,
-          "length_ratio_vs_ru": 0.305,
-          "suspected_incomplete": false,
+          "length_ratio_vs_ru": 0.297,
+          "suspected_incomplete": true,
           "published": "2026-12-13",
           "modified": "2026-12-13"
         },
         "ar": {
           "exists": true,
           "text_characters": 3285,
-          "length_ratio_vs_ru": 0.77,
+          "length_ratio_vs_ru": 0.752,
           "suspected_incomplete": false,
           "published": "2026-12-13",
           "modified": "2026-12-13"
@@ -1062,14 +1072,14 @@
     },
     {
       "original": "dop-repeated-sudebnaya-ekspertiza-gpk-apk-2026.html",
-      "ru_text_characters": 5893,
+      "ru_text_characters": 6003,
       "published": "2026-11-28",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 6106,
-          "length_ratio_vs_ru": 1.036,
+          "length_ratio_vs_ru": 1.017,
           "suspected_incomplete": false,
           "published": "2026-11-28",
           "modified": "2026-12-05"
@@ -1077,7 +1087,7 @@
         "zh": {
           "exists": true,
           "text_characters": 1826,
-          "length_ratio_vs_ru": 0.31,
+          "length_ratio_vs_ru": 0.304,
           "suspected_incomplete": false,
           "published": "2026-11-28",
           "modified": "2026-12-05"
@@ -1085,7 +1095,7 @@
         "ar": {
           "exists": true,
           "text_characters": 4674,
-          "length_ratio_vs_ru": 0.793,
+          "length_ratio_vs_ru": 0.779,
           "suspected_incomplete": false,
           "published": "2026-11-28",
           "modified": "2026-12-05"
@@ -1958,14 +1968,14 @@
     },
     {
       "original": "zaliv-kvartiry-sosed-ili-upravlyayushchaya-kompaniya.html",
-      "ru_text_characters": 21234,
+      "ru_text_characters": 21423,
       "published": "2026-10-20",
       "modified": "2026-12-09",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 12446,
-          "length_ratio_vs_ru": 0.586,
+          "length_ratio_vs_ru": 0.581,
           "suspected_incomplete": true,
           "published": "2026-11-29",
           "modified": "2026-12-09"
@@ -1973,7 +1983,7 @@
         "zh": {
           "exists": true,
           "text_characters": 3837,
-          "length_ratio_vs_ru": 0.181,
+          "length_ratio_vs_ru": 0.179,
           "suspected_incomplete": true,
           "published": "2026-11-29",
           "modified": "2026-12-09"
@@ -1981,7 +1991,7 @@
         "ar": {
           "exists": true,
           "text_characters": 9465,
-          "length_ratio_vs_ru": 0.446,
+          "length_ratio_vs_ru": 0.442,
           "suspected_incomplete": true,
           "published": "2026-11-29",
           "modified": "2026-12-09"
