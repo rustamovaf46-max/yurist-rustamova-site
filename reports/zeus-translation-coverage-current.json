@@ -5,8 +5,8 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 59,
-  "pages_expected": 236,
+  "russian_originals": 60,
+  "pages_expected": 240,
   "language_sets_suspected_incomplete": 40,
   "individual_translations_suspected_incomplete": 55,
   "debt": [
@@ -15,13 +15,13 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.199,
-          "text_characters": 670
+          "length_ratio": 0.196,
+          "text_characters": 682
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.517,
-          "text_characters": 1738
+          "length_ratio": 0.506,
+          "text_characters": 1755
         }
       }
     },
@@ -40,8 +40,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.276,
-          "text_characters": 2633
+          "length_ratio": 0.29,
+          "text_characters": 2768
         }
       }
     },
@@ -488,31 +488,63 @@
   ],
   "page_details": [
     {
+      "original": "otdelnyy-platezh-za-stoyak-v-kvitantsii.html",
+      "ru_text_characters": 4095,
+      "published": "2026-12-15",
+      "modified": "2026-12-15",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 4414,
+          "length_ratio_vs_ru": 1.078,
+          "suspected_incomplete": false,
+          "published": "2026-12-15",
+          "modified": "2026-12-15"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 1314,
+          "length_ratio_vs_ru": 0.321,
+          "suspected_incomplete": false,
+          "published": "2026-12-15",
+          "modified": "2026-12-15"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 3425,
+          "length_ratio_vs_ru": 0.836,
+          "suspected_incomplete": false,
+          "published": "2026-12-15",
+          "modified": "2026-12-15"
+        }
+      }
+    },
+    {
       "original": "kurenie-na-obshchey-kuhne-kompensatsiya-vs.html",
-      "ru_text_characters": 3362,
+      "ru_text_characters": 3471,
       "published": "2026-12-14",
       "modified": "2026-12-14",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 2415,
-          "length_ratio_vs_ru": 0.718,
+          "text_characters": 2432,
+          "length_ratio_vs_ru": 0.701,
           "suspected_incomplete": false,
           "published": "2026-12-14",
           "modified": "2026-12-14"
         },
         "zh": {
           "exists": true,
-          "text_characters": 670,
-          "length_ratio_vs_ru": 0.199,
+          "text_characters": 682,
+          "length_ratio_vs_ru": 0.196,
           "suspected_incomplete": true,
           "published": "2026-12-14",
           "modified": "2026-12-14"
         },
         "ar": {
           "exists": true,
-          "text_characters": 1738,
-          "length_ratio_vs_ru": 0.517,
+          "text_characters": 1755,
+          "length_ratio_vs_ru": 0.506,
           "suspected_incomplete": true,
           "published": "2026-12-14",
           "modified": "2026-12-14"
@@ -555,31 +587,31 @@
       "original": "pereplata-zarplaty-schetnaya-oshibka-vs-2026.html",
       "ru_text_characters": 9531,
       "published": "2026-11-22",
-      "modified": "2026-12-14",
+      "modified": "2026-12-15",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 8753,
-          "length_ratio_vs_ru": 0.918,
+          "text_characters": 9090,
+          "length_ratio_vs_ru": 0.954,
           "suspected_incomplete": false,
           "published": "2026-11-22",
-          "modified": "2026-12-14"
+          "modified": "2026-12-15"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2633,
-          "length_ratio_vs_ru": 0.276,
+          "text_characters": 2768,
+          "length_ratio_vs_ru": 0.29,
           "suspected_incomplete": true,
           "published": "2026-11-22",
-          "modified": "2026-12-14"
+          "modified": "2026-12-15"
         },
         "ar": {
           "exists": true,
-          "text_characters": 6575,
-          "length_ratio_vs_ru": 0.69,
+          "text_characters": 6869,
+          "length_ratio_vs_ru": 0.721,
           "suspected_incomplete": false,
           "published": "2026-11-22",
-          "modified": "2026-12-14"
+          "modified": "2026-12-15"
         }
       }
     },
