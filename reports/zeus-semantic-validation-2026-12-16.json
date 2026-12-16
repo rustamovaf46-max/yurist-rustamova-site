@@ -1,0 +1,15 @@
+{
+  "baseline_queries": 1039,
+  "supplement_queries": 57,
+  "unique_language_query_pairs": 1096,
+  "sitemap_urls": 456,
+  "covered_canonical_urls": 456,
+  "fragment_targets": 42,
+  "supplement_by_language": {
+    "ar": 14,
+    "en": 14,
+    "ru": 15,
+    "zh": 14
+  },
+  "limitation": "Editorial mapping only; no frequency data or search index guarantee."
+}
