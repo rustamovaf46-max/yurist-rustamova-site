@@ -55,7 +55,8 @@ class LibraryCoverage(unittest.TestCase):
             c.feed((ROOT / filename).read_text("utf-8"))
         links = [path.lstrip("/") for path, _ in c.cards]
         self.assertEqual(len(links), len(set(links)), "Duplicated legal-article cards")
-        allowed = {"land", "housing", "family", "inheritance", "business", "other"}
+        allowed = {"land", "housing", "family", "inheritance", "business", "other",
+                   "procedure", "pension-social", "labor", "profession"}
         self.assertTrue(all(category in allowed for _, category in c.cards))
         self.assertFalse(set(links) - urls, "Library card missing from sitemap")
         self.assertTrue(all((ROOT / path).is_file() for path in links))
@@ -76,6 +77,14 @@ class LibraryCoverage(unittest.TestCase):
         missing = sorted(set(required) - set(links))
         self.assertFalse(missing, "New legal articles absent from editorial library: " + ", ".join(missing))
         print("EDITORIAL LIBRARY PASS:", len(links), "cards, all", len(required), "recent legal Article/NewsArticle pages included")
+
+    def test_primary_library_filters_cover_every_card(self):
+        html = (ROOT / "sudebnaya-praktika-i-obraztsy.html").read_text("utf-8")
+        catalog = Cards()
+        catalog.feed(html)
+        filters = re.findall(r'<button\b[^>]*\bdata-filter="([^"]+)"', html)
+        self.assertEqual(len(filters), len(set(filters)), "Duplicate filter")
+        self.assertEqual(set(filters) - {"all"}, {category for _, category in catalog.cards})
 
     def test_technical_articles_are_in_the_project_showcase_not_legal_catalogs(self):
         catalogs = Cards()
