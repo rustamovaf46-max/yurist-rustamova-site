@@ -5,8 +5,8 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 60,
-  "pages_expected": 240,
+  "russian_originals": 61,
+  "pages_expected": 244,
   "language_sets_suspected_incomplete": 39,
   "individual_translations_suspected_incomplete": 54,
   "debt": [
@@ -281,7 +281,7 @@
         "zh": {
           "exists": true,
           "length_ratio": 0.298,
-          "text_characters": 5744
+          "text_characters": 6141
         }
       }
     },
@@ -355,17 +355,17 @@
       "suspect_languages": {
         "en": {
           "exists": true,
-          "length_ratio": 0.581,
+          "length_ratio": 0.577,
           "text_characters": 12446
         },
         "zh": {
           "exists": true,
-          "length_ratio": 0.179,
+          "length_ratio": 0.178,
           "text_characters": 3837
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.442,
+          "length_ratio": 0.439,
           "text_characters": 9465
         }
       }
@@ -477,6 +477,38 @@
     }
   ],
   "page_details": [
+    {
+      "original": "predyavlenie-ispolnitelnogo-lista-po-mirovomu-soglasheniyu.html",
+      "ru_text_characters": 4656,
+      "published": "2026-12-16",
+      "modified": "2026-12-16",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 4747,
+          "length_ratio_vs_ru": 1.02,
+          "suspected_incomplete": false,
+          "published": "2026-12-16",
+          "modified": "2026-12-16"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 1595,
+          "length_ratio_vs_ru": 0.343,
+          "suspected_incomplete": false,
+          "published": "2026-12-16",
+          "modified": "2026-12-16"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 4003,
+          "length_ratio_vs_ru": 0.86,
+          "suspected_incomplete": false,
+          "published": "2026-12-16",
+          "modified": "2026-12-16"
+        }
+      }
+    },
     {
       "original": "otdelnyy-platezh-za-stoyak-v-kvitantsii.html",
       "ru_text_characters": 4095,
@@ -709,24 +741,24 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 2488,
-          "length_ratio_vs_ru": 0.86,
+          "text_characters": 2906,
+          "length_ratio_vs_ru": 1.004,
           "suspected_incomplete": false,
           "published": "2026-12-09",
           "modified": "2026-12-09"
         },
         "zh": {
           "exists": true,
-          "text_characters": 986,
-          "length_ratio_vs_ru": 0.341,
+          "text_characters": 1124,
+          "length_ratio_vs_ru": 0.388,
           "suspected_incomplete": false,
           "published": "2026-12-09",
           "modified": "2026-12-09"
         },
         "ar": {
           "exists": true,
-          "text_characters": 2142,
-          "length_ratio_vs_ru": 0.74,
+          "text_characters": 2508,
+          "length_ratio_vs_ru": 0.867,
           "suspected_incomplete": false,
           "published": "2026-12-09",
           "modified": "2026-12-09"
@@ -799,13 +831,13 @@
     },
     {
       "original": "obzhalovanie-otkaza-notariusa-nasledstvo.html",
-      "ru_text_characters": 11245,
+      "ru_text_characters": 11362,
       "published": "2026-12-06",
       "modified": "2026-12-16",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 10886,
+          "text_characters": 10994,
           "length_ratio_vs_ru": 0.968,
           "suspected_incomplete": false,
           "published": "2026-12-06",
@@ -813,7 +845,7 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 3369,
+          "text_characters": 3405,
           "length_ratio_vs_ru": 0.3,
           "suspected_incomplete": false,
           "published": "2026-12-06",
@@ -821,7 +853,7 @@
         },
         "ar": {
           "exists": true,
-          "text_characters": 8284,
+          "text_characters": 8379,
           "length_ratio_vs_ru": 0.737,
           "suspected_incomplete": false,
           "published": "2026-12-06",
@@ -1855,33 +1887,33 @@
     },
     {
       "original": "fakticheskoe-prinyatie-nasledstva-cherez-sud.html",
-      "ru_text_characters": 19284,
+      "ru_text_characters": 20596,
       "published": "2026-10-27",
-      "modified": "2026-12-11",
+      "modified": "2026-12-16",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 16143,
-          "length_ratio_vs_ru": 0.837,
+          "text_characters": 17446,
+          "length_ratio_vs_ru": 0.847,
           "suspected_incomplete": false,
           "published": "2026-10-27",
-          "modified": "2026-12-11"
+          "modified": "2026-12-16"
         },
         "zh": {
           "exists": true,
-          "text_characters": 5744,
+          "text_characters": 6141,
           "length_ratio_vs_ru": 0.298,
           "suspected_incomplete": true,
           "published": "2026-10-27",
-          "modified": "2026-12-11"
+          "modified": "2026-12-16"
         },
         "ar": {
           "exists": true,
-          "text_characters": 13404,
-          "length_ratio_vs_ru": 0.695,
+          "text_characters": 14420,
+          "length_ratio_vs_ru": 0.7,
           "suspected_incomplete": false,
           "published": "2026-10-27",
-          "modified": "2026-12-11"
+          "modified": "2026-12-16"
         }
       }
     },
@@ -2079,14 +2111,14 @@
     },
     {
       "original": "zaliv-kvartiry-sosed-ili-upravlyayushchaya-kompaniya.html",
-      "ru_text_characters": 21423,
+      "ru_text_characters": 21559,
       "published": "2026-10-20",
       "modified": "2026-12-09",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 12446,
-          "length_ratio_vs_ru": 0.581,
+          "length_ratio_vs_ru": 0.577,
           "suspected_incomplete": true,
           "published": "2026-11-29",
           "modified": "2026-12-09"
@@ -2094,7 +2126,7 @@
         "zh": {
           "exists": true,
           "text_characters": 3837,
-          "length_ratio_vs_ru": 0.179,
+          "length_ratio_vs_ru": 0.178,
           "suspected_incomplete": true,
           "published": "2026-11-29",
           "modified": "2026-12-09"
@@ -2102,7 +2134,7 @@
         "ar": {
           "exists": true,
           "text_characters": 9465,
-          "length_ratio_vs_ru": 0.442,
+          "length_ratio_vs_ru": 0.439,
           "suspected_incomplete": true,
           "published": "2026-11-29",
           "modified": "2026-12-09"
