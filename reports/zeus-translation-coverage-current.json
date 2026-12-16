@@ -7,8 +7,8 @@
   },
   "russian_originals": 60,
   "pages_expected": 240,
-  "language_sets_suspected_incomplete": 40,
-  "individual_translations_suspected_incomplete": 55,
+  "language_sets_suspected_incomplete": 39,
+  "individual_translations_suspected_incomplete": 54,
   "debt": [
     {
       "original": "kurenie-na-obshchey-kuhne-kompensatsiya-vs.html",
@@ -42,16 +42,6 @@
           "exists": true,
           "length_ratio": 0.29,
           "text_characters": 2768
-        }
-      }
-    },
-    {
-      "original": "obzhalovanie-otkaza-notariusa-nasledstvo.html",
-      "suspect_languages": {
-        "zh": {
-          "exists": true,
-          "length_ratio": 0.293,
-          "text_characters": 2773
         }
       }
     },
@@ -809,33 +799,33 @@
     },
     {
       "original": "obzhalovanie-otkaza-notariusa-nasledstvo.html",
-      "ru_text_characters": 9467,
+      "ru_text_characters": 11245,
       "published": "2026-12-06",
-      "modified": "2026-12-10",
+      "modified": "2026-12-16",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 8936,
-          "length_ratio_vs_ru": 0.944,
+          "text_characters": 10886,
+          "length_ratio_vs_ru": 0.968,
           "suspected_incomplete": false,
           "published": "2026-12-06",
-          "modified": "2026-12-10"
+          "modified": "2026-12-16"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2773,
-          "length_ratio_vs_ru": 0.293,
-          "suspected_incomplete": true,
+          "text_characters": 3369,
+          "length_ratio_vs_ru": 0.3,
+          "suspected_incomplete": false,
           "published": "2026-12-06",
-          "modified": "2026-12-10"
+          "modified": "2026-12-16"
         },
         "ar": {
           "exists": true,
-          "text_characters": 6734,
-          "length_ratio_vs_ru": 0.711,
+          "text_characters": 8284,
+          "length_ratio_vs_ru": 0.737,
           "suspected_incomplete": false,
           "published": "2026-12-06",
-          "modified": "2026-12-10"
+          "modified": "2026-12-16"
         }
       }
     },
