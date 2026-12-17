@@ -290,8 +290,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.25,
-          "text_characters": 4758
+          "length_ratio": 0.257,
+          "text_characters": 5227
         }
       }
     },
@@ -479,30 +479,30 @@
   "page_details": [
     {
       "original": "konferentsiya-budushchee-sudebnogo-predstavitelya-21-dekabrya-2026.html",
-      "ru_text_characters": 3870,
+      "ru_text_characters": 4035,
       "published": "2026-12-17",
       "modified": "2026-12-17",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 4179,
-          "length_ratio_vs_ru": 1.08,
+          "text_characters": 4392,
+          "length_ratio_vs_ru": 1.088,
           "suspected_incomplete": false,
           "published": "2026-12-17",
           "modified": "2026-12-17"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1260,
-          "length_ratio_vs_ru": 0.326,
+          "text_characters": 1331,
+          "length_ratio_vs_ru": 0.33,
           "suspected_incomplete": false,
           "published": "2026-12-17",
           "modified": "2026-12-17"
         },
         "ar": {
           "exists": true,
-          "text_characters": 3472,
-          "length_ratio_vs_ru": 0.897,
+          "text_characters": 3641,
+          "length_ratio_vs_ru": 0.902,
           "suspected_incomplete": false,
           "published": "2026-12-17",
           "modified": "2026-12-17"
@@ -1983,30 +1983,30 @@
     },
     {
       "original": "otkaz-sfr-vklyuchit-stazh-v-pensiyu.html",
-      "ru_text_characters": 19055,
+      "ru_text_characters": 20366,
       "published": "2026-10-26",
       "modified": "2026-12-13",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 12575,
-          "length_ratio_vs_ru": 0.66,
+          "text_characters": 14004,
+          "length_ratio_vs_ru": 0.688,
           "suspected_incomplete": false,
           "published": "2026-10-26",
           "modified": "2026-12-13"
         },
         "zh": {
           "exists": true,
-          "text_characters": 4758,
-          "length_ratio_vs_ru": 0.25,
+          "text_characters": 5227,
+          "length_ratio_vs_ru": 0.257,
           "suspected_incomplete": true,
           "published": "2026-10-26",
           "modified": "2026-12-13"
         },
         "ar": {
           "exists": true,
-          "text_characters": 10684,
-          "length_ratio_vs_ru": 0.561,
+          "text_characters": 11904,
+          "length_ratio_vs_ru": 0.585,
           "suspected_incomplete": false,
           "published": "2026-10-26",
           "modified": "2026-12-13"
