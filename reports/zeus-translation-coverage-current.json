@@ -5,8 +5,8 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 61,
-  "pages_expected": 244,
+  "russian_originals": 63,
+  "pages_expected": 252,
   "language_sets_suspected_incomplete": 39,
   "individual_translations_suspected_incomplete": 54,
   "debt": [
@@ -478,6 +478,70 @@
   ],
   "page_details": [
     {
+      "original": "konferentsiya-budushchee-sudebnogo-predstavitelya-21-dekabrya-2026.html",
+      "ru_text_characters": 3870,
+      "published": "2026-12-17",
+      "modified": "2026-12-17",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 4179,
+          "length_ratio_vs_ru": 1.08,
+          "suspected_incomplete": false,
+          "published": "2026-12-17",
+          "modified": "2026-12-17"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 1260,
+          "length_ratio_vs_ru": 0.326,
+          "suspected_incomplete": false,
+          "published": "2026-12-17",
+          "modified": "2026-12-17"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 3472,
+          "length_ratio_vs_ru": 0.897,
+          "suspected_incomplete": false,
+          "published": "2026-12-17",
+          "modified": "2026-12-17"
+        }
+      }
+    },
+    {
+      "original": "apellyatsionnaya-zhaloba-ostavlena-bez-dvizheniya-gpk.html",
+      "ru_text_characters": 2999,
+      "published": "2026-12-17",
+      "modified": "2026-12-17",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 3127,
+          "length_ratio_vs_ru": 1.043,
+          "suspected_incomplete": false,
+          "published": "2026-12-17",
+          "modified": "2026-12-17"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 998,
+          "length_ratio_vs_ru": 0.333,
+          "suspected_incomplete": false,
+          "published": "2026-12-17",
+          "modified": "2026-12-17"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 2717,
+          "length_ratio_vs_ru": 0.906,
+          "suspected_incomplete": false,
+          "published": "2026-12-17",
+          "modified": "2026-12-17"
+        }
+      }
+    },
+    {
       "original": "predyavlenie-ispolnitelnogo-lista-po-mirovomu-soglasheniyu.html",
       "ru_text_characters": 4656,
       "published": "2026-12-16",
@@ -639,14 +703,14 @@
     },
     {
       "original": "professiya-sudebnogo-predstavitelya-vosem-predlozheniy.html",
-      "ru_text_characters": 11983,
+      "ru_text_characters": 12051,
       "published": "2026-12-11",
       "modified": "2026-12-11",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 13319,
-          "length_ratio_vs_ru": 1.111,
+          "length_ratio_vs_ru": 1.105,
           "suspected_incomplete": false,
           "published": "2026-12-11",
           "modified": "2026-12-11"
@@ -654,7 +718,7 @@
         "zh": {
           "exists": true,
           "text_characters": 3723,
-          "length_ratio_vs_ru": 0.311,
+          "length_ratio_vs_ru": 0.309,
           "suspected_incomplete": false,
           "published": "2026-12-11",
           "modified": "2026-12-11"
@@ -662,7 +726,7 @@
         "ar": {
           "exists": true,
           "text_characters": 10404,
-          "length_ratio_vs_ru": 0.868,
+          "length_ratio_vs_ru": 0.863,
           "suspected_incomplete": false,
           "published": "2026-12-11",
           "modified": "2026-12-11"
