@@ -479,13 +479,13 @@
   "page_details": [
     {
       "original": "konferentsiya-budushchee-sudebnogo-predstavitelya-21-dekabrya-2026.html",
-      "ru_text_characters": 4035,
+      "ru_text_characters": 4131,
       "published": "2026-12-17",
       "modified": "2026-12-17",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 4392,
+          "text_characters": 4493,
           "length_ratio_vs_ru": 1.088,
           "suspected_incomplete": false,
           "published": "2026-12-17",
@@ -493,16 +493,16 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 1331,
-          "length_ratio_vs_ru": 0.33,
+          "text_characters": 1371,
+          "length_ratio_vs_ru": 0.332,
           "suspected_incomplete": false,
           "published": "2026-12-17",
           "modified": "2026-12-17"
         },
         "ar": {
           "exists": true,
-          "text_characters": 3641,
-          "length_ratio_vs_ru": 0.902,
+          "text_characters": 3736,
+          "length_ratio_vs_ru": 0.904,
           "suspected_incomplete": false,
           "published": "2026-12-17",
           "modified": "2026-12-17"
@@ -1215,30 +1215,30 @@
     },
     {
       "original": "vosstanovlenie-sroka-apellyatsii-gpk-2026.html",
-      "ru_text_characters": 5456,
+      "ru_text_characters": 5542,
       "published": "2026-12-01",
       "modified": "2026-12-02",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 4927,
-          "length_ratio_vs_ru": 0.903,
+          "text_characters": 5032,
+          "length_ratio_vs_ru": 0.908,
           "suspected_incomplete": false,
           "published": "2026-12-01",
           "modified": "2026-12-02"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1810,
-          "length_ratio_vs_ru": 0.332,
+          "text_characters": 1853,
+          "length_ratio_vs_ru": 0.334,
           "suspected_incomplete": false,
           "published": "2026-12-01",
           "modified": "2026-12-02"
         },
         "ar": {
           "exists": true,
-          "text_characters": 4171,
-          "length_ratio_vs_ru": 0.764,
+          "text_characters": 4251,
+          "length_ratio_vs_ru": 0.767,
           "suspected_incomplete": false,
           "published": "2026-12-01",
           "modified": "2026-12-02"
