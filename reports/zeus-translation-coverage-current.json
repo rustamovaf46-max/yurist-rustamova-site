@@ -5,8 +5,8 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 63,
-  "pages_expected": 252,
+  "russian_originals": 64,
+  "pages_expected": 256,
   "language_sets_suspected_incomplete": 39,
   "individual_translations_suspected_incomplete": 54,
   "debt": [
@@ -478,34 +478,66 @@
   ],
   "page_details": [
     {
-      "original": "konferentsiya-budushchee-sudebnogo-predstavitelya-21-dekabrya-2026.html",
-      "ru_text_characters": 4131,
-      "published": "2026-12-17",
-      "modified": "2026-12-17",
+      "original": "konferentsiya-21-dekabrya-rassylka-zavershena.html",
+      "ru_text_characters": 2140,
+      "published": "2026-12-18",
+      "modified": "2026-12-18",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 4493,
-          "length_ratio_vs_ru": 1.088,
+          "text_characters": 2234,
+          "length_ratio_vs_ru": 1.044,
           "suspected_incomplete": false,
-          "published": "2026-12-17",
-          "modified": "2026-12-17"
+          "published": "2026-12-18",
+          "modified": "2026-12-18"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1371,
-          "length_ratio_vs_ru": 0.332,
+          "text_characters": 769,
+          "length_ratio_vs_ru": 0.359,
           "suspected_incomplete": false,
-          "published": "2026-12-17",
-          "modified": "2026-12-17"
+          "published": "2026-12-18",
+          "modified": "2026-12-18"
         },
         "ar": {
           "exists": true,
-          "text_characters": 3736,
-          "length_ratio_vs_ru": 0.904,
+          "text_characters": 1912,
+          "length_ratio_vs_ru": 0.893,
+          "suspected_incomplete": false,
+          "published": "2026-12-18",
+          "modified": "2026-12-18"
+        }
+      }
+    },
+    {
+      "original": "konferentsiya-budushchee-sudebnogo-predstavitelya-21-dekabrya-2026.html",
+      "ru_text_characters": 4175,
+      "published": "2026-12-17",
+      "modified": "2026-12-18",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 4529,
+          "length_ratio_vs_ru": 1.085,
           "suspected_incomplete": false,
           "published": "2026-12-17",
-          "modified": "2026-12-17"
+          "modified": "2026-12-18"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 1382,
+          "length_ratio_vs_ru": 0.331,
+          "suspected_incomplete": false,
+          "published": "2026-12-17",
+          "modified": "2026-12-18"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 3745,
+          "length_ratio_vs_ru": 0.897,
+          "suspected_incomplete": false,
+          "published": "2026-12-17",
+          "modified": "2026-12-18"
         }
       }
     },
