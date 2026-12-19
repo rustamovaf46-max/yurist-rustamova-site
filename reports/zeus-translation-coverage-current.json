@@ -7,9 +7,29 @@
   },
   "russian_originals": 64,
   "pages_expected": 256,
-  "language_sets_suspected_incomplete": 39,
-  "individual_translations_suspected_incomplete": 54,
+  "language_sets_suspected_incomplete": 40,
+  "individual_translations_suspected_incomplete": 57,
   "debt": [
+    {
+      "original": "konferentsiya-21-dekabrya-rassylka-zavershena.html",
+      "suspect_languages": {
+        "en": {
+          "exists": true,
+          "length_ratio": 0.011,
+          "text_characters": 2234
+        },
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.004,
+          "text_characters": 769
+        },
+        "ar": {
+          "exists": true,
+          "length_ratio": 0.009,
+          "text_characters": 1912
+        }
+      }
+    },
     {
       "original": "kurenie-na-obshchey-kuhne-kompensatsiya-vs.html",
       "suspect_languages": {
@@ -479,31 +499,31 @@
   "page_details": [
     {
       "original": "konferentsiya-21-dekabrya-rassylka-zavershena.html",
-      "ru_text_characters": 2140,
+      "ru_text_characters": 202632,
       "published": "2026-12-18",
-      "modified": "2026-12-18",
+      "modified": "2026-12-19",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 2234,
-          "length_ratio_vs_ru": 1.044,
-          "suspected_incomplete": false,
+          "length_ratio_vs_ru": 0.011,
+          "suspected_incomplete": true,
           "published": "2026-12-18",
           "modified": "2026-12-18"
         },
         "zh": {
           "exists": true,
           "text_characters": 769,
-          "length_ratio_vs_ru": 0.359,
-          "suspected_incomplete": false,
+          "length_ratio_vs_ru": 0.004,
+          "suspected_incomplete": true,
           "published": "2026-12-18",
           "modified": "2026-12-18"
         },
         "ar": {
           "exists": true,
           "text_characters": 1912,
-          "length_ratio_vs_ru": 0.893,
-          "suspected_incomplete": false,
+          "length_ratio_vs_ru": 0.009,
+          "suspected_incomplete": true,
           "published": "2026-12-18",
           "modified": "2026-12-18"
         }
