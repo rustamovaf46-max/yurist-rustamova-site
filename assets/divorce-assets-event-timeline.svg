@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<title>Separate event timeline for each asset</title>
+<rect width="1200" height="675" rx="28" fill="#19273b"/>
+<circle cx="613" cy="334" r="290" fill="#31465e"/>
+<rect x="163" y="146" width="873" height="382" rx="29" fill="#24374f" stroke="#cda46b" stroke-width="8"/>
+<path d="M302 146v382M163 244h873M163 338h873M163 433h873" stroke="#9bb1c4" stroke-width="6" opacity=".8"/>
+<g fill="none" stroke="#e1b979" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M202 197l32-25 34 25v29h-66zM227 226v-19h15v19"/>
+<path d="M199 310v-20l15-19h39l15 19v20zM209 310v10m49-10v10M205 290h58"/>
+<rect x="201" y="366" width="67" height="40" rx="6"/><path d="M201 379h67m-52 15h15"/>
+<path d="M209 464h49v38h-49zM217 474h33m-33 10h26"/>
+<path d="M345 195h590m-590 96h590m-590 95h590m-590 95h590"/>
+</g>
+<g fill="#8bd3b1" stroke="#1b2a3c" stroke-width="5">
+<circle cx="543" cy="195" r="14"/><circle cx="673" cy="291" r="14"/><circle cx="456" cy="386" r="14"/><circle cx="800" cy="481" r="14"/>
+</g>
+</svg>
