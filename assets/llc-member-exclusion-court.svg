@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="illustration-title illustration-desc">
+<title id="illustration-title">LLC membership dispute in court</title>
+<desc id="illustration-desc">Members’ meeting minutes with one vote highlighted, beside a courthouse.</desc>
+<rect width="1200" height="630" rx="26" fill="#efe9df"/>
+<rect x="35" y="35" width="1130" height="560" rx="21" fill="none" stroke="#b69669" stroke-width="2"/>
+<rect x="150" y="114" width="393" height="408" rx="24" fill="#17342e" opacity=".14"/>
+<rect x="132" y="95" width="393" height="408" rx="24" fill="#fffdf7" stroke="#294940" stroke-width="5"/>
+<path d="M177 154h303m-303 29h200" fill="none" stroke="#294940" stroke-width="10" stroke-linecap="round"/>
+<g fill="#e1eadf"><rect x="170" y="225" width="316" height="61" rx="12"/><rect x="170" y="374" width="316" height="61" rx="12"/></g>
+<rect x="170" y="299" width="316" height="61" rx="12" fill="#ead6b9" stroke="#946c3c" stroke-width="3"/>
+<g fill="#294940"><circle cx="206" cy="255" r="13"/><circle cx="206" cy="329" r="13"/><circle cx="206" cy="404" r="13"/></g>
+<path d="M239 255h178m-178 74h128m-128 75h178" stroke="#294940" stroke-width="8" stroke-linecap="round"/>
+<path d="M442 316l12 13-12 13m-13-13h24" stroke="#946c3c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M564 321h71" stroke="#946c3c" stroke-width="5" stroke-dasharray="8 12" stroke-linecap="round"/>
+<circle cx="842" cy="316" r="214" fill="#dbe5d8"/>
+<path d="M656 258l186-105 187 105z" fill="#24443a" stroke="#17342e" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="842" cy="211" r="16" fill="#c6a575"/>
+<path d="M689 281h306m-317 164h328m-349 25h369" stroke="#17342e" stroke-width="16" stroke-linecap="round"/>
+<path d="M722 303v122m81-122v122m80-122v122m81-122v122" stroke="#24443a" stroke-width="20" stroke-linecap="round"/>
+</svg>
