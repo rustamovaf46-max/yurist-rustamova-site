@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<title>Court expenses by procedural stage</title><rect width="1200" height="675" rx="28" fill="#19273b"/><circle cx="605" cy="334" r="290" fill="#31465e"/>
+<g fill="#24374f" stroke="#cda46b" stroke-width="8"><rect x="162" y="156" width="875" height="362" rx="29"/></g>
+<g fill="none" stroke="#b6c8d7" stroke-width="6" stroke-linecap="round"><path d="M162 249h875m-875 136h875M366 156v362m230-362v362m214-362v362"/></g>
+<g fill="none" stroke="#cda46b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M215 199h94m-74-17v35m51-35v35M419 185h110v41H419zM435 201h80m-80 13h63M649 188h103v34H649zM662 198h76m-76 15h65M871 188h103v35H871zM889 203l14 11 22-18"/>
+<path d="M213 312h110m-103 134h102M421 316h115m-115 130h115M641 316h116m-116 130h116"/></g><g fill="none" stroke="#8bd3b1" stroke-width="9" stroke-linecap="round"><path d="M873 310l24 23 44-50m-68 163 24 23 44-50"/></g></svg>
