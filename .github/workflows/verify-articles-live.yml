@@ -418,7 +418,31 @@ jobs:
           # про заочное решение и про проект реформы ГПК/АПК.
           # Переводы EN/ZH/AR в ежедневный счётчик не включаются.
           approved_extra = {"2026-11-22": 4, "2026-11-24": 2}
-          if expected_day >= "2026-12-01":
+          # Разовый выпуск 13 статей в счёт задолженности, утверждённый владельцем.
+          # Сверяем именно утверждённые URL, не только их количество.
+          if expected_day == "2026-12-20":
+              approved_batch = {
+                  "arest-sotsialnoy-vyplaty-dokazat-istochnik.html",
+                  "dolg-oplatil-trete-litso-naznachenie-platezha.html",
+                  "ispolnitelnyy-list-bank-i-pristav-sverka.html",
+                  "mirovoe-soglashenie-proshchenie-dolga-po-grafiku.html",
+                  "naymodatel-smenil-zamok-dostup-v-kvartiru.html",
+                  "obespechitelnyy-platezh-kvartira-posledniy-mesyats.html",
+                  "oshibka-kadastrovyy-nomer-v-reshenii-suda.html",
+                  "otvetchik-zaplatil-posle-podachi-iska-sudebnye-rashody.html",
+                  "podryadchik-ne-ustranil-nedostatki-remonta.html",
+                  "rassrochka-ispolneniya-resheniya-suda-gpk.html",
+                  "sud-otpravil-reshenie-na-staryy-adres-apellyatsiya.html",
+                  "zamechaniya-na-protokol-sudebnogo-zasedaniya-gpk.html",
+                  "zamena-vzyskatelya-posle-ustupki-u-pristava.html",
+              }
+              found_batch = {local_file.as_posix() for _, local_file, _, _ in candidates}
+              if found_batch != approved_batch:
+                  raise SystemExit(
+                      "::error::Состав утверждённого выпуска за 2026-12-20 не совпал: "
+                      f"нет {sorted(approved_batch - found_batch)}, лишние {sorted(found_batch - approved_batch)}"
+                  )
+          elif expected_day >= "2026-12-01":
               # Direct owner instruction: one regular article plus one additional
               # quality-checked article while the source ledger shows a backlog.
               # The separately scheduled editorial-debt-ledger monitors whether
