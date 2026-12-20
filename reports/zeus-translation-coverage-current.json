@@ -5,10 +5,10 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 69,
-  "pages_expected": 276,
-  "language_sets_suspected_incomplete": 40,
-  "individual_translations_suspected_incomplete": 57,
+  "russian_originals": 77,
+  "pages_expected": 308,
+  "language_sets_suspected_incomplete": 47,
+  "individual_translations_suspected_incomplete": 63,
   "debt": [
     {
       "original": "konferentsiya-21-dekabrya-rassylka-zavershena.html",
@@ -35,13 +35,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.196,
-          "text_characters": 682
-        },
-        "ar": {
-          "exists": true,
-          "length_ratio": 0.506,
-          "text_characters": 1755
+          "length_ratio": 0.219,
+          "text_characters": 925
         }
       }
     },
@@ -365,8 +360,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.285,
-          "text_characters": 5406
+          "length_ratio": 0.282,
+          "text_characters": 5849
         }
       }
     },
@@ -375,18 +370,18 @@
       "suspect_languages": {
         "en": {
           "exists": true,
-          "length_ratio": 0.577,
-          "text_characters": 12446
+          "length_ratio": 0.593,
+          "text_characters": 13482
         },
         "zh": {
           "exists": true,
-          "length_ratio": 0.178,
-          "text_characters": 3837
+          "length_ratio": 0.183,
+          "text_characters": 4157
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.439,
-          "text_characters": 9465
+          "length_ratio": 0.452,
+          "text_characters": 10282
         }
       }
     },
@@ -395,18 +390,18 @@
       "suspect_languages": {
         "en": {
           "exists": true,
-          "length_ratio": 0.553,
-          "text_characters": 12268
+          "length_ratio": 0.571,
+          "text_characters": 12992
         },
         "zh": {
           "exists": true,
-          "length_ratio": 0.178,
-          "text_characters": 3952
+          "length_ratio": 0.181,
+          "text_characters": 4116
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.439,
-          "text_characters": 9749
+          "length_ratio": 0.454,
+          "text_characters": 10338
         }
       }
     },
@@ -415,13 +410,83 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.183,
-          "text_characters": 2704
+          "length_ratio": 0.182,
+          "text_characters": 2842
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.501,
-          "text_characters": 7388
+          "length_ratio": 0.495,
+          "text_characters": 7725
+        }
+      }
+    },
+    {
+      "original": "podryadchik-ne-ustranil-nedostatki-remonta.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.294,
+          "text_characters": 1280
+        }
+      }
+    },
+    {
+      "original": "ispolnitelnyy-list-bank-i-pristav-sverka.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.225,
+          "text_characters": 661
+        }
+      }
+    },
+    {
+      "original": "arest-sotsialnoy-vyplaty-dokazat-istochnik.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.231,
+          "text_characters": 712
+        }
+      }
+    },
+    {
+      "original": "naymodatel-smenil-zamok-dostup-v-kvartiru.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.296,
+          "text_characters": 983
+        }
+      }
+    },
+    {
+      "original": "sud-otpravil-reshenie-na-staryy-adres-apellyatsiya.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.28,
+          "text_characters": 670
+        }
+      }
+    },
+    {
+      "original": "obespechitelnyy-platezh-kvartira-posledniy-mesyats.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.291,
+          "text_characters": 1128
+        }
+      }
+    },
+    {
+      "original": "otvetchik-zaplatil-posle-podachi-iska-sudebnye-rashody.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.291,
+          "text_characters": 1073
         }
       }
     },
@@ -430,13 +495,13 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.181,
-          "text_characters": 2620
+          "length_ratio": 0.188,
+          "text_characters": 2891
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.454,
-          "text_characters": 6588
+          "length_ratio": 0.473,
+          "text_characters": 7273
         }
       }
     },
@@ -465,13 +530,13 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.194,
-          "text_characters": 3692
+          "length_ratio": 0.203,
+          "text_characters": 4206
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.482,
-          "text_characters": 9176
+          "length_ratio": 0.508,
+          "text_characters": 10535
         }
       }
     },
@@ -659,33 +724,33 @@
     },
     {
       "original": "kurenie-na-obshchey-kuhne-kompensatsiya-vs.html",
-      "ru_text_characters": 3471,
+      "ru_text_characters": 4219,
       "published": "2026-12-14",
-      "modified": "2026-12-14",
+      "modified": "2026-12-20",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 2432,
-          "length_ratio_vs_ru": 0.701,
+          "text_characters": 3164,
+          "length_ratio_vs_ru": 0.75,
           "suspected_incomplete": false,
           "published": "2026-12-14",
-          "modified": "2026-12-14"
+          "modified": "2026-12-20"
         },
         "zh": {
           "exists": true,
-          "text_characters": 682,
-          "length_ratio_vs_ru": 0.196,
+          "text_characters": 925,
+          "length_ratio_vs_ru": 0.219,
           "suspected_incomplete": true,
           "published": "2026-12-14",
-          "modified": "2026-12-14"
+          "modified": "2026-12-20"
         },
         "ar": {
           "exists": true,
-          "text_characters": 1755,
-          "length_ratio_vs_ru": 0.506,
-          "suspected_incomplete": true,
+          "text_characters": 2346,
+          "length_ratio_vs_ru": 0.556,
+          "suspected_incomplete": false,
           "published": "2026-12-14",
-          "modified": "2026-12-14"
+          "modified": "2026-12-20"
         }
       }
     },
@@ -2099,33 +2164,33 @@
     },
     {
       "original": "obyazatelnaya-dolya-v-nasledstve.html",
-      "ru_text_characters": 15063,
+      "ru_text_characters": 17423,
       "published": "2026-10-24",
-      "modified": "2026-12-05",
+      "modified": "2026-12-20",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 14446,
-          "length_ratio_vs_ru": 0.959,
+          "text_characters": 16843,
+          "length_ratio_vs_ru": 0.967,
           "suspected_incomplete": false,
           "published": "2026-10-24",
-          "modified": "2026-12-05"
+          "modified": "2026-12-20"
         },
         "zh": {
           "exists": true,
-          "text_characters": 4518,
-          "length_ratio_vs_ru": 0.3,
+          "text_characters": 5244,
+          "length_ratio_vs_ru": 0.301,
           "suspected_incomplete": false,
           "published": "2026-10-24",
-          "modified": "2026-12-05"
+          "modified": "2026-12-20"
         },
         "ar": {
           "exists": true,
-          "text_characters": 11546,
+          "text_characters": 13368,
           "length_ratio_vs_ru": 0.767,
           "suspected_incomplete": false,
           "published": "2026-10-24",
-          "modified": "2026-12-05"
+          "modified": "2026-12-20"
         }
       }
     },
@@ -2195,142 +2260,142 @@
     },
     {
       "original": "osparivanie-zaveshchaniya-v-sude.html",
-      "ru_text_characters": 18976,
+      "ru_text_characters": 20708,
       "published": "2026-10-21",
-      "modified": "2026-12-01",
+      "modified": "2026-12-20",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 18264,
-          "length_ratio_vs_ru": 0.962,
+          "text_characters": 19604,
+          "length_ratio_vs_ru": 0.947,
           "suspected_incomplete": false,
           "published": "2026-10-21",
-          "modified": "2026-12-01"
+          "modified": "2026-12-20"
         },
         "zh": {
           "exists": true,
-          "text_characters": 5406,
-          "length_ratio_vs_ru": 0.285,
+          "text_characters": 5849,
+          "length_ratio_vs_ru": 0.282,
           "suspected_incomplete": true,
           "published": "2026-10-21",
-          "modified": "2026-12-01"
+          "modified": "2026-12-20"
         },
         "ar": {
           "exists": true,
-          "text_characters": 13579,
-          "length_ratio_vs_ru": 0.716,
+          "text_characters": 14688,
+          "length_ratio_vs_ru": 0.709,
           "suspected_incomplete": false,
           "published": "2026-10-21",
-          "modified": "2026-12-01"
+          "modified": "2026-12-20"
         }
       }
     },
     {
       "original": "zaliv-kvartiry-sosed-ili-upravlyayushchaya-kompaniya.html",
-      "ru_text_characters": 21559,
+      "ru_text_characters": 22725,
       "published": "2026-10-20",
-      "modified": "2026-12-09",
+      "modified": "2026-12-20",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 12446,
-          "length_ratio_vs_ru": 0.577,
+          "text_characters": 13482,
+          "length_ratio_vs_ru": 0.593,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-09"
+          "modified": "2026-12-20"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3837,
-          "length_ratio_vs_ru": 0.178,
+          "text_characters": 4157,
+          "length_ratio_vs_ru": 0.183,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-09"
+          "modified": "2026-12-20"
         },
         "ar": {
           "exists": true,
-          "text_characters": 9465,
-          "length_ratio_vs_ru": 0.439,
+          "text_characters": 10282,
+          "length_ratio_vs_ru": 0.452,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-09"
+          "modified": "2026-12-20"
         }
       }
     },
     {
       "original": "otmena-sudebnogo-prikaza-za-zhku.html",
-      "ru_text_characters": 22197,
+      "ru_text_characters": 22768,
       "published": "2026-10-19",
-      "modified": "2026-12-12",
+      "modified": "2026-12-20",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 12268,
-          "length_ratio_vs_ru": 0.553,
+          "text_characters": 12992,
+          "length_ratio_vs_ru": 0.571,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-12"
+          "modified": "2026-12-20"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3952,
-          "length_ratio_vs_ru": 0.178,
+          "text_characters": 4116,
+          "length_ratio_vs_ru": 0.181,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-12"
+          "modified": "2026-12-20"
         },
         "ar": {
           "exists": true,
-          "text_characters": 9749,
-          "length_ratio_vs_ru": 0.439,
+          "text_characters": 10338,
+          "length_ratio_vs_ru": 0.454,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-12"
+          "modified": "2026-12-20"
         }
       }
     },
     {
       "original": "razdel-imushchestva-posle-razvoda-srok-davnosti.html",
-      "ru_text_characters": 14753,
+      "ru_text_characters": 15593,
       "published": "2026-10-18",
-      "modified": "2026-11-23",
+      "modified": "2026-12-20",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 9223,
-          "length_ratio_vs_ru": 0.625,
+          "text_characters": 9652,
+          "length_ratio_vs_ru": 0.619,
           "suspected_incomplete": false,
           "published": "2026-10-18",
-          "modified": "2026-12-05"
+          "modified": "2026-12-20"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2704,
-          "length_ratio_vs_ru": 0.183,
+          "text_characters": 2842,
+          "length_ratio_vs_ru": 0.182,
           "suspected_incomplete": true,
           "published": "2026-10-18",
-          "modified": "2026-12-05"
+          "modified": "2026-12-20"
         },
         "ar": {
           "exists": true,
-          "text_characters": 7388,
-          "length_ratio_vs_ru": 0.501,
+          "text_characters": 7725,
+          "length_ratio_vs_ru": 0.495,
           "suspected_incomplete": true,
           "published": "2026-10-18",
-          "modified": "2026-12-05"
+          "modified": "2026-12-20"
         }
       }
     },
     {
       "original": "zamechaniya-na-protokol-sudebnogo-zasedaniya-gpk.html",
-      "ru_text_characters": 3446,
+      "ru_text_characters": 3657,
       "published": "2026-12-20",
       "modified": "2026-12-20",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 3329,
-          "length_ratio_vs_ru": 0.966,
+          "length_ratio_vs_ru": 0.91,
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
@@ -2338,7 +2403,7 @@
         "zh": {
           "exists": true,
           "text_characters": 1116,
-          "length_ratio_vs_ru": 0.324,
+          "length_ratio_vs_ru": 0.305,
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
@@ -2346,7 +2411,7 @@
         "ar": {
           "exists": true,
           "text_characters": 2739,
-          "length_ratio_vs_ru": 0.795,
+          "length_ratio_vs_ru": 0.749,
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
@@ -2355,14 +2420,14 @@
     },
     {
       "original": "rassrochka-ispolneniya-resheniya-suda-gpk.html",
-      "ru_text_characters": 3677,
+      "ru_text_characters": 3867,
       "published": "2026-12-20",
       "modified": "2026-12-20",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 3935,
-          "length_ratio_vs_ru": 1.07,
+          "length_ratio_vs_ru": 1.018,
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
@@ -2370,7 +2435,7 @@
         "zh": {
           "exists": true,
           "text_characters": 1255,
-          "length_ratio_vs_ru": 0.341,
+          "length_ratio_vs_ru": 0.325,
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
@@ -2378,7 +2443,7 @@
         "ar": {
           "exists": true,
           "text_characters": 3119,
-          "length_ratio_vs_ru": 0.848,
+          "length_ratio_vs_ru": 0.807,
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
@@ -2387,14 +2452,14 @@
     },
     {
       "original": "oshibka-kadastrovyy-nomer-v-reshenii-suda.html",
-      "ru_text_characters": 3828,
+      "ru_text_characters": 4033,
       "published": "2026-12-20",
       "modified": "2026-12-20",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 4263,
-          "length_ratio_vs_ru": 1.114,
+          "length_ratio_vs_ru": 1.057,
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
@@ -2402,7 +2467,7 @@
         "zh": {
           "exists": true,
           "text_characters": 1261,
-          "length_ratio_vs_ru": 0.329,
+          "length_ratio_vs_ru": 0.313,
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
@@ -2410,7 +2475,7 @@
         "ar": {
           "exists": true,
           "text_characters": 3218,
-          "length_ratio_vs_ru": 0.841,
+          "length_ratio_vs_ru": 0.798,
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
@@ -2419,14 +2484,14 @@
     },
     {
       "original": "zamena-vzyskatelya-posle-ustupki-u-pristava.html",
-      "ru_text_characters": 3579,
+      "ru_text_characters": 3785,
       "published": "2026-12-20",
       "modified": "2026-12-20",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 3710,
-          "length_ratio_vs_ru": 1.037,
+          "length_ratio_vs_ru": 0.98,
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
@@ -2434,7 +2499,7 @@
         "zh": {
           "exists": true,
           "text_characters": 1226,
-          "length_ratio_vs_ru": 0.343,
+          "length_ratio_vs_ru": 0.324,
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
@@ -2442,7 +2507,7 @@
         "ar": {
           "exists": true,
           "text_characters": 3040,
-          "length_ratio_vs_ru": 0.849,
+          "length_ratio_vs_ru": 0.803,
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
@@ -2450,30 +2515,190 @@
       }
     },
     {
-      "original": "otvetchik-zaplatil-posle-podachi-iska-sudebnye-rashody.html",
-      "ru_text_characters": 3483,
+      "original": "podryadchik-ne-ustranil-nedostatki-remonta.html",
+      "ru_text_characters": 4349,
       "published": "2026-12-20",
       "modified": "2026-12-20",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 3330,
-          "length_ratio_vs_ru": 0.956,
+          "text_characters": 4384,
+          "length_ratio_vs_ru": 1.008,
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1073,
-          "length_ratio_vs_ru": 0.308,
+          "text_characters": 1280,
+          "length_ratio_vs_ru": 0.294,
+          "suspected_incomplete": true,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 3344,
+          "length_ratio_vs_ru": 0.769,
+          "suspected_incomplete": false,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        }
+      }
+    },
+    {
+      "original": "ispolnitelnyy-list-bank-i-pristav-sverka.html",
+      "ru_text_characters": 2934,
+      "published": "2026-12-20",
+      "modified": "2026-12-20",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 1991,
+          "length_ratio_vs_ru": 0.679,
+          "suspected_incomplete": false,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 661,
+          "length_ratio_vs_ru": 0.225,
+          "suspected_incomplete": true,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 1582,
+          "length_ratio_vs_ru": 0.539,
+          "suspected_incomplete": false,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        }
+      }
+    },
+    {
+      "original": "mirovoe-soglashenie-proshchenie-dolga-po-grafiku.html",
+      "ru_text_characters": 3824,
+      "published": "2026-12-20",
+      "modified": "2026-12-20",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 3612,
+          "length_ratio_vs_ru": 0.945,
+          "suspected_incomplete": false,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 1161,
+          "length_ratio_vs_ru": 0.304,
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
         },
         "ar": {
           "exists": true,
-          "text_characters": 2454,
+          "text_characters": 2871,
+          "length_ratio_vs_ru": 0.751,
+          "suspected_incomplete": false,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        }
+      }
+    },
+    {
+      "original": "arest-sotsialnoy-vyplaty-dokazat-istochnik.html",
+      "ru_text_characters": 3076,
+      "published": "2026-12-20",
+      "modified": "2026-12-20",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 2116,
+          "length_ratio_vs_ru": 0.688,
+          "suspected_incomplete": false,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 712,
+          "length_ratio_vs_ru": 0.231,
+          "suspected_incomplete": true,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 1687,
+          "length_ratio_vs_ru": 0.548,
+          "suspected_incomplete": false,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        }
+      }
+    },
+    {
+      "original": "naymodatel-smenil-zamok-dostup-v-kvartiru.html",
+      "ru_text_characters": 3317,
+      "published": "2026-12-20",
+      "modified": "2026-12-20",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 3146,
+          "length_ratio_vs_ru": 0.948,
+          "suspected_incomplete": false,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 983,
+          "length_ratio_vs_ru": 0.296,
+          "suspected_incomplete": true,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 2483,
+          "length_ratio_vs_ru": 0.749,
+          "suspected_incomplete": false,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        }
+      }
+    },
+    {
+      "original": "sud-otpravil-reshenie-na-staryy-adres-apellyatsiya.html",
+      "ru_text_characters": 2394,
+      "published": "2026-12-20",
+      "modified": "2026-12-20",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 2100,
+          "length_ratio_vs_ru": 0.877,
+          "suspected_incomplete": false,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 670,
+          "length_ratio_vs_ru": 0.28,
+          "suspected_incomplete": true,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 1687,
           "length_ratio_vs_ru": 0.705,
           "suspected_incomplete": false,
           "published": "2026-12-20",
@@ -2482,34 +2707,130 @@
       }
     },
     {
-      "original": "vzyskanie-sudebnyh-rashodov-na-predstavitelya.html",
-      "ru_text_characters": 14499,
-      "published": "2026-10-17",
-      "modified": "2026-11-28",
+      "original": "obespechitelnyy-platezh-kvartira-posledniy-mesyats.html",
+      "ru_text_characters": 3882,
+      "published": "2026-12-20",
+      "modified": "2026-12-20",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 8857,
-          "length_ratio_vs_ru": 0.611,
+          "text_characters": 3678,
+          "length_ratio_vs_ru": 0.947,
           "suspected_incomplete": false,
-          "published": "2026-11-28",
-          "modified": "2026-12-05"
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2620,
-          "length_ratio_vs_ru": 0.181,
+          "text_characters": 1128,
+          "length_ratio_vs_ru": 0.291,
           "suspected_incomplete": true,
-          "published": "2026-11-28",
-          "modified": "2026-12-05"
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
         },
         "ar": {
           "exists": true,
-          "text_characters": 6588,
-          "length_ratio_vs_ru": 0.454,
+          "text_characters": 2810,
+          "length_ratio_vs_ru": 0.724,
+          "suspected_incomplete": false,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        }
+      }
+    },
+    {
+      "original": "dolg-oplatil-trete-litso-naznachenie-platezha.html",
+      "ru_text_characters": 3831,
+      "published": "2026-12-20",
+      "modified": "2026-12-20",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 3621,
+          "length_ratio_vs_ru": 0.945,
+          "suspected_incomplete": false,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 1157,
+          "length_ratio_vs_ru": 0.302,
+          "suspected_incomplete": false,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 2850,
+          "length_ratio_vs_ru": 0.744,
+          "suspected_incomplete": false,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        }
+      }
+    },
+    {
+      "original": "otvetchik-zaplatil-posle-podachi-iska-sudebnye-rashody.html",
+      "ru_text_characters": 3689,
+      "published": "2026-12-20",
+      "modified": "2026-12-20",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 3330,
+          "length_ratio_vs_ru": 0.903,
+          "suspected_incomplete": false,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 1073,
+          "length_ratio_vs_ru": 0.291,
+          "suspected_incomplete": true,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 2454,
+          "length_ratio_vs_ru": 0.665,
+          "suspected_incomplete": false,
+          "published": "2026-12-20",
+          "modified": "2026-12-20"
+        }
+      }
+    },
+    {
+      "original": "vzyskanie-sudebnyh-rashodov-na-predstavitelya.html",
+      "ru_text_characters": 15385,
+      "published": "2026-10-17",
+      "modified": "2026-12-20",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 9642,
+          "length_ratio_vs_ru": 0.627,
+          "suspected_incomplete": false,
+          "published": "2026-11-28",
+          "modified": "2026-12-20"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 2891,
+          "length_ratio_vs_ru": 0.188,
           "suspected_incomplete": true,
           "published": "2026-11-28",
-          "modified": "2026-12-05"
+          "modified": "2026-12-20"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 7273,
+          "length_ratio_vs_ru": 0.473,
+          "suspected_incomplete": true,
+          "published": "2026-11-28",
+          "modified": "2026-12-20"
         }
       }
     },
@@ -2579,33 +2900,33 @@
     },
     {
       "original": "vselenie-v-kvartiru-cherez-sud.html",
-      "ru_text_characters": 19021,
+      "ru_text_characters": 20720,
       "published": "2026-10-12",
-      "modified": "2026-12-01",
+      "modified": "2026-12-20",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 12328,
-          "length_ratio_vs_ru": 0.648,
+          "text_characters": 14018,
+          "length_ratio_vs_ru": 0.677,
           "suspected_incomplete": false,
           "published": "2026-11-28",
-          "modified": "2026-12-01"
+          "modified": "2026-12-20"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3692,
-          "length_ratio_vs_ru": 0.194,
+          "text_characters": 4206,
+          "length_ratio_vs_ru": 0.203,
           "suspected_incomplete": true,
           "published": "2026-11-28",
-          "modified": "2026-12-01"
+          "modified": "2026-12-20"
         },
         "ar": {
           "exists": true,
-          "text_characters": 9176,
-          "length_ratio_vs_ru": 0.482,
+          "text_characters": 10535,
+          "length_ratio_vs_ru": 0.508,
           "suspected_incomplete": true,
           "published": "2026-11-28",
-          "modified": "2026-12-01"
+          "modified": "2026-12-20"
         }
       }
     },
