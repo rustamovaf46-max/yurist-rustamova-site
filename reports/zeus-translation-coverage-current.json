@@ -275,8 +275,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.215,
-          "text_characters": 2926
+          "length_ratio": 0.223,
+          "text_characters": 3375
         }
       }
     },
@@ -485,7 +485,7 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.291,
+          "length_ratio": 0.284,
           "text_characters": 1073
         }
       }
@@ -564,7 +564,7 @@
   "page_details": [
     {
       "original": "konferentsiya-21-dekabrya-rassylka-zavershena.html",
-      "ru_text_characters": 202976,
+      "ru_text_characters": 203100,
       "published": "2026-12-18",
       "modified": "2026-12-19",
       "translations": {
@@ -1332,14 +1332,14 @@
     },
     {
       "original": "vosstanovlenie-sroka-apellyatsii-gpk-2026.html",
-      "ru_text_characters": 5542,
+      "ru_text_characters": 5626,
       "published": "2026-12-01",
       "modified": "2026-12-02",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 5032,
-          "length_ratio_vs_ru": 0.908,
+          "length_ratio_vs_ru": 0.894,
           "suspected_incomplete": false,
           "published": "2026-12-01",
           "modified": "2026-12-02"
@@ -1347,7 +1347,7 @@
         "zh": {
           "exists": true,
           "text_characters": 1853,
-          "length_ratio_vs_ru": 0.334,
+          "length_ratio_vs_ru": 0.329,
           "suspected_incomplete": false,
           "published": "2026-12-01",
           "modified": "2026-12-02"
@@ -1355,7 +1355,7 @@
         "ar": {
           "exists": true,
           "text_characters": 4251,
-          "length_ratio_vs_ru": 0.767,
+          "length_ratio_vs_ru": 0.756,
           "suspected_incomplete": false,
           "published": "2026-12-01",
           "modified": "2026-12-02"
@@ -2004,33 +2004,33 @@
     },
     {
       "original": "isklyuchenie-uchastnika-iz-ooo-cherez-sud.html",
-      "ru_text_characters": 13607,
+      "ru_text_characters": 15109,
       "published": "2026-10-30",
-      "modified": "2026-11-16",
+      "modified": "2026-12-20",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 9440,
-          "length_ratio_vs_ru": 0.694,
+          "text_characters": 10967,
+          "length_ratio_vs_ru": 0.726,
           "suspected_incomplete": false,
           "published": "2026-11-29",
-          "modified": "2026-12-05"
+          "modified": "2026-12-20"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2926,
-          "length_ratio_vs_ru": 0.215,
+          "text_characters": 3375,
+          "length_ratio_vs_ru": 0.223,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-05"
+          "modified": "2026-12-20"
         },
         "ar": {
           "exists": true,
-          "text_characters": 7380,
-          "length_ratio_vs_ru": 0.542,
+          "text_characters": 8534,
+          "length_ratio_vs_ru": 0.565,
           "suspected_incomplete": false,
           "published": "2026-11-29",
-          "modified": "2026-12-05"
+          "modified": "2026-12-20"
         }
       }
     },
@@ -2772,14 +2772,14 @@
     },
     {
       "original": "otvetchik-zaplatil-posle-podachi-iska-sudebnye-rashody.html",
-      "ru_text_characters": 3689,
+      "ru_text_characters": 3779,
       "published": "2026-12-20",
       "modified": "2026-12-20",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 3330,
-          "length_ratio_vs_ru": 0.903,
+          "length_ratio_vs_ru": 0.881,
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
@@ -2787,7 +2787,7 @@
         "zh": {
           "exists": true,
           "text_characters": 1073,
-          "length_ratio_vs_ru": 0.291,
+          "length_ratio_vs_ru": 0.284,
           "suspected_incomplete": true,
           "published": "2026-12-20",
           "modified": "2026-12-20"
@@ -2795,7 +2795,7 @@
         "ar": {
           "exists": true,
           "text_characters": 2454,
-          "length_ratio_vs_ru": 0.665,
+          "length_ratio_vs_ru": 0.649,
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
