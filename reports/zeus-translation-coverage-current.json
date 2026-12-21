@@ -5,11 +5,21 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 77,
-  "pages_expected": 308,
-  "language_sets_suspected_incomplete": 47,
-  "individual_translations_suspected_incomplete": 63,
+  "russian_originals": 79,
+  "pages_expected": 316,
+  "language_sets_suspected_incomplete": 48,
+  "individual_translations_suspected_incomplete": 64,
   "debt": [
+    {
+      "original": "konferentsiya-21-dekabrya-pryamoy-efir.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.266,
+          "text_characters": 481
+        }
+      }
+    },
     {
       "original": "konferentsiya-21-dekabrya-rassylka-zavershena.html",
       "suspect_languages": {
@@ -562,6 +572,70 @@
     }
   ],
   "page_details": [
+    {
+      "original": "otkaz-v-sotsialnom-obsluzhivanii-na-domu.html",
+      "ru_text_characters": 5681,
+      "published": "2026-12-21",
+      "modified": "2026-12-21",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 5558,
+          "length_ratio_vs_ru": 0.978,
+          "suspected_incomplete": false,
+          "published": "2026-12-21",
+          "modified": "2026-12-21"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 1816,
+          "length_ratio_vs_ru": 0.32,
+          "suspected_incomplete": false,
+          "published": "2026-12-21",
+          "modified": "2026-12-21"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 4166,
+          "length_ratio_vs_ru": 0.733,
+          "suspected_incomplete": false,
+          "published": "2026-12-21",
+          "modified": "2026-12-21"
+        }
+      }
+    },
+    {
+      "original": "konferentsiya-21-dekabrya-pryamoy-efir.html",
+      "ru_text_characters": 1810,
+      "published": "2026-12-21",
+      "modified": "2026-12-21",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 1508,
+          "length_ratio_vs_ru": 0.833,
+          "suspected_incomplete": false,
+          "published": "2026-12-21",
+          "modified": "2026-12-21"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 481,
+          "length_ratio_vs_ru": 0.266,
+          "suspected_incomplete": true,
+          "published": "2026-12-21",
+          "modified": "2026-12-21"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 1257,
+          "length_ratio_vs_ru": 0.694,
+          "suspected_incomplete": false,
+          "published": "2026-12-21",
+          "modified": "2026-12-21"
+        }
+      }
+    },
     {
       "original": "konferentsiya-21-dekabrya-rassylka-zavershena.html",
       "ru_text_characters": 203100,
