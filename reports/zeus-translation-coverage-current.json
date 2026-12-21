@@ -215,8 +215,8 @@
         },
         "zh": {
           "exists": true,
-          "length_ratio": 0.142,
-          "text_characters": 3832
+          "length_ratio": 0.15,
+          "text_characters": 4027
         },
         "ar": {
           "exists": true,
@@ -410,12 +410,12 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.182,
+          "length_ratio": 0.18,
           "text_characters": 2842
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.495,
+          "length_ratio": 0.49,
           "text_characters": 7725
         }
       }
@@ -1858,8 +1858,8 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 3832,
-          "length_ratio_vs_ru": 0.142,
+          "text_characters": 4027,
+          "length_ratio_vs_ru": 0.15,
           "suspected_incomplete": true,
           "published": "2026-11-10",
           "modified": "2026-12-20"
@@ -2356,14 +2356,14 @@
     },
     {
       "original": "razdel-imushchestva-posle-razvoda-srok-davnosti.html",
-      "ru_text_characters": 15593,
+      "ru_text_characters": 15767,
       "published": "2026-10-18",
       "modified": "2026-12-20",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 9652,
-          "length_ratio_vs_ru": 0.619,
+          "length_ratio_vs_ru": 0.612,
           "suspected_incomplete": false,
           "published": "2026-10-18",
           "modified": "2026-12-20"
@@ -2371,7 +2371,7 @@
         "zh": {
           "exists": true,
           "text_characters": 2842,
-          "length_ratio_vs_ru": 0.182,
+          "length_ratio_vs_ru": 0.18,
           "suspected_incomplete": true,
           "published": "2026-10-18",
           "modified": "2026-12-20"
@@ -2379,7 +2379,7 @@
         "ar": {
           "exists": true,
           "text_characters": 7725,
-          "length_ratio_vs_ru": 0.495,
+          "length_ratio_vs_ru": 0.49,
           "suspected_incomplete": true,
           "published": "2026-10-18",
           "modified": "2026-12-20"
