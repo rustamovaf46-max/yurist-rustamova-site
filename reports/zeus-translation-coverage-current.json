@@ -5,17 +5,37 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 79,
-  "pages_expected": 316,
-  "language_sets_suspected_incomplete": 48,
-  "individual_translations_suspected_incomplete": 64,
+  "russian_originals": 80,
+  "pages_expected": 320,
+  "language_sets_suspected_incomplete": 49,
+  "individual_translations_suspected_incomplete": 67,
   "debt": [
+    {
+      "original": "konferentsiya-sudebnoe-predstavitelstvo-vystupleniya.html",
+      "suspect_languages": {
+        "en": {
+          "exists": false,
+          "length_ratio": 0.0,
+          "text_characters": 0
+        },
+        "zh": {
+          "exists": false,
+          "length_ratio": 0.0,
+          "text_characters": 0
+        },
+        "ar": {
+          "exists": false,
+          "length_ratio": 0.0,
+          "text_characters": 0
+        }
+      }
+    },
     {
       "original": "konferentsiya-21-dekabrya-pryamoy-efir.html",
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.266,
+          "length_ratio": 0.259,
           "text_characters": 481
         }
       }
@@ -605,15 +625,47 @@
       }
     },
     {
+      "original": "konferentsiya-sudebnoe-predstavitelstvo-vystupleniya.html",
+      "ru_text_characters": 3830,
+      "published": "2026-12-21",
+      "modified": "2026-12-21",
+      "translations": {
+        "en": {
+          "exists": false,
+          "text_characters": 0,
+          "length_ratio_vs_ru": 0.0,
+          "suspected_incomplete": true,
+          "published": null,
+          "modified": null
+        },
+        "zh": {
+          "exists": false,
+          "text_characters": 0,
+          "length_ratio_vs_ru": 0.0,
+          "suspected_incomplete": true,
+          "published": null,
+          "modified": null
+        },
+        "ar": {
+          "exists": false,
+          "text_characters": 0,
+          "length_ratio_vs_ru": 0.0,
+          "suspected_incomplete": true,
+          "published": null,
+          "modified": null
+        }
+      }
+    },
+    {
       "original": "konferentsiya-21-dekabrya-pryamoy-efir.html",
-      "ru_text_characters": 1810,
+      "ru_text_characters": 1857,
       "published": "2026-12-21",
       "modified": "2026-12-21",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 1508,
-          "length_ratio_vs_ru": 0.833,
+          "length_ratio_vs_ru": 0.812,
           "suspected_incomplete": false,
           "published": "2026-12-21",
           "modified": "2026-12-21"
@@ -621,7 +673,7 @@
         "zh": {
           "exists": true,
           "text_characters": 481,
-          "length_ratio_vs_ru": 0.266,
+          "length_ratio_vs_ru": 0.259,
           "suspected_incomplete": true,
           "published": "2026-12-21",
           "modified": "2026-12-21"
@@ -629,7 +681,7 @@
         "ar": {
           "exists": true,
           "text_characters": 1257,
-          "length_ratio_vs_ru": 0.694,
+          "length_ratio_vs_ru": 0.677,
           "suspected_incomplete": false,
           "published": "2026-12-21",
           "modified": "2026-12-21"
@@ -638,7 +690,7 @@
     },
     {
       "original": "konferentsiya-21-dekabrya-rassylka-zavershena.html",
-      "ru_text_characters": 203100,
+      "ru_text_characters": 203147,
       "published": "2026-12-18",
       "modified": "2026-12-19",
       "translations": {
