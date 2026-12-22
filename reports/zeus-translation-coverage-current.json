@@ -5,41 +5,11 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 80,
-  "pages_expected": 320,
-  "language_sets_suspected_incomplete": 49,
-  "individual_translations_suspected_incomplete": 67,
+  "russian_originals": 81,
+  "pages_expected": 324,
+  "language_sets_suspected_incomplete": 47,
+  "individual_translations_suspected_incomplete": 63,
   "debt": [
-    {
-      "original": "konferentsiya-sudebnoe-predstavitelstvo-vystupleniya.html",
-      "suspect_languages": {
-        "en": {
-          "exists": false,
-          "length_ratio": 0.0,
-          "text_characters": 0
-        },
-        "zh": {
-          "exists": false,
-          "length_ratio": 0.0,
-          "text_characters": 0
-        },
-        "ar": {
-          "exists": false,
-          "length_ratio": 0.0,
-          "text_characters": 0
-        }
-      }
-    },
-    {
-      "original": "konferentsiya-21-dekabrya-pryamoy-efir.html",
-      "suspect_languages": {
-        "zh": {
-          "exists": true,
-          "length_ratio": 0.259,
-          "text_characters": 481
-        }
-      }
-    },
     {
       "original": "konferentsiya-21-dekabrya-rassylka-zavershena.html",
       "suspect_languages": {
@@ -125,8 +95,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.257,
-          "text_characters": 3306
+          "length_ratio": 0.262,
+          "text_characters": 3767
         }
       }
     },
@@ -593,6 +563,38 @@
   ],
   "page_details": [
     {
+      "original": "dopolnitelnoe-reshenie-sud-propustil-trebovanie-gpk.html",
+      "ru_text_characters": 4164,
+      "published": "2026-12-22",
+      "modified": "2026-12-22",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 4519,
+          "length_ratio_vs_ru": 1.085,
+          "suspected_incomplete": false,
+          "published": "2026-12-22",
+          "modified": "2026-12-22"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 1386,
+          "length_ratio_vs_ru": 0.333,
+          "suspected_incomplete": false,
+          "published": "2026-12-22",
+          "modified": "2026-12-22"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 3652,
+          "length_ratio_vs_ru": 0.877,
+          "suspected_incomplete": false,
+          "published": "2026-12-22",
+          "modified": "2026-12-22"
+        }
+      }
+    },
+    {
       "original": "otkaz-v-sotsialnom-obsluzhivanii-na-domu.html",
       "ru_text_characters": 5681,
       "published": "2026-12-21",
@@ -626,65 +628,65 @@
     },
     {
       "original": "konferentsiya-sudebnoe-predstavitelstvo-vystupleniya.html",
-      "ru_text_characters": 3830,
+      "ru_text_characters": 4381,
       "published": "2026-12-21",
-      "modified": "2026-12-21",
+      "modified": "2026-12-22",
       "translations": {
         "en": {
-          "exists": false,
-          "text_characters": 0,
-          "length_ratio_vs_ru": 0.0,
-          "suspected_incomplete": true,
-          "published": null,
-          "modified": null
+          "exists": true,
+          "text_characters": 4829,
+          "length_ratio_vs_ru": 1.102,
+          "suspected_incomplete": false,
+          "published": "2026-12-22",
+          "modified": "2026-12-22"
         },
         "zh": {
-          "exists": false,
-          "text_characters": 0,
-          "length_ratio_vs_ru": 0.0,
-          "suspected_incomplete": true,
-          "published": null,
-          "modified": null
+          "exists": true,
+          "text_characters": 1830,
+          "length_ratio_vs_ru": 0.418,
+          "suspected_incomplete": false,
+          "published": "2026-12-22",
+          "modified": "2026-12-22"
         },
         "ar": {
-          "exists": false,
-          "text_characters": 0,
-          "length_ratio_vs_ru": 0.0,
-          "suspected_incomplete": true,
-          "published": null,
-          "modified": null
+          "exists": true,
+          "text_characters": 4089,
+          "length_ratio_vs_ru": 0.933,
+          "suspected_incomplete": false,
+          "published": "2026-12-22",
+          "modified": "2026-12-22"
         }
       }
     },
     {
       "original": "konferentsiya-21-dekabrya-pryamoy-efir.html",
-      "ru_text_characters": 1857,
+      "ru_text_characters": 2030,
       "published": "2026-12-21",
-      "modified": "2026-12-21",
+      "modified": "2026-12-22",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 1508,
-          "length_ratio_vs_ru": 0.812,
+          "text_characters": 2059,
+          "length_ratio_vs_ru": 1.014,
           "suspected_incomplete": false,
           "published": "2026-12-21",
-          "modified": "2026-12-21"
+          "modified": "2026-12-22"
         },
         "zh": {
           "exists": true,
-          "text_characters": 481,
-          "length_ratio_vs_ru": 0.259,
-          "suspected_incomplete": true,
+          "text_characters": 682,
+          "length_ratio_vs_ru": 0.336,
+          "suspected_incomplete": false,
           "published": "2026-12-21",
-          "modified": "2026-12-21"
+          "modified": "2026-12-22"
         },
         "ar": {
           "exists": true,
-          "text_characters": 1257,
-          "length_ratio_vs_ru": 0.677,
+          "text_characters": 1658,
+          "length_ratio_vs_ru": 0.817,
           "suspected_incomplete": false,
           "published": "2026-12-21",
-          "modified": "2026-12-21"
+          "modified": "2026-12-22"
         }
       }
     },
@@ -1298,33 +1300,33 @@
     },
     {
       "original": "istreborovanie-dokazatelstv-sudom-gpk-2026.html",
-      "ru_text_characters": 12848,
+      "ru_text_characters": 14361,
       "published": "2026-12-01",
-      "modified": "2026-12-07",
+      "modified": "2026-12-22",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 11681,
-          "length_ratio_vs_ru": 0.909,
+          "text_characters": 13285,
+          "length_ratio_vs_ru": 0.925,
           "suspected_incomplete": false,
           "published": "2026-12-01",
-          "modified": "2026-12-07"
+          "modified": "2026-12-22"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3306,
-          "length_ratio_vs_ru": 0.257,
+          "text_characters": 3767,
+          "length_ratio_vs_ru": 0.262,
           "suspected_incomplete": true,
           "published": "2026-12-01",
-          "modified": "2026-12-07"
+          "modified": "2026-12-22"
         },
         "ar": {
           "exists": true,
-          "text_characters": 8618,
-          "length_ratio_vs_ru": 0.671,
+          "text_characters": 9888,
+          "length_ratio_vs_ru": 0.689,
           "suspected_incomplete": false,
           "published": "2026-12-01",
-          "modified": "2026-12-07"
+          "modified": "2026-12-22"
         }
       }
     },
