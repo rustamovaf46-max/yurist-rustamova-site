@@ -33,9 +33,9 @@ class Response:
 
 
 class IndexNowPublicationTests(unittest.TestCase):
-    def run_readiness(self, source=PAGE, published=PAGE, *, headers=None, status=200):
+    def run_readiness(self, source=PAGE, published=PAGE, *, headers=None, status=200, route="/article.html", filename="article.html"):
         sitemap = (f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                   f'<url><loc>{HOST}/article.html</loc></url></urlset>').encode()
+                   f'<url><loc>{HOST}{route}</loc></url></urlset>').encode()
         requested = []
 
         def open_public(request, timeout):
@@ -45,7 +45,7 @@ class IndexNowPublicationTests(unittest.TestCase):
                 return Response(url, KEY.encode())
             if url == f"{HOST}/sitemap.xml":
                 return Response(url, sitemap)
-            if url == f"{HOST}/article.html":
+            if url == f"{HOST}{route}":
                 return Response(url, published, headers=headers, status=status)
             raise AssertionError(f"Unexpected request: {url}")
 
@@ -54,7 +54,8 @@ class IndexNowPublicationTests(unittest.TestCase):
             try:
                 os.chdir(directory)
                 Path("sitemap.xml").write_bytes(sitemap)
-                Path("article.html").write_bytes(source)
+                Path(filename).parent.mkdir(parents=True, exist_ok=True)
+                Path(filename).write_bytes(source)
                 output = str(Path(directory) / "outputs")
                 with patch.dict(os.environ, {"GITHUB_OUTPUT": output}), \
                         patch("urllib.request.urlopen", open_public), \
@@ -65,6 +66,16 @@ class IndexNowPublicationTests(unittest.TestCase):
                 return values
             finally:
                 os.chdir(original_dir)
+
+    def test_language_roots_are_checked_against_index_html(self):
+        for language in ("en", "zh", "ar"):
+            with self.subTest(language=language):
+                before = self.run_readiness(route=f"/{language}/", filename=f"{language}/index.html")
+                updated = PAGE.replace(b"Original", b"Updated hub")
+                stale = self.run_readiness(updated, PAGE, route=f"/{language}/", filename=f"{language}/index.html")
+                self.assertEqual(before["site_ready"], "true")
+                self.assertEqual(stale["site_ready"], "false")
+                self.assertNotEqual(before["file_hash"], stale["file_hash"])
 
     def test_content_edit_changes_notification_key_without_sitemap_change(self):
         before = self.run_readiness()

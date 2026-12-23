@@ -49,7 +49,7 @@ def main():
         rel = urlparse(url).path.lstrip("/")
         if not rel.startswith(("en/", "zh/", "ar/")):
             continue
-        file = ROOT / rel
+        file = ROOT / (rel + "index.html" if rel in {"en/", "zh/", "ar/"} else rel)
         if not file.is_file():
             errors.append(f"missing translated file: {rel}")
             continue
@@ -83,7 +83,7 @@ def main():
         if ru_url not in urls:
             errors.append(f"Russian original missing from sitemap: {slug}")
             continue
-        ru_file = ROOT / slug
+        ru_file = ROOT / (slug or "index.html")
         if not ru_file.is_file():
             errors.append(f"Russian original missing on disk: {slug}")
             continue
@@ -92,7 +92,8 @@ def main():
             if target not in urls:
                 errors.append(f"language URL missing from sitemap: {target}")
                 continue
-            file = ROOT / (slug if lang == "ru" else f"{lang}/{slug}")
+            filename = slug or "index.html"
+            file = ROOT / (filename if lang == "ru" else f"{lang}/{filename}")
             page = Page()
             page.feed(file.read_text(encoding="utf-8"))
             if page.canonical != [target]:

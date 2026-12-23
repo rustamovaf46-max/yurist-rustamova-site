@@ -72,6 +72,8 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
             self.assertEqual(url.scheme, "https")
             self.assertEqual(url.hostname, HOST)
             relpath = unquote(url.path.lstrip("/") or "index.html")
+            if relpath in {"en/", "zh/", "ar/"}:
+                relpath += "index.html"
             local = (ROOT / relpath).resolve()
             self.assertTrue(local.is_relative_to(ROOT), "URL escapes source tree")
             self.assertTrue(local.is_file(), "Missing page " + relpath)
@@ -121,6 +123,8 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
             if node is None or not node.text:
                 continue
             path = unquote(urlparse(node.text.strip()).path.lstrip("/") or "index.html")
+            if path in {"en/", "zh/", "ar/"}:
+                path += "index.html"
             checker = PublicSurface()
             source = (ROOT / path).read_text(encoding="utf-8")
             checker.feed(source)
