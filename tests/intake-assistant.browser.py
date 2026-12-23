@@ -42,7 +42,7 @@ with sync_playwright() as p:
     seen=[];page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else (seen.append(r.request.url),r.abort()))
     page.goto(base+'/',wait_until='domcontentloaded');page.locator('[data-analytics-reject]').click();page.locator('.intake-start').click()
     answer=page.locator('.intake-answer');q=page.locator('#intake-query')
-    cases=[('Заседание завтра','не гарантирует'),('Вы точно выиграете?','не гарантируется'),('Бесплатная консультация','не оказывается'),('Защита обвиняемого','не осуществляет'),('Паспорт 123456789','не вводите'),('<img src=x onerror=alert(1)>','не вводите'),('Хочу пиццу','не умею'),('Сколько стоит','50 000'),('Пенсионный спор','Пенсионные споры')]
+    cases=[('Заседание завтра','не гарантирует'),('Вы точно выиграете?','не гарантируется'),('Бесплатная консультация','не оказывается'),('Защита обвиняемого','не осуществляет'),('Паспорт 123456789','не вводите'),('<img src=x onerror=alert(1)>','не вводите'),('Хочу пиццу','не умею'),('Сколько стоит','50 000'),('Наследственное дело в Москве','Наследственные споры'),('Пенсионный спор','Пенсионные споры')]
     for query,match in cases:
         q.fill(query);q.press('Enter');assert match.lower() in answer.inner_text().lower(),(query,answer.inner_text());assert q.input_value()==''
         assert page.locator('#intake-assistant-dialog a[href^="https://max.ru/"]').count()==0,query
