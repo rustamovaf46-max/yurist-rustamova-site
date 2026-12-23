@@ -32,7 +32,10 @@ class MultilingualNavigation(unittest.TestCase):
         for url in urls:
             path = unquote(urlsplit(url).path) or '/'
             page = Links()
-            page.feed((ROOT / (path.lstrip('/') or 'index.html')).read_text(encoding='utf-8'))
+            relative = path.lstrip('/') or 'index.html'
+            if relative in {'en/', 'zh/', 'ar/'}:
+                relative += 'index.html'
+            page.feed((ROOT / relative).read_text(encoding='utf-8'))
             pages[url] = page
         incoming = Counter()
         missing_anchors = []

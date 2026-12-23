@@ -75,7 +75,10 @@ class NavigationRegressionTests(unittest.TestCase):
                 url = urlsplit(node.text.strip())
                 self.assertEqual(url.scheme, "https")
                 self.assertEqual(url.hostname, "xn--80aafwvmkbibjcl2m.xn--p1ai")
-                pages.append(unquote(url.path).lstrip("/") or "index.html")
+                relative = unquote(url.path).lstrip("/") or "index.html"
+                if relative in {"en/", "zh/", "ar/"}:
+                    relative += "index.html"
+                pages.append(relative)
         self.assertGreaterEqual(len(pages), 52, 'Sitemap lost public pages')
         self.assertEqual(len(set(pages)), len(pages), "Duplicate URLs in sitemap")
         for page in pages:
@@ -85,6 +88,8 @@ class NavigationRegressionTests(unittest.TestCase):
                 if url.scheme or url.netloc or not href.startswith("/") or href.startswith("//"):
                     continue
                 local = unquote(url.path).lstrip("/") or "index.html"
+                if local in {"en/", "zh/", "ar/"}:
+                    local += "index.html"
                 with self.subTest(page=page, href=href):
                     target = (ROOT / local).resolve()
                     self.assertTrue(target.is_relative_to(ROOT), f"{page}: unsafe path {href}")

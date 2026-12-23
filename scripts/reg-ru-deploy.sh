@@ -71,6 +71,15 @@ for language in en zh ar; do
     echo "ОШИБКА: нет безопасного языкового каталога $language в архиве." >&2
     exit 1
   fi
+  hub_file="$SRC_DIR/$language/index.html"
+  if [ ! -s "$hub_file" ] || [ -L "$hub_file" ]; then
+    echo "ОШИБКА: отсутствует языковой хаб $language/index.html" >&2
+    exit 1
+  fi
+  if ! grep -q "/$language/</loc>" "$SRC_DIR/sitemap.xml"; then
+    echo "ОШИБКА: нет канонического корня $language в sitemap." >&2
+    exit 1
+  fi
   family_file="$SRC_DIR/$language/semeynye-spory-yurist-moskva.html"
   if [ ! -s "$family_file" ] || [ -L "$family_file" ]; then
     echo "ОШИБКА: отсутствует обязательная страница $language/semeynye-spory-yurist-moskva.html" >&2

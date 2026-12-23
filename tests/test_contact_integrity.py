@@ -39,6 +39,8 @@ class ContactIntegrityTests(unittest.TestCase):
                 parsed = urlparse(node.text.strip())
                 self.assertEqual(parsed.hostname, DOMAIN)
                 path = parsed.path.lstrip("/") or "index.html"
+                if path in {"en/", "zh/", "ar/"}:
+                    path += "index.html"
                 pages.append(path)
         self.assertEqual(len(pages), len(set(pages)), 'Duplicate sitemap paths')
         self.assertGreaterEqual(len(pages), 52, 'Sitemap lost public pages')

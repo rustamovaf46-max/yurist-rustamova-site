@@ -25,7 +25,10 @@ class MultilingualSitemapTest(unittest.TestCase):
             parts = path.split("/")
             if len(parts) != 2 or parts[0] not in LANGUAGES:
                 continue
-            self.assertTrue(parts[1].endswith(".html"), value)
+            if path in {"en/", "zh/", "ar/"}:
+                path += "index.html"
+            else:
+                self.assertTrue(parts[1].endswith(".html"), value)
             target = ROOT / path
             self.assertTrue(target.is_file(), f"Sitemap URL has no file in deploy archive: {value}")
             self.assertFalse(target.is_symlink(), f"Unsafe symlink: {path}")
@@ -93,7 +96,10 @@ class MultilingualSitemapTest(unittest.TestCase):
                 with self.subTest(page=str(page.relative_to(ROOT))):
                     parser = Metadata()
                     parser.feed(page.read_text(encoding="utf-8"))
-                    expected = "https://" + HOST + "/" + page.relative_to(ROOT).as_posix()
+                    rel = page.relative_to(ROOT).as_posix()
+                    if rel in {"en/index.html", "zh/index.html", "ar/index.html"}:
+                        rel = rel.removesuffix("index.html")
+                    expected = "https://" + HOST + "/" + rel
                     self.assertEqual(parser.canonicals, [expected])
                     self.assertFalse({"noindex", "none"} & set(parser.robots))
 
@@ -112,8 +118,9 @@ class MultilingualSitemapTest(unittest.TestCase):
         base = "https://" + HOST + "/"
         for page in sorted((ROOT / "en").glob("*.html")):
             slug = page.name
-            expected = {"ru": base + slug, "x-default": base + slug}
-            expected.update({lang: base + lang + "/" + slug for lang in LANGUAGES})
+            public_slug = "" if slug == "index.html" else slug
+            expected = {"ru": base + public_slug, "x-default": base + public_slug}
+            expected.update({lang: base + lang + "/" + public_slug for lang in LANGUAGES})
             for target in [ROOT / slug] + [ROOT / lang / slug for lang in sorted(LANGUAGES)]:
                 with self.subTest(page=str(target.relative_to(ROOT))):
                     self.assertTrue(target.is_file())

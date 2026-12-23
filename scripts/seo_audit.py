@@ -97,6 +97,8 @@ def local_name(url):
     path = unquote(p.path)
     if path in ("", "/"):
         return "index.html"
+    if path in ("/en/", "/zh/", "/ar/"):
+        return path.lstrip("/") + "index.html"
     if not path.endswith(".html"):
         return None
     relative = Path(path.lstrip("/"))
@@ -156,7 +158,10 @@ def main():
             errors.append(name + ": cannot read HTML: " + str(e))
             continue
         scans[name] = p
-        expected = urljoin(SITE, "" if name == "index.html" else name)
+        public_path = "" if name == "index.html" else name
+        if name in {"en/index.html", "zh/index.html", "ar/index.html"}:
+            public_path = name.removesuffix("index.html")
+        expected = urljoin(SITE, public_path)
         if p.title_count != 1 or not "".join(p.title_text).strip():
             errors.append(name + ": missing/duplicate title")
         if p.h1 != 1:
@@ -177,7 +182,10 @@ def main():
     # A static link to a nonexistent #fragment renders a clickable but broken
     # service button; a valid target must exist in the HTML at build time.
     for name, page in sorted(scans.items()):
-        here = urljoin(SITE, "" if name == "index.html" else name)
+        public_path = "" if name == "index.html" else name
+        if name in {"en/index.html", "zh/index.html", "ar/index.html"}:
+            public_path = name.removesuffix("index.html")
+        here = urljoin(SITE, public_path)
         for href in page.links:
             parsed = urlparse(urljoin(here, href))
             if parsed.hostname != HOST or not parsed.fragment:

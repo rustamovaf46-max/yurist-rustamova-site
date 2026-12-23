@@ -67,7 +67,10 @@ jobs:
               parsed = urlparse(url)
               if parsed.scheme != "https" or parsed.hostname != urlparse(base).hostname:
                   raise ValueError("адрес вне основного HTTPS-домена")
-              local_file = (root_dir / (unquote(parsed.path).lstrip("/") or "index.html")).resolve()
+              relative = unquote(parsed.path).lstrip("/") or "index.html"
+              if relative in {"en/", "zh/", "ar/"}:
+                  relative += "index.html"
+              local_file = (root_dir / relative).resolve()
               if not local_file.is_relative_to(root_dir) or not local_file.is_file():
                   raise ValueError("нет исходного файла страницы: " + url)
               pages[url] = local_file.read_bytes()

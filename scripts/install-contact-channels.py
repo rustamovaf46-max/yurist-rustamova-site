@@ -160,6 +160,8 @@ def site_pages(root=ROOT):
         if url.scheme != "https" or url.hostname != SITE or url.query or url.fragment:
             raise ValueError("Unexpected sitemap URL")
         name = unquote(url.path).lstrip("/") or "index.html"
+        if name in {"en/", "zh/", "ar/"}:
+            name += "index.html"
         if not re.fullmatch(r"(?:(?:en|zh|ar)/)?[A-Za-z0-9-]+\.html", name):
             raise ValueError(f"Unexpected sitemap path: {name}")
         result.append(name)
