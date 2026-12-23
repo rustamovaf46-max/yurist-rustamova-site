@@ -5,8 +5,8 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 81,
-  "pages_expected": 324,
+  "russian_originals": 83,
+  "pages_expected": 332,
   "language_sets_suspected_incomplete": 47,
   "individual_translations_suspected_incomplete": 63,
   "debt": [
@@ -510,8 +510,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.229,
-          "text_characters": 1963
+          "length_ratio": 0.244,
+          "text_characters": 2658
         }
       }
     },
@@ -562,6 +562,38 @@
     }
   ],
   "page_details": [
+    {
+      "original": "otkaz-sfr-tsr-elektronnyy-sertifikat-zhaloba.html",
+      "ru_text_characters": 7305,
+      "published": "2026-12-23",
+      "modified": "2026-12-23",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 7843,
+          "length_ratio_vs_ru": 1.074,
+          "suspected_incomplete": false,
+          "published": "2026-12-23",
+          "modified": "2026-12-23"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 2379,
+          "length_ratio_vs_ru": 0.326,
+          "suspected_incomplete": false,
+          "published": "2026-12-23",
+          "modified": "2026-12-23"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 6039,
+          "length_ratio_vs_ru": 0.827,
+          "suspected_incomplete": false,
+          "published": "2026-12-23",
+          "modified": "2026-12-23"
+        }
+      }
+    },
     {
       "original": "dopolnitelnoe-reshenie-sud-propustil-trebovanie-gpk.html",
       "ru_text_characters": 4348,
@@ -627,31 +659,63 @@
       }
     },
     {
+      "original": "edinstvo-rossiyskoy-zashchity-video.html",
+      "ru_text_characters": 1531,
+      "published": "2026-12-23",
+      "modified": "2026-12-23",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 1821,
+          "length_ratio_vs_ru": 1.189,
+          "suspected_incomplete": false,
+          "published": "2026-12-23",
+          "modified": "2026-12-23"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 631,
+          "length_ratio_vs_ru": 0.412,
+          "suspected_incomplete": false,
+          "published": "2026-12-23",
+          "modified": "2026-12-23"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 1500,
+          "length_ratio_vs_ru": 0.98,
+          "suspected_incomplete": false,
+          "published": "2026-12-23",
+          "modified": "2026-12-23"
+        }
+      }
+    },
+    {
       "original": "konferentsiya-sudebnoe-predstavitelstvo-vystupleniya.html",
-      "ru_text_characters": 4381,
+      "ru_text_characters": 4482,
       "published": "2026-12-21",
       "modified": "2026-12-22",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 4829,
-          "length_ratio_vs_ru": 1.102,
+          "text_characters": 4927,
+          "length_ratio_vs_ru": 1.099,
           "suspected_incomplete": false,
           "published": "2026-12-22",
           "modified": "2026-12-22"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1830,
-          "length_ratio_vs_ru": 0.418,
+          "text_characters": 1860,
+          "length_ratio_vs_ru": 0.415,
           "suspected_incomplete": false,
           "published": "2026-12-22",
           "modified": "2026-12-22"
         },
         "ar": {
           "exists": true,
-          "text_characters": 4089,
-          "length_ratio_vs_ru": 0.933,
+          "text_characters": 4179,
+          "length_ratio_vs_ru": 0.932,
           "suspected_incomplete": false,
           "published": "2026-12-22",
           "modified": "2026-12-22"
@@ -2964,33 +3028,33 @@
     },
     {
       "original": "alimenty-v-tverdoy-denezhnoy-summe.html",
-      "ru_text_characters": 8584,
+      "ru_text_characters": 10884,
       "published": "2026-10-16",
-      "modified": "2026-12-05",
+      "modified": "2026-12-23",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 6647,
-          "length_ratio_vs_ru": 0.774,
+          "text_characters": 8834,
+          "length_ratio_vs_ru": 0.812,
           "suspected_incomplete": false,
           "published": "2026-10-16",
-          "modified": "2026-12-05"
+          "modified": "2026-12-23"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1963,
-          "length_ratio_vs_ru": 0.229,
+          "text_characters": 2658,
+          "length_ratio_vs_ru": 0.244,
           "suspected_incomplete": true,
           "published": "2026-10-16",
-          "modified": "2026-12-05"
+          "modified": "2026-12-23"
         },
         "ar": {
           "exists": true,
-          "text_characters": 5030,
-          "length_ratio_vs_ru": 0.586,
+          "text_characters": 6870,
+          "length_ratio_vs_ru": 0.631,
           "suspected_incomplete": false,
           "published": "2026-10-16",
-          "modified": "2026-12-05"
+          "modified": "2026-12-23"
         }
       }
     },

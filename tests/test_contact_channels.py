@@ -47,26 +47,42 @@ class ContactChannelTests(unittest.TestCase):
                     self.assertIn(affiliate, current)
                     self.assertIn(link, current)
 
-    def test_group_not_used_as_a_personal_chat_and_hosts_restricted(self):
+    def test_only_approved_email_is_allowed_no_disabled_messenger_reactivation(self):
         import json
         import tempfile
         good = contacts.load_channels()
+        self.assertEqual(set(good), {"business_email"})
         with tempfile.TemporaryDirectory() as temp:
             home = Path(temp)
             (home/"data").mkdir()
             cfg = home/"data/contact-channels.json"
-            for bad in [{"telegram_direct": good["telegram_group"]},
-                        {"whatsapp": "https://evil.example/79099282398"},
+            for bad in [{"telegram_group": "https://t.me/+example"},
+                        {"telegram_direct": "https://t.me/example"},
+                        {"whatsapp": "https://wa.me/79999999999"},
                         {"business_email": "mailto:test@example.com?subject=test"}]:
                 cfg.write_text(json.dumps({**good, **bad}))
                 with self.assertRaises(ValueError):
                     contacts.load_channels(home)
-            cfg.write_text(json.dumps({**good, "telegram_direct":"https://t.me/fatima_test", "whatsapp":"https://wa.me/79999999999"}))
+            cfg.write_text(json.dumps(good))
             channels = contacts.load_channels(home)
             menu = contacts.menu("ru", "normal", channels, set(), False)
-            self.assertIn('Telegram-группа', menu)
-            self.assertIn('Telegram: написать', menu)
-            self.assertIn("WhatsApp", menu)
+            self.assertIn('Эл. почта', menu)
+            self.assertNotRegex(menu, r"(?i)telegram|whatsapp|t\.me/|wa\.me/")
+
+    def test_all_deployed_pages_and_public_ai_index_exclude_disabled_messenger_links(self):
+        public = set(ROOT.glob("*.html"))
+        for language in ("en", "zh", "ar"):
+            public.update((ROOT / language).glob("*.html"))
+        public.add(ROOT / "llms.txt")
+        for p in public:
+            with self.subTest(page=p.relative_to(ROOT)):
+                text = p.read_text(encoding="utf-8")
+                self.assertNotRegex(text, r"(?i)(?:https?://|//)(?:www\.)?(?:t\.me|telegram\.(?:me|org)|wa\.me|whatsapp\.com)(?:/|[?#]|$)|(?:tg|whatsapp):")
+        # Every canonical service contact remains reachable after regeneration.
+        for name in contacts.site_pages():
+            s = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn(contacts.PHONE, s, name)
+            self.assertIn(contacts.MAX, s, name)
 
 if __name__ == "__main__":
     unittest.main()

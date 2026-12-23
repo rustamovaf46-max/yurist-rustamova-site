@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
-"""Read-only Gemini and Alice SEO reviews of PUBLIC repo pages. All API calls opt-in.
+"""Local read-only SEO evidence check of PUBLIC repo pages.
 
-No source/site mutations. No client documents. Never logs tokens or API keys.
+External model calls are disabled pending a reviewed Russian processing route.
+No source/site mutations, client documents, credentials, or network calls.
 """
 import argparse
 import json
-import os
 import re
 import sys
-import urllib.error
-import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -77,58 +75,18 @@ def evidence():
         }, ensure_ascii=False))
     return SYSTEM + "\n\nПроверяемые публичные материалы из GitHub, не живой сайт:\n" + "\n".join(blocks)
 
-def post_json(endpoint, headers, data):
-    payload = json.dumps(data, ensure_ascii=False).encode("utf-8")
-    req = urllib.request.Request(endpoint, data=payload, headers=headers, method="POST")
-    with urllib.request.urlopen(req, timeout=50) as r:
-        return json.load(r)
-
-def review_gemini(prompt):
-    key = os.environ.get("GEMINI_API_KEY", "")
-    if not key:
-        raise RuntimeError("GEMINI_API_KEY отсутствует в GitHub Secrets")
-    endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
-    result = post_json(endpoint, {"x-goog-api-key": key, "Content-Type": "application/json"},
-                       {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                        "generationConfig": {"maxOutputTokens": 2500}})
-    return "\n".join(str(part.get("text", "")) for c in result.get("candidates", []) for part in c.get("content", {}).get("parts", [])).strip()
-
-def review_alice(prompt):
-    key, folder = os.environ.get("YANDEX_AI_API_KEY", ""), os.environ.get("YANDEX_AI_FOLDER_ID", "")
-    if not key or not folder:
-        raise RuntimeError("YANDEX_AI_API_KEY или YANDEX_AI_FOLDER_ID отсутствует в Secrets")
-    result = post_json("https://ai.api.cloud.yandex.net/v1/responses",
-                       {"Authorization": "Api-Key " + key, "Content-Type": "application/json"},
-                       {"model": f"gpt://{folder}/aliceai-llm", "input": prompt,
-                        "max_output_tokens": 2200, "temperature": 0.2})
-    return "\n".join(str(block.get("text", "")) for item in result.get("output", []) for block in item.get("content", []) if block.get("type") == "output_text").strip()
-
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--provider", choices=["gemini", "alice", "both", "dry-run"], default="dry-run")
     p.add_argument("--approved", choices=["no", "yes"], default="no")
     args = p.parse_args()
+    if args.provider != "dry-run":
+        print("LIVE API DISABLED: внешние модели отключены; доступна локальная проверка dry-run.", file=sys.stderr)
+        return 2
     prompt = evidence()
     print("Проверено исходных публичных страниц:", len(PAGES))
     print("Длина запроса (символов):", len(prompt))
-    if args.approved != "yes" or args.provider == "dry-run":
-        print("DRY RUN: API Gemini / Alice НЕ ВЫЗВАНЫ, расходов нет.")
-        return 0
-    models = ["gemini", "alice"] if args.provider == "both" else [args.provider]
-    out = Path("zeus-ai-reports")
-    out.mkdir(exist_ok=True)
-    for name in models:
-        try:
-            text = (review_gemini if name == "gemini" else review_alice)(prompt)
-            if not text:
-                raise RuntimeError("Модель вернула пустой ответ")
-            (out / (name + ".md")).write_text("# Независимый аудит: " + name + "\n\n" + text, encoding="utf-8")
-            print(name, "сформировал отчёт (не равно подтверждению индексации).")
-        except (urllib.error.HTTPError, urllib.error.URLError, ValueError, RuntimeError) as exc:
-            # Avoid full response bodies: they might contain sensitive upstream metadata.
-            print(name + ": ошибка подключения: " + type(exc).__name__, file=sys.stderr)
-            return 2
-    print("Отчёты остались в артефактах CI; сайт и бюджет не изменены.")
+    print("DRY RUN: внешние API НЕ ВЫЗВАНЫ, расходов нет.")
     return 0
 
 if __name__ == "__main__":
