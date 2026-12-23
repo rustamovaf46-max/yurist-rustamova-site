@@ -26,27 +26,21 @@ END = "<!-- Owner contact channels: end -->"
 MANAGED = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
 STYLE = '<link rel="stylesheet" href="assets/contact-channels.css">'
 LABELS = {
-    "ru": ("Другие способы связи", "Ещё", "Telegram-группа", "Эл. почта", "Telegram: написать", "WhatsApp"),
-    "en": ("Other ways to contact us", "More", "Telegram group", "Email", "Message on Telegram", "WhatsApp"),
-    "zh": ("其他联系方式", "更多", "Telegram 群组", "电子邮件", "Telegram 私信", "WhatsApp"),
-    "ar": ("طرق تواصل أخرى", "المزيد", "مجموعة Telegram", "البريد الإلكتروني", "مراسلة عبر Telegram", "WhatsApp"),
+    "ru": ("Другие способы связи", "Ещё", "Эл. почта"),
+    "en": ("Other ways to contact us", "More", "Email"),
+    "zh": ("其他联系方式", "更多", "电子邮件"),
+    "ar": ("طرق تواصل أخرى", "المزيد", "البريد الإلكتروني"),
 }
 
 def load_channels(root=ROOT):
     data = json.loads((root / "data/contact-channels.json").read_text(encoding="utf-8"))
-    formats = {
-        "telegram_group": r"https://t\.me/\+[A-Za-z0-9_-]+",
-        "business_email": r"mailto:[A-Za-z0-9][A-Za-z0-9_.+%-]*@[A-Za-z0-9][A-Za-z0-9.-]*\.[A-Za-z]{2,}",
-        "telegram_direct": r"https://t\.me/(?:[A-Za-z][A-Za-z0-9_]{3,31}|\+[1-9][0-9]{7,14})",
-        "whatsapp": r"https://wa\.me/[1-9][0-9]{7,14}",
-    }
-    if not set(data) <= set(formats) or not {"telegram_group", "business_email"} <= set(data):
-        raise ValueError("Configure the verified group/address and only recognized contact fields.")
-    for key, value in data.items():
-        if not isinstance(value, str) or not re.fullmatch(formats[key], value):
-            raise ValueError(f"Unverified or invalid contact format: {key}")
-    if data.get("telegram_direct") == data["telegram_group"]:
-        raise ValueError("The public group cannot be used as a personal Telegram chat.")
+    # Owner explicitly disabled Telegram and WhatsApp on the public site.
+    # Reject all unapproved keys so future generation cannot restore them.
+    if set(data) != {"business_email"}:
+        raise ValueError("Configure only the approved business email.")
+    email = data["business_email"]
+    if not isinstance(email, str) or not re.fullmatch(r"mailto:[A-Za-z0-9][A-Za-z0-9_.+%-]*@[A-Za-z0-9][A-Za-z0-9.-]*\.[A-Za-z]{2,}", email):
+        raise ValueError("Unverified or invalid business email format.")
     return data
 
 class Source(HTMLParser):
@@ -113,8 +107,8 @@ class Source(HTMLParser):
             break
 
 def menu(lang, place, channels, already, direct):
-    full, short, tg, email, personal, wa = LABELS.get(lang, LABELS["ru"])
-    arms = [("telegram_direct", personal), ("telegram_group", tg), ("whatsapp", wa), ("business_email", email)]
+    full, short, email = LABELS.get(lang, LABELS["ru"])
+    arms = [("business_email", email)]
     links = []
     for key, label in arms:
         href = channels.get(key)
