@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Путь обжалования отказа в техническом средстве реабилитации</title>
+  <desc id="desc">Схема без персональных данных: индивидуальная программа, решение СФР, средство реабилитации и жалоба</desc>
+  <rect width="1200" height="630" fill="#f6efe4"/>
+  <path d="M0 500C250 420 390 570 610 490S930 390 1200 485V630H0Z" fill="#dfc8a7"/>
+  <g fill="none" stroke="#6e4928" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="95" y="130" width="220" height="285" rx="22" fill="#fffaf2"/>
+    <path d="M145 205h120M145 265h120M145 325h78"/>
+    <path d="M335 270h120"/><path d="m420 225 45 45-45 45"/>
+    <circle cx="610" cy="205" r="63" fill="#fffaf2"/>
+    <path d="M610 268v94M525 330h170"/>
+    <circle cx="575" cy="430" r="92" fill="#fffaf2"/>
+    <path d="M610 362h70l42 104M575 430h124"/>
+    <path d="M760 270h105"/><path d="m830 225 45 45-45 45"/>
+    <rect x="895" y="130" width="215" height="285" rx="22" fill="#fffaf2"/>
+    <path d="M945 210h115M945 270h115M945 330h72"/>
+    <path d="m1010 405 40 40 75-90" stroke="#317359"/>
+  </g>
+</svg>
