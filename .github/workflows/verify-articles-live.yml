@@ -67,6 +67,8 @@ jobs:
               if not loc.tag.endswith("loc") or not loc.text:
                   continue
               name = unquote(urlparse(loc.text.strip()).path).lstrip("/") or "index.html"
+              if name in {"en/", "zh/", "ar/"}:
+                  name += "index.html"
               parser = Contacts()
               source = Path(name).read_text(encoding="utf-8")
               parser.feed(source)
@@ -223,6 +225,9 @@ jobs:
 
           expected_articles = {u for u in expected if urlparse(u).path.endswith(".html") and
                                not urlparse(u).path.endswith("/privacy-policy.html")}
+          locale_hubs = {BASE + "/" + language + "/" for language in ("en", "zh", "ar")}
+          if not locale_hubs.issubset(expected):
+              raise RuntimeError(f"Language roots missing from sitemap: {sorted(locale_hubs-expected)}")
           if not expected_articles:
               raise RuntimeError("No SEO articles in sitemap")
           homepage, headers = fetch(BASE + "/?run=" + run_id)
@@ -283,11 +288,13 @@ jobs:
               raise RuntimeError("На главной отсутствует выделенный блок судебного представительства.")
           print(f"LIBRARY PASS: {len(library_pages)} articles in catalog, 0 homepage article cards, featured court representation.")
 
-          for url in sorted(expected_articles):
+          for url in sorted(expected_articles | locale_hubs):
               page_html, page_headers = fetch(url + "?run=" + run_id)
               if "text/html" not in page_headers.get("Content-Type", "").lower():
                   raise RuntimeError(f"Not HTML: {url}")
               filename = urlparse(url).path.lstrip('/')
+              if url in locale_hubs:
+                  filename += 'index.html'
               version_pending = verify_version(filename, page_html.encode("utf-8"))
               page = Page()
               page.feed(page_html)
