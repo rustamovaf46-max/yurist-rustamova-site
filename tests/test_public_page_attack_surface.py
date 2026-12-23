@@ -13,11 +13,19 @@ from scripts.editorial_max import reviewed_editorial_max
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "xn--80aafwvmkbibjcl2m.xn--p1ai"
+INTAKE_PILOT_PAGES = {
+    "index.html", "predstavitelstvo-v-sude-moskva.html",
+    "semeynye-spory-yurist-moskva.html", "zhilishchnye-spory-yurist-moskva.html",
+    "nasledstvennye-spory-yurist-moskva.html", "arbitrazhnye-spory-yurist-moskva.html",
+    "zemelnye-spory-yurist-moskva.html", "pensionnye-spory-sfr-sud-moskva.html",
+    "voennye-spory-vyplaty-semyam-moskva.html",
+}
 
 
 class PublicSurface(HTMLParser):
-    def __init__(self):
+    def __init__(self, path=None):
         super().__init__(convert_charrefs=True)
+        self.path = path
         self.alerts = []
         self.links = []
 
@@ -26,6 +34,13 @@ class PublicSurface(HTMLParser):
         attr = {key.lower(): (value or "") for key, value in attrs}
         if tag == "a" and attr.get("href"):
             self.links.append(attr["href"])
+        for key in ("href", "src", "action", "data-href"):
+            value = attr.get(key, "").strip()
+            parsed = urlparse(value)
+            host = (parsed.hostname or "").lower()
+            blocked = ("t.me", "telegram.me", "telegram.org", "wa.me", "whatsapp.com")
+            if parsed.scheme in {"tg", "whatsapp"} or any(host == h or host.endswith("." + h) for h in blocked):
+                self.alerts.append("disabled messenger URL")
         if tag in {"a", "area"} and attr.get("href", "").strip().lower().startswith(("javascript:", "data:", "vbscript:")):
             self.alerts.append("unsafe link protocol")
         if tag in {"a", "area"} and attr.get("target", "").lower() == "_blank":
@@ -35,7 +50,8 @@ class PublicSurface(HTMLParser):
         if tag == "script" and attr.get("src"):
             # Yandex Metrika is injected by the existing consent-gated
             # loader only. No new synchronous external scripts are allowed.
-            self.alerts.append("unreviewed script src: " + attr["src"][:140])
+            if not (self.path in INTAKE_PILOT_PAGES and attr == {"src": "/assets/intake-assistant.js", "defer": ""}):
+                self.alerts.append("unreviewed script src: " + attr["src"][:140])
         if tag in {"iframe", "frame", "frameset", "object", "embed", "base", "form"}:
             self.alerts.append("unexpected HTML element: " + tag)
         if tag == "meta" and attr.get("http-equiv", "").lower() in {"refresh", "set-cookie"}:
@@ -61,11 +77,23 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
             self.assertTrue(local.is_file(), "Missing page " + relpath)
             paths.append(local)
             with self.subTest(page=relpath):
-                checker = PublicSurface()
+                checker = PublicSurface(relpath)
                 checker.feed(local.read_text(encoding="utf-8"))
                 self.assertEqual(checker.alerts, [], "Unexpected browser injection or interception path")
         self.assertEqual(len(paths), len(set(paths)), 'Duplicate sitemap page')
         self.assertGreaterEqual(len(paths), 52, 'Sitemap lost public pages')
+
+    def test_local_intake_script_allowlist_is_exact(self):
+        for path in INTAKE_PILOT_PAGES:
+            page = (ROOT / path).read_text(encoding="utf-8")
+            self.assertEqual(page.count('<script defer src="/assets/intake-assistant.js"></script>'), 1)
+        for src in ["https://example.com/intake-assistant.js", "/assets/other.js", "/assets/intake-assistant.js?test=1"]:
+            checker = PublicSurface("index.html")
+            checker.feed(f'<script defer src="{src}"></script>')
+            self.assertTrue(checker.alerts)
+        checker = PublicSurface("privacy-policy.html")
+        checker.feed('<script defer src="/assets/intake-assistant.js"></script>')
+        self.assertTrue(checker.alerts)
 
     def test_home_contact_channels_remain_approved(self):
         home = PublicSurface()
@@ -76,7 +104,7 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
         self.assertIn(max_link, home.links, "Main MAX contact removed or changed")
         business_email = "mailto:rustamovaf46@gmail.com"
         self.assertIn(business_email, home.links, "Approved public business email missing")
-        self.assertIn("https://t.me/+ZZqxguqXeXNjZDJi", home.links, "Approved Telegram group missing")
+        self.assertNotIn("https://t.me/+ZZqxguqXeXNjZDJi", home.links, "Disabled Telegram group resurfaced")
         for href in home.links:
             if href.startswith(("tel:", "sms:", "mailto:")):
                 self.assertIn(href, {phone, business_email}, "Unexpected direct contact destination")

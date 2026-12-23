@@ -1,24 +1,20 @@
-name: ЗЕВС — SEO консилиум Gemini и Alice AI (без расходов по умолчанию)
+name: ЗЕВС — локальная SEO-сверка без внешних моделей и расходов
 
 on:
   workflow_dispatch:
     inputs:
       provider:
-        description: "dry-run (бесплатно) или реальная независимая модель"
+        description: "Локальная проверка без внешних API"
         type: choice
         options:
           - dry-run
-          - gemini
-          - alice
-          - both
         default: dry-run
         required: true
       approved:
-        description: "Разрешены потенциально платные API-запросы? По умолчанию нет."
+        description: "Внешние API отключены"
         type: choice
         options:
           - "no"
-          - "yes"
         default: "no"
         required: true
   push:
@@ -26,6 +22,7 @@ on:
     paths:
       - scripts/zeus-independent-ai-seo.py
       - .github/workflows/zeus-independent-ai-seo.yml
+      - tests/test_local_seo_model_guard.py
 
 permissions:
   contents: read
@@ -36,42 +33,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Проверить код без запросов и счетов
+      - name: Проверить код локально без запросов и счетов
         run: |
           python3 -m py_compile scripts/zeus-independent-ai-seo.py
           python3 scripts/zeus-independent-ai-seo.py --provider dry-run --approved no
-      - name: Проверить наличие настроек без раскрытия ключей
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.provider == 'dry-run' }}
-        env:
-          GEMINI_API_KEY: ${{ secrets.ZEUS_GEMINI_API_KEY }}
-          YANDEX_AI_API_KEY: ${{ secrets.ZEUS_YANDEX_AI_API_KEY }}
-          YANDEX_AI_FOLDER_ID: ${{ secrets.ZEUS_YANDEX_AI_FOLDER_ID }}
-        shell: bash
-        run: |
-          if [[ -n "$GEMINI_API_KEY" ]]; then
-            echo "Gemini: ключ настроен"
-          else
-            echo "Gemini: ключ не настроен"
-          fi
-          if [[ -n "$YANDEX_AI_API_KEY" && -n "$YANDEX_AI_FOLDER_ID" ]]; then
-            echo "Alice AI: ключ и каталог настроены"
-          else
-            echo "Alice AI: не хватает ключа или каталога"
-          fi
-      - name: Вызвать внешние модели только при отдельном подтверждении
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.approved == 'yes' && inputs.provider != 'dry-run' }}
-        env:
-          GEMINI_API_KEY: ${{ secrets.ZEUS_GEMINI_API_KEY }}
-          YANDEX_AI_API_KEY: ${{ secrets.ZEUS_YANDEX_AI_API_KEY }}
-          YANDEX_AI_FOLDER_ID: ${{ secrets.ZEUS_YANDEX_AI_FOLDER_ID }}
-          ZEUS_PROVIDER: ${{ inputs.provider }}
-        run: |
-          python3 scripts/zeus-independent-ai-seo.py --provider "$ZEUS_PROVIDER" --approved yes
-      - name: Сохранить только публичные SEO-отчёты
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.approved == 'yes' && inputs.provider != 'dry-run' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: zeus-independent-seo-review
-          path: zeus-ai-reports/*.md
-          if-no-files-found: ignore
-          retention-days: 7
+          python3 -m unittest discover -s tests -p test_local_seo_model_guard.py
