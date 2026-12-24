@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative parcel boundary and targeted interim restriction</title>
+  <desc id="desc">Three panels show adjacent parcels and a disputed strip, a proposed division into two plots, and a narrow temporary restriction that preserves the relevant record while other activities continue.</desc>
+  <defs>
+    <pattern id="disputed" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <rect width="13" height="13" fill="#f2d9a8"/><path d="M0 0v13" stroke="#b6843a" stroke-width="4"/>
+    </pattern>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#d8cbb7" stroke-width="1" opacity=".55"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#8a653d"/></marker>
+  </defs>
+  <rect width="1200" height="630" rx="25" fill="#f4eee2"/>
+  <rect x="26" y="26" width="1148" height="578" rx="24" fill="#fffaf0" stroke="#b99d79" stroke-width="2"/>
+  <g fill="#f9f4e9" stroke="#b99d79" stroke-width="2">
+    <rect x="50" y="96" width="330" height="474" rx="18"/>
+    <rect x="435" y="96" width="330" height="474" rx="18"/>
+    <rect x="820" y="96" width="330" height="474" rx="18"/>
+  </g>
+  <g fill="#5b4630" font-family="Georgia,serif" font-size="38" font-weight="bold" text-anchor="middle">
+    <circle cx="215" cy="84" r="29" fill="#e6c691"/><text x="215" y="97">1</text>
+    <circle cx="600" cy="84" r="29" fill="#e6c691"/><text x="600" y="97">2</text>
+    <circle cx="985" cy="84" r="29" fill="#e6c691"/><text x="985" y="97">3</text>
+  </g>
+  <g fill="url(#grid)">
+    <rect x="68" y="135" width="294" height="360" rx="9"/><rect x="453" y="135" width="294" height="360" rx="9"/><rect x="838" y="135" width="294" height="360" rx="9"/>
+  </g>
+  <!-- Identifiable shapes only, no geographic coordinates or actual land parcel identifiers. -->
+  <g stroke="#586b5c" stroke-width="5" stroke-linejoin="round">
+    <path d="M84 190L201 174V444L84 430Z" fill="#d9e3ce"/><path d="M201 174L344 205V420L201 444Z" fill="#a9c39d"/>
+    <path d="M469 190L586 174V444L469 430Z" fill="#d9e3ce"/><path d="M586 174L729 205V420L586 444Z" fill="#a9c39d"/>
+    <path d="M854 190L971 174V444L854 430Z" fill="#d9e3ce"/><path d="M971 174L1114 205V420L971 444Z" fill="#a9c39d"/>
+  </g>
+  <g fill="url(#disputed)" stroke="#a47335" stroke-width="2">
+    <path d="M187 177L219 178V441L187 443Z"/><path d="M572 177L604 178V441L572 443Z"/><path d="M957 177L989 178V441L957 443Z"/>
+  </g>
+  <path d="M586 315L729 319" stroke="#4f5c64" stroke-width="6" stroke-dasharray="12 9" fill="none"/>
+  <g fill="#3e5144" font-family="Arial,sans-serif" font-size="36" font-weight="bold" text-anchor="middle"><text x="137" y="321">A</text><text x="275" y="321">B</text><text x="522" y="321">A</text><text x="659" y="269">B1</text><text x="659" y="395">B2</text><text x="907" y="321">A</text><text x="1045" y="321">B</text></g>
+  <g stroke="#8a653d" stroke-width="6" fill="none" marker-end="url(#arrow)"><path d="M390 320H422"/><path d="M775 320H807"/></g>
+  <g stroke="#7a5a31" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M201 458v20M186 478h30"/><path d="M586 458v20M571 478h30"/>
+  </g>
+  <g transform="translate(985 495)">
+    <circle r="52" fill="#f7ead1" stroke="#b6843a" stroke-width="3"/>
+    <path d="M-23 -5V-20a23 23 0 0 1 46 0v15" fill="none" stroke="#7f6339" stroke-width="7" stroke-linecap="round"/>
+    <rect x="-32" y="-7" width="64" height="40" rx="8" fill="#8a653d"/>
+    <circle cy="8" r="5" fill="#f5e3b8"/><path d="M0 12v8" stroke="#f5e3b8" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g stroke="#8a653d" stroke-width="3" fill="none"><path d="M85 529H345"/><path d="M470 529H730"/></g>
+</svg>
