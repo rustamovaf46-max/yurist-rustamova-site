@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SLUGS = ('professionalnye-meropriyatiya.html', 'publikatsii-i-nauchnye-raboty.html',
          'bezvozmezdnaya-pomoshch-i-sotrudnichestvo.html')
 PREFIXES = ('', 'en/', 'zh/', 'ar/')
-WIDTHS = (320, 375, 1440)
+WIDTHS = (320, 375, 768, 1440)
+PHONE = 'tel:+79099282398'
+OWNER_MAX = 'https://max.ru/u/f9LHodD0cOJXOThelfL4zEZsDHL2apF2b_WxxjVt948nXhHX6XZt-opsspM'
 ARTIFACT = ROOT / 'professional-sections-browser-artifacts'
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -45,6 +47,37 @@ def visible_link(locator):
         if item.is_visible():
             return item
     raise AssertionError('No rendered entry-point link to requested section')
+
+
+def contact_actions(page, width, path):
+    for scope in ('.hero .actions', '.cta-panel', '.mobile-bottom'):
+        group = page.locator(scope)
+        assert group.count() == 1, (width,path,scope)
+        for href in (PHONE, OWNER_MAX):
+            link = group.locator(f'a[href="{href}"]')
+            assert link.count() == 1, (width,path,scope,href)
+            if scope == '.mobile-bottom' and width > 768:
+                assert not link.is_visible(), (width,path,scope,'desktop fixed bar')
+            else:
+                assert link.is_visible(), (width,path,scope,href)
+                b = link.bounding_box()
+                assert b['width'] >= 44 and b['height'] >= 44 and b['x'] >= -1 and b['x'] + b['width'] <= width + 1, (width,path,scope,href,b)
+    if width <= 768:
+        bar = page.locator('.mobile-bottom'); b=bar.bounding_box()
+        assert bar.is_visible() and b['y'] + b['height'] <= page.viewport_size['height'] + 1, (width,path,b)
+        assert page.evaluate('parseFloat(getComputedStyle(document.body).paddingBottom)') >= b['height'], (width,path,'no bottom clearance')
+        page.evaluate('window.scrollTo(0,document.documentElement.scrollHeight)')
+        footer = page.locator('footer').bounding_box()
+        assert footer['y'] + footer['height'] <= b['y'] + 1, (width,path,'footer under sticky bar',footer,b)
+        # The approved email is available in the secondary menu; it must open above the bar.
+        menu=bar.locator('details[data-contact-ways="bar"]')
+        assert menu.count()==1, (width,path,'email menu absent')
+        menu.locator('summary').click()
+        option=menu.locator('a[href^="mailto:"]'); ob=option.bounding_box()
+        assert option.is_visible() and ob['y']+ob['height']<=b['y']+1, (width,path,'email below bar',ob,b)
+        bounds(page,width,path,'open mobile contact menu')
+        menu.locator('summary').click()
+        page.evaluate('window.scrollTo(0,0)')
 
 
 def screenshot(page, filename):
@@ -86,6 +119,11 @@ try:
                     with page.expect_navigation(wait_until='domcontentloaded'):
                         link.click()
                     assert page.url == base + path, (width, path, page.url)
+                    # At a fresh RU page, the consent overlay must not cover the fixed bar.
+                    consent=page.locator('.analytics-consent:not([hidden])')
+                    if width<=768 and consent.count() and consent.first.is_visible():
+                        cb=consent.first.bounding_box();bb=page.locator('.mobile-bottom').bounding_box()
+                        assert cb['y']+cb['height']<=bb['y']+1,(width,path,'consent overlaps bar',cb,bb)
                     reject_analytics(page)
                     page.wait_for_load_state('networkidle')
                     assert page.locator('h1').count() == 1 and page.locator('h1').is_visible(), (width, path)
@@ -97,7 +135,18 @@ try:
                     for other in SLUGS:
                         if other != slug:
                             assert page.locator(f'header a[href="/{prefix}{other}"]').is_visible(), (width,path,other)
-                    assert page.locator('a[href^="tel:"]').count() >= 1, (width,path)
+                    assert page.locator('a[href^="tel:"]').count() >= 3, (width,path)
+                    contact_actions(page,width,path)
+                    if not prefix and width <= 768:
+                        # Reopen the actual consent controls after previously declining.
+                        page.locator('[data-analytics-settings]').first.click()
+                        consent=page.locator('.analytics-consent:not([hidden])')
+                        assert consent.count()==1 and consent.is_visible(),(width,path,'consent controls not visible')
+                        cb=consent.bounding_box();bb=page.locator('.mobile-bottom').bounding_box()
+                        assert cb['y']+cb['height']<=bb['y']+1,(width,path,'consent overlaps bar',cb,bb)
+                        reject_analytics(page)
+                        page.evaluate('window.scrollTo(0,0)')
+
                     if slug == SLUGS[1]:
                         assert page.locator('.pubitem').count() == 108, (width,path)
                         for archive in page.locator('main details').all():
@@ -118,6 +167,6 @@ try:
                 context.close()
         browser.close()
         assert tested == len(WIDTHS)*len(PREFIXES)*len(SLUGS)
-        print('Professional sections browser PASS:', tested, 'page/viewport combinations; entry, navigation, overflow, archives, no foreign requests.')
+        print('Professional sections browser PASS:', tested, 'page/viewport combinations; entry, navigation, owner MAX/phone, sticky clearance, overflow, archives, no foreign requests.')
 finally:
     server.shutdown()

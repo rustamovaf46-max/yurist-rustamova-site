@@ -36,6 +36,11 @@ class ProfessionalSections(unittest.TestCase):
      for other in PREFIXES:self.assertIn('/'+other+slug,d.hrefs)
      home=Doc((ROOT/(prefix+'index.html')).read_text());self.assertIn('/'+rel,home.hrefs)
      self.assertEqual('id="analytics-consent-script"' in source,not prefix)
+     for href in ('tel:+79099282398','https://max.ru/u/f9LHodD0cOJXOThelfL4zEZsDHL2apF2b_WxxjVt948nXhHX6XZt-opsspM'):
+      self.assertEqual(d.hrefs.count(href),3,(rel,href))
+     self.assertIn('class="mobile-bottom"',source)
+     self.assertIn('class="actions cta-panel"',source)
+     self.assertIn('padding-block-end:calc(82px + env(safe-area-inset-bottom))',source)
  def test_event_statuses_and_public_sources(self):
   for p in PREFIXES:
    s=(ROOT/(p+SLUGS[0])).read_text();d=Doc(s)
