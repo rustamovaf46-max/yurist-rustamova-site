@@ -49,10 +49,10 @@ jobs:
       - name: Check localhost pages and synthetic dialogue, block external requests
         run: python tests/intake-assistant.browser.py
       - name: Render professional sections and verify actual mobile navigation
-        if: github.event.pull_request.number == 194
+        if: github.event.pull_request.number == 194 || github.event.pull_request.head.ref == 'zeus/professional-contact-2412'
         run: python tests/professional-sections.browser.py
       - name: Retain professional section candidate screenshots
-        if: always() && github.event.pull_request.number == 194
+        if: always() && (github.event.pull_request.number == 194 || github.event.pull_request.head.ref == 'zeus/professional-contact-2412')
         uses: actions/upload-artifact@v4
         with:
           name: professional-sections-mobile-candidate
