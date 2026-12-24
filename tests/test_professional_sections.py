@@ -1,0 +1,58 @@
+"""Professional sections are destination pages, not editorial library articles."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlparse
+from xml.etree import ElementTree as ET
+import re, unittest
+ROOT=Path(__file__).resolve().parents[1]
+SLUGS=('professionalnye-meropriyatiya.html','publikatsii-i-nauchnye-raboty.html','bezvozmezdnaya-pomoshch-i-sotrudnichestvo.html')
+PREFIXES=('','en/','zh/','ar/')
+BASE='https://xn--80aafwvmkbibjcl2m.xn--p1ai/'
+class Doc(HTMLParser):
+ def __init__(self,text):
+  super().__init__();self.ids=set();self.hrefs=[];self.h1=0;self.feed(text)
+ def handle_starttag(self,tag,attrs):
+  a=dict(attrs)
+  if a.get('id'):self.ids.add(a['id'])
+  if tag=='a' and a.get('href'):self.hrefs.append(a['href'])
+  if tag=='h1':self.h1+=1
+class ProfessionalSections(unittest.TestCase):
+ def test_navigation_and_canonical(self):
+  sm={x.text for x in ET.parse(ROOT/'sitemap.xml').findall('.//{*}loc')}
+  library=(ROOT/'sudebnaya-praktika-i-obraztsy.html').read_text()
+  profile=Doc((ROOT/'o-yuriste-fatima-rustamova.html').read_text())
+  self.assertIn('publikatsii-i-issledovaniya',profile.ids)
+  for slug in SLUGS:
+   self.assertIn('/'+slug,profile.hrefs)
+   self.assertNotIn('class="legal-article" href="/'+slug+'"',library)
+   for prefix in PREFIXES:
+    rel=prefix+slug
+    with self.subTest(page=rel):
+     source=(ROOT/rel).read_text();d=Doc(source);self.assertEqual(d.h1,1)
+     self.assertIn(BASE+rel,sm);self.assertIn(f'rel="canonical" href="{BASE+rel}"',source)
+     self.assertNotIn('<form ',source.lower())
+     for other in SLUGS:
+      if slug!=other:self.assertIn('/'+prefix+other,d.hrefs)
+     for other in PREFIXES:self.assertIn('/'+other+slug,d.hrefs)
+     home=Doc((ROOT/(prefix+'index.html')).read_text());self.assertIn('/'+rel,home.hrefs)
+     self.assertEqual('id="analytics-consent-script"' in source,not prefix)
+ def test_event_statuses_and_public_sources(self):
+  for p in PREFIXES:
+   s=(ROOT/(p+SLUGS[0])).read_text();d=Doc(s)
+   self.assertTrue({'upcoming','completed'}<=d.ids)
+   for link in ['https://bclub-ngo.ru/deyatelnost/plan-meropriyatij/','https://rutube.ru/video/cdec2b2b352eb59fa7d1547d72aa74df/','https://www.urvak.ru/upload/jo/press-reliz-konferentsiya-21-dekabrya.pdf']:
+    self.assertIn(link,d.hrefs)
+ def test_publications_status_and_historical_links(self):
+  for p in PREFIXES:
+   s=(ROOT/(p+SLUGS[1])).read_text();d=Doc(s)
+   self.assertTrue({'journals','editorial','professional'}<=d.ids)
+   self.assertEqual(s.count('class="pubitem"'),108)
+   self.assertIn('/o-yuriste-fatima-rustamova.html#publikatsii-i-issledovaniya',d.hrefs)
+   self.assertIn('<details>',s)
+ def test_pro_bono_projects_separated(self):
+  for p in PREFIXES:
+   s=(ROOT/(p+SLUGS[2])).read_text();d=Doc(s)
+   self.assertTrue({'public-results','delivered','future','recognition'}<=d.ids)
+   self.assertIn('https://starikam.org/',d.hrefs)
+   self.assertIn('/'+p+SLUGS[0]+'#upcoming',d.hrefs)
+if __name__=='__main__':unittest.main()
