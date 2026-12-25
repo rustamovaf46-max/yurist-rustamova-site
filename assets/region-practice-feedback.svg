@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-label="Four stages of feedback in judicial practice">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10253e"/><stop offset="1" stop-color="#234a60"/></linearGradient><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#d4b87b"/></marker></defs>
+<rect width="960" height="420" rx="24" fill="url(#bg)"/>
+<path d="M222 182H274 M448 182H500 M674 182H726" stroke="#d4b87b" stroke-width="4" stroke-linecap="round" marker-end="url(#arr)" fill="none"/>
+<path d="M816 261V325Q816 346 794 346H164Q144 346 144 325V263" stroke="#d4b87b" stroke-width="4" stroke-linecap="round" marker-end="url(#arr)" fill="none" stroke-dasharray="12 9"/>
+<g fill="#f9f6ec" stroke="#d4b87b" stroke-width="2"><rect x="50" y="104" width="172" height="150" rx="24"/><rect x="276" y="104" width="172" height="150" rx="24"/><rect x="502" y="104" width="172" height="150" rx="24"/><rect x="728" y="104" width="172" height="150" rx="24"/></g>
+<g stroke="#29475a" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M85 163L136 132 188 163ZM96 175V213M121 175V213M151 175V213M177 175V213M86 218H187M80 229H192"/>
+<rect x="301" y="137" width="52" height="79" rx="4"/><rect x="368" y="137" width="52" height="79" rx="4"/><path d="M311 157H343M311 173H343M311 189H336M378 157H410M378 173H410M378 189H404M348 224H374"/>
+<circle cx="575" cy="169" r="29"/><path d="M596 190L636 226M562 170L574 181 590 157"/>
+<path d="M770 151H858V221H770ZM785 168H843M785 181H843M785 194H829M785 207H816"/><path d="M838 143L853 128 865 140 846 159" stroke="#b9974f"/>
+</g><g fill="#d4b87b" font-family="sans-serif" font-size="24" font-weight="bold" text-anchor="middle"><text x="136" y="79">01</text><text x="362" y="79">02</text><text x="588" y="79">03</text><text x="814" y="79">04</text></g></svg>
