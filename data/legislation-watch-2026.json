@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "as_of": "2026-12-25",
   "history_from": "2026-01-01",
   "history_coverage_confirmed_through": null,
@@ -36,7 +36,12 @@
       "first_official_publication_date_confirmed": null,
       "effective_dates_reported": [],
       "effective_dates_confirmed": [],
-      "official_scan_url": null
+      "official_scan_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": null
     },
     {
       "type": "ФЗ",
@@ -55,7 +60,12 @@
       "first_official_publication_date_confirmed": null,
       "effective_dates_reported": [],
       "effective_dates_confirmed": [],
-      "official_scan_url": null
+      "official_scan_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": "treaty_ratification_status_requires_separate_check"
     },
     {
       "type": "ФЗ",
@@ -74,7 +84,12 @@
       "first_official_publication_date_confirmed": null,
       "effective_dates_reported": [],
       "effective_dates_confirmed": [],
-      "official_scan_url": null
+      "official_scan_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": "treaty_ratification_status_requires_separate_check"
     },
     {
       "type": "ФЗ",
@@ -99,7 +114,12 @@
         }
       ],
       "effective_dates_confirmed": [],
-      "official_scan_url": null
+      "official_scan_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": "treaty_ratification_status_requires_separate_check"
     },
     {
       "type": "ФЗ",
@@ -118,7 +138,12 @@
       "first_official_publication_date_confirmed": null,
       "effective_dates_reported": [],
       "effective_dates_confirmed": [],
-      "official_scan_url": null
+      "official_scan_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": "treaty_ratification_status_requires_separate_check"
     },
     {
       "type": "ФЗ",
@@ -137,7 +162,12 @@
       "first_official_publication_date_confirmed": null,
       "effective_dates_reported": [],
       "effective_dates_confirmed": [],
-      "official_scan_url": null
+      "official_scan_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": "treaty_ratification_status_requires_separate_check"
     },
     {
       "type": "ФЗ",
@@ -156,7 +186,12 @@
       "first_official_publication_date_confirmed": null,
       "effective_dates_reported": [],
       "effective_dates_confirmed": [],
-      "official_scan_url": null
+      "official_scan_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": "treaty_ratification_status_requires_separate_check"
     },
     {
       "type": "ФЗ",
@@ -175,7 +210,12 @@
       "first_official_publication_date_confirmed": null,
       "effective_dates_reported": [],
       "effective_dates_confirmed": [],
-      "official_scan_url": null
+      "official_scan_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": "treaty_ratification_status_requires_separate_check"
     },
     {
       "type": "ФЗ",
@@ -200,7 +240,12 @@
         }
       ],
       "effective_dates_confirmed": [],
-      "official_scan_url": null
+      "official_scan_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": "treaty_ratification_status_requires_separate_check"
     },
     {
       "type": "ФЗ",
@@ -219,7 +264,12 @@
       "first_official_publication_date_confirmed": null,
       "effective_dates_reported": [],
       "effective_dates_confirmed": [],
-      "official_scan_url": null
+      "official_scan_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": "treaty_ratification_status_requires_separate_check"
     },
     {
       "type": "ФЗ",
@@ -238,7 +288,12 @@
       "first_official_publication_date_confirmed": null,
       "effective_dates_reported": [],
       "effective_dates_confirmed": [],
-      "official_scan_url": null
+      "official_scan_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": "treaty_ratification_status_requires_separate_check"
     },
     {
       "type": "ФЗ",
@@ -262,7 +317,12 @@
         }
       ],
       "effective_dates_confirmed": [],
-      "official_scan_url": null
+      "official_scan_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": null
     },
     {
       "type": "ФЗ",
@@ -281,7 +341,12 @@
       "first_official_publication_date_confirmed": null,
       "effective_dates_reported": [],
       "effective_dates_confirmed": [],
-      "official_scan_url": null
+      "official_scan_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": null
     },
     {
       "type": "ФЗ",
@@ -300,7 +365,12 @@
       "first_official_publication_date_confirmed": null,
       "effective_dates_reported": [],
       "effective_dates_confirmed": [],
-      "official_scan_url": null
+      "official_scan_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": null
     },
     {
       "type": "ФЗ",
@@ -324,7 +394,12 @@
         }
       ],
       "effective_dates_confirmed": [],
-      "official_scan_url": null
+      "official_scan_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": null
     },
     {
       "type": "ФЗ",
@@ -348,7 +423,12 @@
         }
       ],
       "effective_dates_confirmed": [],
-      "official_scan_url": null
+      "official_scan_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": null
     },
     {
       "type": "ФЗ",
@@ -367,7 +447,12 @@
       "first_official_publication_date_confirmed": null,
       "effective_dates_reported": [],
       "effective_dates_confirmed": [],
-      "official_scan_url": null
+      "official_scan_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": null
     },
     {
       "type": "ФЗ",
@@ -391,7 +476,12 @@
       "official_publication_id": null,
       "official_publication_url": null,
       "official_publication_opened": false,
-      "card_url": null
+      "card_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": null
     },
     {
       "type": "ФЗ",
@@ -415,7 +505,12 @@
       "official_publication_id": null,
       "official_publication_url": null,
       "official_publication_opened": false,
-      "card_url": null
+      "card_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": null
     },
     {
       "type": "ФЗ",
@@ -443,7 +538,12 @@
       "official_publication_id": null,
       "official_publication_url": null,
       "official_publication_opened": false,
-      "card_url": null
+      "card_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": null
     },
     {
       "type": "ФЗ",
@@ -467,7 +567,12 @@
       "official_publication_id": null,
       "official_publication_url": null,
       "official_publication_opened": false,
-      "card_url": null
+      "card_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": null
     },
     {
       "type": "ФЗ",
@@ -495,7 +600,12 @@
       "official_publication_id": null,
       "official_publication_url": null,
       "official_publication_opened": false,
-      "card_url": null
+      "card_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": null
     },
     {
       "type": "ФЗ",
@@ -519,7 +629,12 @@
       "official_publication_id": null,
       "official_publication_url": null,
       "official_publication_opened": false,
-      "card_url": null
+      "card_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": null
     },
     {
       "type": "ФЗ",
@@ -543,7 +658,12 @@
       "official_publication_id": null,
       "official_publication_url": null,
       "official_publication_opened": false,
-      "card_url": null
+      "card_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": null
     },
     {
       "type": "ФЗ",
@@ -567,7 +687,12 @@
       "official_publication_id": null,
       "official_publication_url": null,
       "official_publication_opened": false,
-      "card_url": null
+      "card_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": null
     },
     {
       "type": "ФЗ",
@@ -591,7 +716,12 @@
       "official_publication_id": null,
       "official_publication_url": null,
       "official_publication_opened": false,
-      "card_url": null
+      "card_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": null
     },
     {
       "type": "ФЗ",
@@ -615,7 +745,167 @@
       "official_publication_id": null,
       "official_publication_url": null,
       "official_publication_opened": false,
-      "card_url": null
+      "card_url": null,
+      "jurisdiction": "РФ",
+      "document_class": "federal_law",
+      "issuing_jurisdiction": "РФ",
+      "legal_effect_verified": false,
+      "international_connection": null
+    }
+  ],
+  "scope": {
+    "requested_from": "2026-01-01",
+    "jurisdictions": [
+      "РФ",
+      "Москва",
+      "Московская область",
+      "Международное (значение для РФ)"
+    ],
+    "types": [
+      "ФЗ",
+      "ФКЗ",
+      "Указ",
+      "Постановление",
+      "Распоряжение",
+      "Приказ",
+      "Регламент",
+      "Нормативный акт регионального или муниципального органа",
+      "Международный договор",
+      "Протокол",
+      "Акт международной организации",
+      "Официальное разъяснение",
+      "Судебная практика"
+    ],
+    "policy": "Классифицировать вид, нормативность, юридическую силу и компетенцию. У международных документов отдельно участие и действие для РФ и стран; не отождествлять дату закона о ратификации и вступление договора. Актуальные зарубежные акты — только при конкретном подтвержденном значении для РФ. Не считать новости и проекты действующими нормами."
+  },
+  "coverage_by_stream": [
+    {
+      "key": "federal_laws",
+      "jurisdiction": "РФ",
+      "types": "ФЗ/ФКЗ",
+      "archive_from": "2026-01-01",
+      "verified_through": null,
+      "fresh_verified_through": null,
+      "note": "17 записей январской партии и 10 приоритетных, не полный архив"
+    },
+    {
+      "key": "federal_subordinate",
+      "jurisdiction": "РФ",
+      "types": "указы, постановления, распоряжения, приказы, регламенты",
+      "archive_from": "2026-01-01",
+      "verified_through": null,
+      "fresh_verified_through": null,
+      "note": "Покрытие не подтверждено; подлежит первичному сбору"
+    },
+    {
+      "key": "official_guidance",
+      "jurisdiction": "РФ/Москва/МО",
+      "types": "официальные разъяснения, письма и судебная практика",
+      "archive_from": "2026-01-01",
+      "verified_through": null,
+      "fresh_verified_through": null,
+      "note": "Покрытие не подтверждено; подлежит первичному сбору"
+    },
+    {
+      "key": "moscow",
+      "jurisdiction": "Москва",
+      "types": "региональные, ведомственные и муниципальные акты",
+      "archive_from": "2026-01-01",
+      "verified_through": null,
+      "fresh_verified_through": null,
+      "note": "Покрытие не подтверждено; подлежит первичному сбору"
+    },
+    {
+      "key": "moscow_region",
+      "jurisdiction": "Московская область",
+      "types": "региональные, ведомственные и муниципальные акты",
+      "archive_from": "2026-01-01",
+      "verified_through": null,
+      "fresh_verified_through": null,
+      "note": "Покрытие не подтверждено; подлежит первичному сбору"
+    },
+    {
+      "key": "international",
+      "jurisdiction": "Международное",
+      "types": "договоры, протоколы, решения и иные существенные для РФ изменения",
+      "archive_from": "2026-01-01",
+      "verified_through": null,
+      "fresh_verified_through": null,
+      "note": "Покрытие не подтверждено; подлежит первичному сбору"
+    }
+  ],
+  "additional_sources": [
+    {
+      "url": "https://mosreg.ru/dokumenty",
+      "role": "Московская область, официальная база, фильтры по дате принятия и органу",
+      "status": "opened",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "url": "https://mosreg.ru/dokumenty/normotvorchestvo/zakony",
+      "role": "Законы Московской области",
+      "status": "opened",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "url": "https://mosreg.ru/dokumenty/normotvorchestvo/prinyato-pravitelstvom",
+      "role": "Акты Правительства Московской области",
+      "status": "indexed",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "url": "https://vestnikmoscow.mos.ru/",
+      "role": "Официальная электронная версия Вестника Москвы; архив",
+      "status": "opened",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "url": "https://www.mos.ru/authority/documents/",
+      "role": "Документы органов власти Москвы",
+      "status": "direct_access_unconfirmed",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "url": "https://www.duma.mos.ru/",
+      "role": "Мосгордума",
+      "status": "direct_access_unconfirmed",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "url": "https://docs.eaeunion.org/documents/",
+      "role": "ЕАЭС, правовой портал",
+      "status": "opened",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "url": "https://e-cis.info/reestr/",
+      "role": "СНГ, переход к реестру",
+      "status": "opened",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "url": "https://eccis.org/reestrv2/",
+      "role": "Единый реестр СНГ; требуется JS для записей",
+      "status": "partial_js",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "url": "https://treaties.un.org/Pages/Content.aspx?path=DB/MTDSGStatus/pageIntro_en.xml",
+      "role": "Депозитарная коллекция ООН; не все договоры",
+      "status": "opened",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "url": "https://minjust.gov.ru/ru/pages/perechen-mezhdunarodnyh/",
+      "role": "Договоры РФ о правовой помощи, юстиции",
+      "status": "opened",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "url": "https://www.mid.ru/ru/foreign_policy/international_contracts/international_contracts/2_contract/",
+      "role": "МИД РФ: двусторонние договоры",
+      "status": "direct_access_unconfirmed",
+      "checked_on": "2026-12-25"
     }
   ]
 }
