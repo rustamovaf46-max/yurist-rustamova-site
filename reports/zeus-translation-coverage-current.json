@@ -5,10 +5,10 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 84,
-  "pages_expected": 336,
+  "russian_originals": 85,
+  "pages_expected": 340,
   "language_sets_suspected_incomplete": 50,
-  "individual_translations_suspected_incomplete": 66,
+  "individual_translations_suspected_incomplete": 67,
   "debt": [
     {
       "original": "suprug-prodal-avtomobil-do-razdela-imushchestva.html",
@@ -465,8 +465,13 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.222,
+          "length_ratio": 0.208,
           "text_characters": 649
+        },
+        "ar": {
+          "exists": true,
+          "length_ratio": 0.502,
+          "text_characters": 1566
         }
       }
     },
@@ -585,13 +590,45 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.211,
-          "text_characters": 2317
+          "length_ratio": 0.229,
+          "text_characters": 3012
         }
       }
     }
   ],
   "page_details": [
+    {
+      "original": "igor-krasnov-plenum-obratnaya-svyaz-regiony-2026.html",
+      "ru_text_characters": 6052,
+      "published": "2026-12-25",
+      "modified": "2026-12-25",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 6307,
+          "length_ratio_vs_ru": 1.042,
+          "suspected_incomplete": false,
+          "published": "2026-12-25",
+          "modified": "2026-12-25"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 1898,
+          "length_ratio_vs_ru": 0.314,
+          "suspected_incomplete": false,
+          "published": "2026-12-25",
+          "modified": "2026-12-25"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 5276,
+          "length_ratio_vs_ru": 0.872,
+          "suspected_incomplete": false,
+          "published": "2026-12-25",
+          "modified": "2026-12-25"
+        }
+      }
+    },
     {
       "original": "suprug-prodal-avtomobil-do-razdela-imushchestva.html",
       "ru_text_characters": 7507,
@@ -2802,14 +2839,14 @@
     },
     {
       "original": "ispolnitelnyy-list-bank-i-pristav-sverka.html",
-      "ru_text_characters": 2918,
+      "ru_text_characters": 3121,
       "published": "2026-12-20",
-      "modified": "2026-12-20",
+      "modified": "2026-12-25",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 1976,
-          "length_ratio_vs_ru": 0.677,
+          "length_ratio_vs_ru": 0.633,
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
@@ -2817,7 +2854,7 @@
         "zh": {
           "exists": true,
           "text_characters": 649,
-          "length_ratio_vs_ru": 0.222,
+          "length_ratio_vs_ru": 0.208,
           "suspected_incomplete": true,
           "published": "2026-12-20",
           "modified": "2026-12-20"
@@ -2825,8 +2862,8 @@
         "ar": {
           "exists": true,
           "text_characters": 1566,
-          "length_ratio_vs_ru": 0.537,
-          "suspected_incomplete": false,
+          "length_ratio_vs_ru": 0.502,
+          "suspected_incomplete": true,
           "published": "2026-12-20",
           "modified": "2026-12-20"
         }
@@ -3250,33 +3287,33 @@
     },
     {
       "original": "ustranenie-prepyatstv-v-polzovanii-zemelnym-uchastkom.html",
-      "ru_text_characters": 10968,
+      "ru_text_characters": 13143,
       "published": "2026-10-15",
-      "modified": "2026-11-28",
+      "modified": "2026-12-25",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 7852,
-          "length_ratio_vs_ru": 0.716,
+          "text_characters": 10192,
+          "length_ratio_vs_ru": 0.775,
           "suspected_incomplete": false,
           "published": "2026-11-28",
-          "modified": "2026-11-28"
+          "modified": "2026-12-25"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2317,
-          "length_ratio_vs_ru": 0.211,
+          "text_characters": 3012,
+          "length_ratio_vs_ru": 0.229,
           "suspected_incomplete": true,
           "published": "2026-11-28",
-          "modified": "2026-11-28"
+          "modified": "2026-12-25"
         },
         "ar": {
           "exists": true,
-          "text_characters": 6015,
-          "length_ratio_vs_ru": 0.548,
+          "text_characters": 7856,
+          "length_ratio_vs_ru": 0.598,
           "suspected_incomplete": false,
           "published": "2026-11-28",
-          "modified": "2026-11-28"
+          "modified": "2026-12-25"
         }
       }
     }
