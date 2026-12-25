@@ -52,7 +52,9 @@ class ProfessionalSections(unittest.TestCase):
   for p in PREFIXES:
    s=(ROOT/(p+SLUGS[1])).read_text();d=Doc(s)
    self.assertTrue({'journals','editorial','professional'}<=d.ids)
-   self.assertEqual(s.count('class="pubitem"'),108)
+   self.assertEqual(s.count('class="pubitem"'),110)
+   self.assertEqual(d.hrefs.count('https://zakon.ru/blog/2026/12/26/finansovyj_upravlyayuschij_i_zatyagivanie_bankrotstva_gde_prohodit_granica_professionalnoj_otvetstve'),1)
+   self.assertEqual(d.hrefs.count('https://dzen.ru/a/ay7zVXwwMgo1_JH5'),1)
    self.assertIn('/o-yuriste-fatima-rustamova.html#publikatsii-i-issledovaniya',d.hrefs)
    self.assertIn('<details>',s)
  def test_pro_bono_projects_separated(self):
