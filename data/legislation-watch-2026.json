@@ -17,7 +17,7 @@
     "catalog_filters": "signing date, document type, number, keyword",
     "official_explanations": "https://epp.genproc.gov.ru/"
   },
-  "note": "Initial research register, not a publication or complete archive. No legal recommendation is final until original full text, first official publication, applicable version, entry into force, transitions and independent review are verified. No site publication assumed. Independent source-index review: 27 unique records, source metadata supported, no substantial errors; unified reported/confirmed dates with scope fields. Further legal review pending.",
+  "note": "Initial research register, not a publication or complete archive. No legal recommendation is final until original full text, first official publication, applicable version, entry into force, transitions and independent review are verified. No site publication assumed. Independent source-index review: 27 unique records, source metadata supported, no substantial errors; unified reported/confirmed dates with scope fields. Further legal review pending. 12-ФЗ: signed scan and regional official explanations checked; current consolidated edition/primary publication ID not independently verified. No legal effect or publication flags changed.",
   "entries": [
     {
       "type": "ФЗ",
@@ -306,18 +306,18 @@
       "official_publication_opened": false,
       "card_url": "https://www.pnp.ru/law/2026/01/30/federalnyy-zakon-12-fz.html",
       "topic": "Перераспределение земель: статьи 39.28–39.29 ЗК РФ",
-      "review_status": "source_indexed_pending_full_text_and_effective_date_check",
+      "review_status": "official_scan_found_pending_final_review_and_first_publication_date",
       "site_url": null,
       "site_published_at": null,
       "first_official_publication_date_confirmed": null,
       "effective_dates_reported": [
         {
           "date": "2026-02-10",
-          "scope": "общее указание; исключения проверить"
+          "scope": "Подтверждается подписанным текстом без отдельной статьи о вступлении, официальной карточкой издателя, разъяснением прокуратуры и копией ЗК РФ с 01.07.2026. Применимость текущей редакции и переходных правил ещё проверить."
         }
       ],
       "effective_dates_confirmed": [],
-      "official_scan_url": null,
+      "official_scan_url": "https://www.pnp.ru/law/download/5750/",
       "jurisdiction": "РФ",
       "document_class": "federal_law",
       "issuing_jurisdiction": "РФ",
@@ -905,6 +905,24 @@
       "url": "https://www.mid.ru/ru/foreign_policy/international_contracts/international_contracts/2_contract/",
       "role": "МИД РФ: двусторонние договоры",
       "status": "direct_access_unconfirmed",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "url": "https://epp.genproc.gov.ru/ru/proc_77/activity/legal-education/about-law/e8410089/",
+      "role": "Прокуратура Москвы: официальное разъяснение по 12-ФЗ, новый случай перераспределения и плата",
+      "status": "opened",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "url": "https://epp.genproc.gov.ru/ru/proc_71/activity/legal-education/explain/e8747779/",
+      "role": "Прокуратура Тульской области: 12-ФЗ, вступление 10.02.2026",
+      "status": "opened",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "url": "https://www.mos.ru/upload/content/files/2302b163058927df20ac422456bb54ee/1Kodeksot25_10_2001N136-FZZemelniikodeksRossiiskoiFederacii%28sizmeneniyamina2maya2026_Tekst.pdf#page=121",
+      "role": "Сайт Москвы: консолидированная копия ЗК РФ с 01.07.2026, ст. 39.28–39.29; не декабрьская редакция",
+      "status": "opened",
       "checked_on": "2026-12-25"
     }
   ]
