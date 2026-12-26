@@ -1837,11 +1837,11 @@
         },
         "ar": {
           "exists": true,
-          "text_characters": 7740,
-          "length_ratio_vs_ru": 0.731,
+          "text_characters": 8810,
+          "length_ratio_vs_ru": 0.833,
           "suspected_incomplete": false,
           "published": "2026-11-23",
-          "modified": "2026-12-05"
+          "modified": "2026-12-26"
         }
       }
     },
@@ -2007,14 +2007,14 @@
     },
     {
       "original": "plenuma-vs-rf-rukovodyashchie-razyasneniya-3-fkz-2026.html",
-      "ru_text_characters": 12985,
+      "ru_text_characters": 13357,
       "published": "2026-11-13",
-      "modified": "2026-12-05",
+      "modified": "2026-12-26",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 12624,
-          "length_ratio_vs_ru": 0.972,
+          "length_ratio_vs_ru": 0.945,
           "suspected_incomplete": false,
           "published": "2026-11-13",
           "modified": "2026-12-05"
@@ -2022,7 +2022,7 @@
         "zh": {
           "exists": true,
           "text_characters": 4193,
-          "length_ratio_vs_ru": 0.323,
+          "length_ratio_vs_ru": 0.314,
           "suspected_incomplete": false,
           "published": "2026-11-13",
           "modified": "2026-12-05"
@@ -2030,7 +2030,7 @@
         "ar": {
           "exists": true,
           "text_characters": 11190,
-          "length_ratio_vs_ru": 0.862,
+          "length_ratio_vs_ru": 0.838,
           "suspected_incomplete": false,
           "published": "2026-11-13",
           "modified": "2026-12-05"
