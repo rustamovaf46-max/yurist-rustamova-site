@@ -10,7 +10,7 @@
 .contact-ways:not([open]) .contact-ways-links{display:none}
 .contact-ways[data-contact-ways="direct"] .contact-ways-links{display:flex}
 .contact-ways > .contact-ways-links > li{margin:0;padding:0;list-style:none;min-inline-size:0}
-.contact-ways .contact-ways-links li a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-block-size:44px;min-inline-size:0;max-inline-size:100%;margin:0;padding:.28rem .6rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;box-shadow:none;text-decoration:underline;text-underline-offset:.18em;white-space:normal;overflow-wrap:anywhere;font:600 .85rem/1.2 system-ui,sans-serif}
+.contact-ways .contact-ways-links li a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-block-size:44px;min-inline-size:0;max-inline-size:100%;margin:0;padding:.28rem .6rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;box-shadow:none;text-decoration:underline;text-underline-offset:.18em;white-space:normal;overflow-wrap:break-word;font:600 .85rem/1.2 system-ui,sans-serif}
 .contact-ways:not([data-contact-ways="bar"]) .contact-ways-short{display:none}
 /* A sticky mobile bar keeps Phone/MAX and reserves a compact, tap-size third slot. */
 .contact-ways[data-contact-ways="bar"]{flex:0 1 auto;min-inline-size:0;align-self:stretch;display:flex;align-items:center;margin:0;position:static}
@@ -24,7 +24,7 @@
 @media(max-width:700px){.site-header .header-content > .contact-ways[data-contact-ways="header"]{display:none}}
 
 /* Keep the compact action within the mobile bar at very narrow widths. */
-.contact-ways[data-contact-ways="bar"] > summary{min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+.contact-ways[data-contact-ways="bar"] > summary{min-inline-size:0;max-inline-size:100%;overflow-wrap:break-word}
 .contact-ways[data-contact-ways="bar"] > summary > span{min-inline-size:0}
 .contact-ways[data-contact-ways="header"] > summary{background:#231d18;color:#f8eedb}
 .spotlight-aside > .contact-ways{margin-block-start:.5rem}
