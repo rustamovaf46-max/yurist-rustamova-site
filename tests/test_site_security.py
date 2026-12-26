@@ -92,8 +92,9 @@ class SiteSecurityTests(unittest.TestCase):
                 entries[loc.text] = mod.text if mod is not None else None
         self.assertEqual(len(entries), count)
         self.assertGreaterEqual(len(entries), 52, 'Sitemap unexpectedly lost existing URLs')
-        # 24.12.2026: в хабы и главную добавлены ссылки на профессиональные разделы.
-        self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/"], "2026-12-24")
+        # 26.12.2026: на главную добавлена ссылка на правовой мониторинг.
+        self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/"], "2026-12-26")
+        self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/novye-zakony-i-pravovye-razyasneniya.html"], "2026-12-26")
         # 26.12.2026: добавлен материал об изменении плана реструктуризации,
         # обновлены только существующие языковые хабы, рубрики и библиотека.
         for lang in ("en", "zh", "ar"):
