@@ -52,7 +52,20 @@ class ProfessionalSections(unittest.TestCase):
   for p in PREFIXES:
    s=(ROOT/(p+SLUGS[1])).read_text();d=Doc(s)
    self.assertTrue({'journals','editorial','professional'}<=d.ids)
-   self.assertEqual(s.count('class="pubitem"'),116)
+   self.assertEqual(s.count('class="pubitem"'),117)
+   milk_link='https://xn--80aaowedegbx6b7a3h.xn--p1ai/articles/tekhnologii/kak-kooperativ-dobilsya-kompensatsii-za-remont-molochnogo-tsekha/'
+   pending_credit={
+    '':'Редакционная адаптация материала, направленного Фатимой Рустамовой; указание имени автора в публикации уточняется с редакцией.',
+    'en/':'Editorial adaptation of material submitted by Fatima Rustamova; the author’s name credit in the publication is being clarified with the editors.',
+    'zh/':'编辑部根据法蒂玛·鲁斯塔莫娃提交的材料进行改编；刊载时的作者署名正在与编辑部核实。',
+    'ar/':'معالجة تحريرية لمادة قدّمتها فاطمة رستاموفا؛ ويجري التحقق مع هيئة التحرير من ذكر اسم المؤلفة في المنشور.',
+   }[p]
+   self.assertEqual(d.hrefs.count(milk_link),1,(p,milk_link))
+   editorial=s.split('<section id="editorial">',1)[1].split('</section>',1)[0]
+   milk_item=next(item for item in editorial.split('<li class="pubitem">') if milk_link in item)
+   self.assertIn('Как кооператив добился компенсации за ремонт молочного цеха',milk_item)
+   self.assertIn('2026-12-27',milk_item)
+   self.assertIn(pending_credit,milk_item)
    for link in ["https://pravoved.ru/lawyer/4568607/blog/spishutsya-li-alimenty-pri-vnesudebnom-bankrotstve-cherez-mfc/","https://pravoved.ru/lawyer/4568607/blog/dolg-pogashen-no-ogranichenie-na-vyezd-ostalos-chto-proverit-u-pristava/","https://teletype.in/@fatima-rustamova/-QKXS_RNwci","https://zakon.ru/blog/2026/12/26/kogda_arbitrazh_primet_vstrechnyj_isk","https://zakon.ru/blog/2026/12/26/sud_udovletvoril_odno_trebovanie_iz_dvuh_podelyat_li_rashody_porovnu","https://pub.9111.ru/legal/25143709-dva-iska--odno-delo-kak-sohranit-samostoyatelnost-trebovaniy-posle-obedineniya/"]:
     self.assertEqual(d.hrefs.count(link),1,(p,link))
    self.assertEqual(d.hrefs.count('https://zakon.ru/blog/2026/12/26/finansovyj_upravlyayuschij_i_zatyagivanie_bankrotstva_gde_prohodit_granica_professionalnoj_otvetstve'),1)
