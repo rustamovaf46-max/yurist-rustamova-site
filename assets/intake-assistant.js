@@ -57,6 +57,7 @@
     if(specific.length>1) return {id:'unknown'};
     if(specific.length===1) return {id:'topic',topic:specific[0].id};
     if (/адвокат|консультац|регион|город|москв|представител|работаете|кто вы|географ/.test(s)) return {id:'scope'};
+    if (/^(?:какие\s+(?:у\s+вас\s+)?(?:(?:юридические|правовые|судебные)\s+)?услуги(?:\s+(?:вы\s+)?(?:оказываете|предоставляете))?|что\s+входит\s+в\s+ваши\s+услуги|(?:перечень|список)\s+услуг)[?!.]*$/.test(s.trim())) return {id:'scope'};
     if(matches.length) return {id:'topic',topic:matches[0].id};
     return {id:'unknown'};
   }
