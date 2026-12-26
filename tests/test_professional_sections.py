@@ -52,13 +52,16 @@ class ProfessionalSections(unittest.TestCase):
   for p in PREFIXES:
    s=(ROOT/(p+SLUGS[1])).read_text();d=Doc(s)
    self.assertTrue({'journals','editorial','professional'}<=d.ids)
-   self.assertEqual(s.count('class="pubitem"'),114)
-   for link in ["https://teletype.in/@fatima-rustamova/-QKXS_RNwci","https://zakon.ru/blog/2026/12/26/kogda_arbitrazh_primet_vstrechnyj_isk","https://zakon.ru/blog/2026/12/26/sud_udovletvoril_odno_trebovanie_iz_dvuh_podelyat_li_rashody_porovnu","https://pub.9111.ru/legal/25143709-dva-iska--odno-delo-kak-sohranit-samostoyatelnost-trebovaniy-posle-obedineniya/"]:
+   self.assertEqual(s.count('class="pubitem"'),116)
+   for link in ["https://pravoved.ru/lawyer/4568607/blog/spishutsya-li-alimenty-pri-vnesudebnom-bankrotstve-cherez-mfc/","https://pravoved.ru/lawyer/4568607/blog/dolg-pogashen-no-ogranichenie-na-vyezd-ostalos-chto-proverit-u-pristava/","https://teletype.in/@fatima-rustamova/-QKXS_RNwci","https://zakon.ru/blog/2026/12/26/kogda_arbitrazh_primet_vstrechnyj_isk","https://zakon.ru/blog/2026/12/26/sud_udovletvoril_odno_trebovanie_iz_dvuh_podelyat_li_rashody_porovnu","https://pub.9111.ru/legal/25143709-dva-iska--odno-delo-kak-sohranit-samostoyatelnost-trebovaniy-posle-obedineniya/"]:
     self.assertEqual(d.hrefs.count(link),1,(p,link))
    self.assertEqual(d.hrefs.count('https://zakon.ru/blog/2026/12/26/finansovyj_upravlyayuschij_i_zatyagivanie_bankrotstva_gde_prohodit_granica_professionalnoj_otvetstve'),1)
    self.assertEqual(d.hrefs.count('https://dzen.ru/a/ay7zVXwwMgo1_JH5'),1)
    self.assertIn('/o-yuriste-fatima-rustamova.html#publikatsii-i-issledovaniya',d.hrefs)
    self.assertIn('<details>',s)
+ def test_pravoved_2026_12_26_contextual_backlink(self):
+  d=Doc((ROOT/'izmenenie-plana-restrukturizatsii-dolgov-grazhdanina-vs-2026.html').read_text())
+  self.assertEqual(d.hrefs.count('https://pravoved.ru/lawyer/4568607/blog/spishutsya-li-alimenty-pri-vnesudebnom-bankrotstve-cherez-mfc/'),1)
  def test_pro_bono_projects_separated(self):
   for p in PREFIXES:
    s=(ROOT/(p+SLUGS[2])).read_text();d=Doc(s)
