@@ -449,6 +449,23 @@ jobs:
                       "::error::Состав утверждённого выпуска за 2026-12-20 не совпал: "
                       f"нет {sorted(approved_batch - found_batch)}, лишние {sorted(found_batch - approved_batch)}"
                   )
+          # Разовый выпуск 26.12 по прямым поручениям владельца:
+          # обычная статья, разбор Пленума №58, два реестра и манифест.
+          # Все пять страниц остаются в candidates для побайтовой проверки.
+          elif expected_day == "2026-12-26":
+              approved_batch = {
+                  "izmenenie-plana-restrukturizatsii-dolgov-grazhdanina-vs-2026.html",
+                  "novye-zakony-i-pravovye-razyasneniya.html",
+                  "postanovleniya-plenuma-vs-rf-2026.html",
+                  "bankrotstvo-grazhdanina-garantii-spisaniya-dolgov-2026.html",
+                  "manifest-printsipy-raboty-yurista.html",
+              }
+              found_batch = {local_file.as_posix() for _, local_file, _, _ in candidates}
+              if found_batch != approved_batch:
+                  raise SystemExit(
+                      "::error::Состав утверждённого выпуска за 2026-12-26 не совпал: "
+                      f"нет {sorted(approved_batch - found_batch)}, лишние {sorted(found_batch - approved_batch)}"
+                  )
           elif expected_day >= "2026-12-01":
               # Direct owner instruction: one regular article plus one additional
               # quality-checked article while the source ledger shows a backlog.
