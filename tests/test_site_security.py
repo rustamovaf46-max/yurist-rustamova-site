@@ -98,7 +98,8 @@ class SiteSecurityTests(unittest.TestCase):
         # Главная не менялась; языковые хабы, библиотека и новые страницы обновлены.
         for lang in ("en", "zh", "ar"):
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{lang}/"], "2026-12-25")
-        self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/sudebnaya-praktika-i-obraztsy.html"], "2026-12-25")
+        # 26.12.2026: добавлена подтверждённая тематическая ссылка на публикацию 9111.ru.
+        self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/sudebnaya-praktika-i-obraztsy.html"], "2026-12-26")
         for path in ("", "en/", "zh/", "ar/"):
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}igor-krasnov-plenum-obratnaya-svyaz-regiony-2026.html"], "2026-12-25")
         self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/privacy-policy.html"], "2026-11-24")
