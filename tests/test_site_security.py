@@ -94,15 +94,19 @@ class SiteSecurityTests(unittest.TestCase):
         self.assertGreaterEqual(len(entries), 52, 'Sitemap unexpectedly lost existing URLs')
         # 24.12.2026: в хабы и главную добавлены ссылки на профессиональные разделы.
         self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/"], "2026-12-24")
-        # 25.12.2026: добавлена статья о Пленуме ВС и региональной практике.
-        # Главная не менялась; языковые хабы, библиотека и новые страницы обновлены.
+        # 26.12.2026: добавлен материал об изменении плана реструктуризации,
+        # обновлены только существующие языковые хабы, рубрики и библиотека.
         for lang in ("en", "zh", "ar"):
-            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{lang}/"], "2026-12-25")
-        # 26.12.2026: добавлена подтверждённая тематическая ссылка на публикацию 9111.ru.
+            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{lang}/"], "2026-12-26")
+        # Ссылка на публикацию 9111.ru также добавлена 26.12.2026.
         self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/sudebnaya-praktika-i-obraztsy.html"], "2026-12-26")
         for path in ("", "en/", "zh/", "ar/"):
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}igor-krasnov-plenum-obratnaya-svyaz-regiony-2026.html"], "2026-12-25")
+        for path in ("", "en/", "zh/", "ar/"):
+            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}izmenenie-plana-restrukturizatsii-dolgov-grazhdanina-vs-2026.html"], "2026-12-26")
+            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}praktika-vs-i-ks.html"], "2026-12-26")
         self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/privacy-policy.html"], "2026-11-24")
 
 if __name__ == "__main__":
     unittest.main()
+
