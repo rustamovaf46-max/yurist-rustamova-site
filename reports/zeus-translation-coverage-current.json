@@ -5,8 +5,8 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 86,
-  "pages_expected": 344,
+  "russian_originals": 87,
+  "pages_expected": 348,
   "language_sets_suspected_incomplete": 51,
   "individual_translations_suspected_incomplete": 68,
   "debt": [
@@ -15,7 +15,7 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.288,
+          "length_ratio": 0.28,
           "text_characters": 1753
         }
       }
@@ -608,15 +608,47 @@
   ],
   "page_details": [
     {
+      "original": "bankrotstvo-grazhdanina-garantii-spisaniya-dolgov-2026.html",
+      "ru_text_characters": 8109,
+      "published": "2026-12-26",
+      "modified": "2026-12-26",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 7920,
+          "length_ratio_vs_ru": 0.977,
+          "suspected_incomplete": false,
+          "published": "2026-12-26",
+          "modified": "2026-12-26"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 2474,
+          "length_ratio_vs_ru": 0.305,
+          "suspected_incomplete": false,
+          "published": "2026-12-26",
+          "modified": "2026-12-26"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 6654,
+          "length_ratio_vs_ru": 0.821,
+          "suspected_incomplete": false,
+          "published": "2026-12-26",
+          "modified": "2026-12-26"
+        }
+      }
+    },
+    {
       "original": "izmenenie-plana-restrukturizatsii-dolgov-grazhdanina-vs-2026.html",
-      "ru_text_characters": 6087,
+      "ru_text_characters": 6270,
       "published": "2026-12-26",
       "modified": "2026-12-26",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 6044,
-          "length_ratio_vs_ru": 0.993,
+          "length_ratio_vs_ru": 0.964,
           "suspected_incomplete": false,
           "published": "2026-12-26",
           "modified": "2026-12-26"
@@ -624,7 +656,7 @@
         "zh": {
           "exists": true,
           "text_characters": 1753,
-          "length_ratio_vs_ru": 0.288,
+          "length_ratio_vs_ru": 0.28,
           "suspected_incomplete": true,
           "published": "2026-12-26",
           "modified": "2026-12-26"
@@ -632,7 +664,7 @@
         "ar": {
           "exists": true,
           "text_characters": 4757,
-          "length_ratio_vs_ru": 0.782,
+          "length_ratio_vs_ru": 0.759,
           "suspected_incomplete": false,
           "published": "2026-12-26",
           "modified": "2026-12-26"
