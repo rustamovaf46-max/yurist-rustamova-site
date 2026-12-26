@@ -1,0 +1,52 @@
+name: Validate owner identity and practice links
+on:
+  schedule:
+    - cron: '38 5 * * *'
+  pull_request:
+    paths:
+      - '*.html'
+      - 'en/*.html'
+      - 'zh/*.html'
+      - 'ar/*.html'
+      - 'sitemap.xml'
+      - 'assets/owner-site-consistency.css'
+      - 'assets/contact-channels.css'
+      - 'scripts/install-owner-identity.py'
+      - 'tests/test_owner_site_consistency.py'
+      - 'tests/owner-site-consistency.browser.py'
+      - '.github/workflows/owner-site-consistency.yml'
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - 'en/*.html'
+      - 'zh/*.html'
+      - 'ar/*.html'
+      - 'sitemap.xml'
+      - 'assets/owner-site-consistency.css'
+      - 'assets/contact-channels.css'
+      - 'scripts/install-owner-identity.py'
+      - 'tests/test_owner_site_consistency.py'
+      - 'tests/owner-site-consistency.browser.py'
+      - '.github/workflows/owner-site-consistency.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify author footer and practice links for every public sitemap page
+        run: |
+          python3 scripts/install-owner-identity.py --check
+          python3 -m unittest discover -s tests -p test_owner_site_consistency.py
+      - name: Install Chromium for candidate-only mobile and desktop checks
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -m playwright install chromium --with-deps
+      - name: Render local candidate and check responsive author and practice controls
+        run: python3 tests/owner-site-consistency.browser.py
