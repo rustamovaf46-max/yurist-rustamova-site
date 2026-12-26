@@ -7,8 +7,8 @@
   },
   "russian_originals": 87,
   "pages_expected": 348,
-  "language_sets_suspected_incomplete": 51,
-  "individual_translations_suspected_incomplete": 68,
+  "language_sets_suspected_incomplete": 50,
+  "individual_translations_suspected_incomplete": 67,
   "debt": [
     {
       "original": "izmenenie-plana-restrukturizatsii-dolgov-grazhdanina-vs-2026.html",
@@ -61,16 +61,6 @@
       }
     },
     {
-      "original": "vozvrat-avansa-proektnye-raboty.html",
-      "suspect_languages": {
-        "zh": {
-          "exists": true,
-          "length_ratio": 0.296,
-          "text_characters": 1287
-        }
-      }
-    },
-    {
       "original": "pereplata-zarplaty-schetnaya-oshibka-vs-2026.html",
       "suspect_languages": {
         "zh": {
@@ -105,8 +95,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.23,
-          "text_characters": 1708
+          "length_ratio": 0.246,
+          "text_characters": 1976
         }
       }
     },
@@ -1121,30 +1111,30 @@
     },
     {
       "original": "vozvrat-avansa-proektnye-raboty.html",
-      "ru_text_characters": 4352,
+      "ru_text_characters": 4952,
       "published": "2026-12-13",
       "modified": "2026-12-13",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 4205,
-          "length_ratio_vs_ru": 0.966,
+          "text_characters": 5028,
+          "length_ratio_vs_ru": 1.015,
           "suspected_incomplete": false,
           "published": "2026-12-13",
           "modified": "2026-12-13"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1287,
-          "length_ratio_vs_ru": 0.296,
-          "suspected_incomplete": true,
+          "text_characters": 1555,
+          "length_ratio_vs_ru": 0.314,
+          "suspected_incomplete": false,
           "published": "2026-12-13",
           "modified": "2026-12-13"
         },
         "ar": {
           "exists": true,
-          "text_characters": 3269,
-          "length_ratio_vs_ru": 0.751,
+          "text_characters": 3986,
+          "length_ratio_vs_ru": 0.805,
           "suspected_incomplete": false,
           "published": "2026-12-13",
           "modified": "2026-12-13"
@@ -1409,30 +1399,30 @@
     },
     {
       "original": "advokatskaya-monopoliya-predlozheniya-rustamovoy.html",
-      "ru_text_characters": 7432,
+      "ru_text_characters": 8032,
       "published": "2026-12-05",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 5753,
-          "length_ratio_vs_ru": 0.774,
+          "text_characters": 6576,
+          "length_ratio_vs_ru": 0.819,
           "suspected_incomplete": false,
           "published": "2026-12-05",
           "modified": "2026-12-05"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1708,
-          "length_ratio_vs_ru": 0.23,
+          "text_characters": 1976,
+          "length_ratio_vs_ru": 0.246,
           "suspected_incomplete": true,
           "published": "2026-12-05",
           "modified": "2026-12-05"
         },
         "ar": {
           "exists": true,
-          "text_characters": 4205,
-          "length_ratio_vs_ru": 0.566,
+          "text_characters": 4922,
+          "length_ratio_vs_ru": 0.613,
           "suspected_incomplete": false,
           "published": "2026-12-05",
           "modified": "2026-12-05"
