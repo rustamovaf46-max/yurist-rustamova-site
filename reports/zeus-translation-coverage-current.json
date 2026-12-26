@@ -5,11 +5,21 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 85,
-  "pages_expected": 340,
-  "language_sets_suspected_incomplete": 50,
-  "individual_translations_suspected_incomplete": 67,
+  "russian_originals": 86,
+  "pages_expected": 344,
+  "language_sets_suspected_incomplete": 51,
+  "individual_translations_suspected_incomplete": 68,
   "debt": [
+    {
+      "original": "izmenenie-plana-restrukturizatsii-dolgov-grazhdanina-vs-2026.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.288,
+          "text_characters": 1753
+        }
+      }
+    },
     {
       "original": "suprug-prodal-avtomobil-do-razdela-imushchestva.html",
       "suspect_languages": {
@@ -598,6 +608,38 @@
   ],
   "page_details": [
     {
+      "original": "izmenenie-plana-restrukturizatsii-dolgov-grazhdanina-vs-2026.html",
+      "ru_text_characters": 6087,
+      "published": "2026-12-26",
+      "modified": "2026-12-26",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 6044,
+          "length_ratio_vs_ru": 0.993,
+          "suspected_incomplete": false,
+          "published": "2026-12-26",
+          "modified": "2026-12-26"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 1753,
+          "length_ratio_vs_ru": 0.288,
+          "suspected_incomplete": true,
+          "published": "2026-12-26",
+          "modified": "2026-12-26"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 4757,
+          "length_ratio_vs_ru": 0.782,
+          "suspected_incomplete": false,
+          "published": "2026-12-26",
+          "modified": "2026-12-26"
+        }
+      }
+    },
+    {
       "original": "igor-krasnov-plenum-obratnaya-svyaz-regiony-2026.html",
       "ru_text_characters": 6052,
       "published": "2026-12-25",
@@ -1101,11 +1143,11 @@
         },
         "ar": {
           "exists": true,
-          "text_characters": 6853,
-          "length_ratio_vs_ru": 0.721,
+          "text_characters": 8686,
+          "length_ratio_vs_ru": 0.914,
           "suspected_incomplete": false,
           "published": "2026-11-22",
-          "modified": "2026-12-15"
+          "modified": "2026-12-26"
         }
       }
     },
@@ -3223,33 +3265,33 @@
     },
     {
       "original": "vosstanovlenie-sroka-prinyatiya-nasledstva.html",
-      "ru_text_characters": 14248,
+      "ru_text_characters": 16569,
       "published": "2026-10-13",
-      "modified": "2026-11-19",
+      "modified": "2026-12-26",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 14059,
-          "length_ratio_vs_ru": 0.987,
+          "text_characters": 16587,
+          "length_ratio_vs_ru": 1.001,
           "suspected_incomplete": false,
           "published": "2026-10-13",
-          "modified": "2026-11-19"
+          "modified": "2026-12-26"
         },
         "zh": {
           "exists": true,
-          "text_characters": 4609,
+          "text_characters": 5356,
           "length_ratio_vs_ru": 0.323,
           "suspected_incomplete": false,
           "published": "2026-10-13",
-          "modified": "2026-11-19"
+          "modified": "2026-12-26"
         },
         "ar": {
           "exists": true,
-          "text_characters": 10948,
-          "length_ratio_vs_ru": 0.768,
+          "text_characters": 13020,
+          "length_ratio_vs_ru": 0.786,
           "suspected_incomplete": false,
           "published": "2026-10-13",
-          "modified": "2026-11-19"
+          "modified": "2026-12-26"
         }
       }
     },
