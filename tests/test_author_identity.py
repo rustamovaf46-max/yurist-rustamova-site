@@ -62,6 +62,21 @@ class PublicAuthorIdentityTests(unittest.TestCase):
         self.assertIn("Рустамова", person.get("name", ""))
         self.assertEqual(person.get("url"), ORIGIN + "/")
 
+    def test_verified_public_orcid_link_and_identity(self):
+        orcid = "https://orcid.org/0009-0002-4293-4007"
+        profile_page = (ROOT / PROFILE_PATH).read_text(encoding="utf-8")
+        profile = next(node for node in json_ld_nodes(profile_page) if "ProfilePage" in types(node))
+        self.assertEqual(profile["mainEntity"]["sameAs"].count(orcid), 1)
+        self.assertEqual(profile["mainEntity"]["@id"], PERSON_ID)
+        self.assertEqual(profile_page.count(f'href="{orcid}"'), 1)
+        self.assertIn(f'href="{orcid}" rel="me noopener noreferrer" dir="ltr">{orcid}</a>', profile_page)
+        for prefix in ("", "en/", "zh/", "ar/"):
+            with self.subTest(prefix=prefix):
+                page = (ROOT / (prefix + "publikatsii-i-nauchnye-raboty.html")).read_text(encoding="utf-8")
+                self.assertEqual(page.count(f'href="{orcid}"'), 1)
+                journals = page.split('<section id="journals">', 1)[1].split('</section>', 1)[0]
+                self.assertIn(f'href="{orcid}" rel="me noopener noreferrer" dir="ltr">{orcid}</a>', journals)
+
     def test_existing_author_linked_articles_have_same_id(self):
         for path in CURATED_ARTICLES:
             with self.subTest(article=path):
