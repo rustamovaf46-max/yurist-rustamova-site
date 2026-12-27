@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: '17 */3 * * *'
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/check-reg-ru-sync.yml'
+      - 'tests/test_reg_ru_freshness_workflow.py'
   push:
     branches: [main]
     paths:
@@ -12,24 +16,63 @@ on:
 permissions:
   contents: read
 jobs:
-  verify:
+  offline-tests:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test REG.RU verifier without network
+        run: python3 -m unittest discover -s tests -p test_reg_ru_freshness_workflow.py -v
+  verify:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Compare live sitemap and deployment status
         shell: bash
         run: |
-          python3 - <<'PY'
-          import os, re, sys, time, urllib.request, xml.etree.ElementTree as ET
+          timeout --signal=TERM --kill-after=5s 12m python3 - <<'PY'
+          import http.client, os, re, socket, ssl, sys, time, urllib.error, urllib.request, xml.etree.ElementTree as ET
           from pathlib import Path
           base = "https://xn--80aafwvmkbibjcl2m.xn--p1ai"
+          deadline = time.monotonic() + 12 * 60
+          attempts = 3
+          def retryable(exc):
+              if isinstance(exc, urllib.error.HTTPError):
+                  return False
+              reason = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+              if isinstance(reason, socket.gaierror):
+                  return reason.errno == socket.EAI_AGAIN
+              return isinstance(reason, (TimeoutError, ConnectionResetError, ConnectionAbortedError,
+                                         BrokenPipeError, http.client.IncompleteRead,
+                                         http.client.RemoteDisconnected, ssl.SSLEOFError))
           def get(path):
               req = urllib.request.Request(base + path, headers={"User-Agent": "ZeusDeploymentVerifier/1.0"})
-              with urllib.request.urlopen(req, timeout=25) as res:
-                  if res.status != 200:
-                      raise RuntimeError(f"{path}: HTTP {res.status}")
-                  return res.read()
+              for attempt in range(1, attempts + 1):
+                  remaining = deadline - time.monotonic()
+                  if remaining <= 0:
+                      raise RuntimeError(f"{path}: REG.RU verification deadline exhausted before attempt {attempt}")
+                  try:
+                      with urllib.request.urlopen(req, timeout=min(25, remaining)) as res:
+                          if res.status != 200:
+                              raise RuntimeError(f"{path}: HTTP {res.status}")
+                          body = res.read()
+                  except (urllib.error.URLError, OSError, http.client.IncompleteRead) as exc:
+                      if not retryable(exc):
+                          raise
+                      if attempt == attempts:
+                          raise RuntimeError(f"{path}: network failure after {attempts} attempts: {exc}") from exc
+                      delay = 2 ** (attempt - 1)
+                      if deadline - time.monotonic() <= delay:
+                          raise RuntimeError(f"{path}: REG.RU verification deadline exhausted after attempt {attempt}: {exc}") from exc
+                      print(f"::warning::{path}: transient network failure, attempt {attempt}/{attempts}: {exc}; retrying in {delay}s", flush=True)
+                      time.sleep(delay)
+                      continue
+                  if time.monotonic() >= deadline:
+                      raise RuntimeError(f"{path}: REG.RU verification deadline exhausted while reading response")
+                  return body
           expected = Path("sitemap.xml").read_bytes()
           local = ET.fromstring(expected)
           ns = {"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
