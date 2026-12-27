@@ -1,9 +1,9 @@
 """Professional sections are destination pages, not editorial library articles."""
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlsplit
 from xml.etree import ElementTree as ET
-import re, unittest
+import re, unittest, json
 ROOT=Path(__file__).resolve().parents[1]
 SLUGS=('professionalnye-meropriyatiya.html','publikatsii-i-nauchnye-raboty.html','bezvozmezdnaya-pomoshch-i-sotrudnichestvo.html')
 PREFIXES=('','en/','zh/','ar/')
@@ -49,10 +49,36 @@ class ProfessionalSections(unittest.TestCase):
    for link in ['https://bclub-ngo.ru/deyatelnost/plan-meropriyatij/','https://rutube.ru/video/cdec2b2b352eb59fa7d1547d72aa74df/','https://www.urvak.ru/upload/jo/press-reliz-konferentsiya-21-dekabrya.pdf']:
     self.assertIn(link,d.hrefs)
  def test_publications_status_and_historical_links(self):
+  required=set(json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls'])
+  self.assertGreaterEqual(len(required),166)
+  baseline=None
+  def key(url):
+   parts=urlsplit(url);host=parts.hostname or '';path=parts.path.rstrip('/')
+   if host in ('dzen.ru','m.dzen.ru'):return 'dzen:'+path
+   if host.endswith('9111.ru'):
+    m=re.search(r'/(\d+)-',path)
+    if m:return '9111:'+m.group(1)
+   if host=='tenchat.ru':
+    m=re.search(r'/(\d+)-',path)
+    if m:return 'tenchat:'+m.group(1)
+   if host=='zakon.ru':
+    path=re.sub(r'/(\d{4})/0?(\d+)/0?(\d+)/',r'/\1/\2/\3/',path)
+   return host+path
   for p in PREFIXES:
    s=(ROOT/(p+SLUGS[1])).read_text();d=Doc(s)
    self.assertTrue({'journals','editorial','professional'}<=d.ids)
-   self.assertEqual(s.count('class="pubitem"'),118)
+   cards=re.findall(r'<li class="pubitem">.*?</li>',s,re.S)
+   links=[]
+   for card in cards:
+    urls=Doc(card).hrefs
+    self.assertEqual(len(urls),1,(p,card[:120]))
+    self.assertTrue(urls[0].startswith('https://'),(p,urls[0]))
+    links.append(urls[0])
+   self.assertEqual(len(set(map(key,links))),len(links),(p,'duplicate article identifier'))
+   linked=set(links)
+   self.assertTrue(required<=linked,(p,sorted(required-linked)))
+   if baseline is None:baseline=linked
+   else:self.assertEqual(linked,baseline,(p,'catalog coverage differs between languages'))
    milk_link='https://xn--80aaowedegbx6b7a3h.xn--p1ai/articles/tekhnologii/kak-kooperativ-dobilsya-kompensatsii-za-remont-molochnogo-tsekha/'
    pending_credit={
     '':'Редакционная адаптация материала, направленного Фатимой Рустамовой; указание имени автора в публикации уточняется с редакцией.',
