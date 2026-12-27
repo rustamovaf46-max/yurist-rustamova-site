@@ -33,6 +33,14 @@ class LocalizedAnalytics(unittest.TestCase):
             if lang!='ru':
                 self.assertIn(f'href="/{lang}/privacy-policy.html"',s,path)
                 self.assertIn(f'href="/{lang}/analytics-consent.html"',s,path)
+    def test_seo_audit_exempts_only_exact_six_legal_disclosures(self):
+        from scripts.seo_audit import UTILITY_NO_INDEX
+        expected={f"{lang}/{slug}.html" for lang in ("en","zh","ar") for slug in ("analytics-consent","privacy-policy")}
+        self.assertEqual(UTILITY_NO_INDEX,expected)
+        sm=(ROOT/'sitemap.xml').read_text()
+        for rel in expected:
+            self.assertNotIn('/'+rel+'</loc>',sm)
+            self.assertIn('name="robots" content="noindex,follow"',(ROOT/rel).read_text())
     def test_marker_counts_exclude_same_six_nonindex_disclosures(self):
         script=(ROOT/'scripts/reg-ru-deploy.sh').read_text()
         counts=[line for line in script.splitlines() if 'find "$SRC_DIR/en"' in line or 'find "$SITE_DIR/en"' in line]

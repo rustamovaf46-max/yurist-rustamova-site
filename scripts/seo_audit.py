@@ -21,6 +21,12 @@ HOST = urlparse(SITE).hostname
 EXCLUDED = {"googled3be2855f213bfb7.html",
             "yandex_f716343b29761cf2.html"}
 
+# These six legal utility disclosures are reachable from the site but
+# intentionally noindex and outside the editorial sitemap. No generic exception
+# is made for other noindex pages.
+UTILITY_NO_INDEX = {f"{lang}/{slug}.html" for lang in ("en","zh","ar")
+                    for slug in ("analytics-consent","privacy-policy")}
+
 ZEN_VERIFICATION_FILE = re.compile(r"zen_([A-Za-z0-9]{64})\.html")
 
 
@@ -136,7 +142,11 @@ def main():
     for loc, name in zip(sitemap, from_sitemap):
         if name is None or name not in published:
             errors.append("Sitemap points outside published HTML: " + loc)
-    for name in sorted(published - set(from_sitemap)):
+        elif name in UTILITY_NO_INDEX:
+            errors.append("Noindex legal utility page must not be in sitemap: " + name)
+    for name in sorted(UTILITY_NO_INDEX - published):
+        errors.append("Missing localized legal utility page: " + name)
+    for name in sorted(published - UTILITY_NO_INDEX - set(from_sitemap)):
         errors.append("Published page missing from sitemap: " + name)
     if len(sitemap) != len(set(sitemap)):
         errors.append("Duplicate sitemap URLs")
@@ -166,12 +176,18 @@ def main():
             errors.append(name + ": missing/duplicate title")
         if p.h1 != 1:
             errors.append(name + ": expected one H1; found " + str(p.h1))
-        if not p.description.strip():
-            warnings.append(name + ": missing meta description")
-        if "noindex" in p.robots:
-            errors.append(name + ": noindex detected")
-        if p.canonicals != [expected]:
-            errors.append(name + ": non-self canonical: " + repr(p.canonicals))
+        if name in UTILITY_NO_INDEX:
+            if set(re.split(r"[,\s]+",p.robots)) != {"noindex","follow"}:
+                errors.append(name + ": legal utility page must be noindex,follow")
+            if p.canonicals:
+                errors.append(name + ": legal utility page must not declare canonical")
+        else:
+            if not p.description.strip():
+                warnings.append(name + ": missing meta description")
+            if "noindex" in p.robots:
+                errors.append(name + ": noindex detected")
+            if p.canonicals != [expected]:
+                errors.append(name + ": non-self canonical: " + repr(p.canonicals))
         if len(html) < 2500:
             warnings.append(name + ": unusually small HTML; inspect substantive content")
         for href in p.links:
@@ -226,6 +242,7 @@ def main():
         "# ZEUS — технический SEO-аудит",
         "",
         "- Публичных HTML: **" + str(len(published)) + "**",
+        "- Индексируемых HTML: **" + str(len(published-UTILITY_NO_INDEX)) + "**; служебных noindex: **" + str(len(published & UTILITY_NO_INDEX)) + "**",
         "- URL в sitemap.xml: **" + str(len(sitemap)) + "**",
         "- Ошибок: **" + str(len(errors)) + "**",
         "- Предупреждений: **" + str(len(warnings)) + "**",
