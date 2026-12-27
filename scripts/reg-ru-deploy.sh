@@ -92,7 +92,7 @@ for language in en zh ar; do
 done
 # Record the source manifest for diagnosis of stale server snapshots.
 SOURCE_SITEMAP_COUNT=$(grep -c '<loc>' "$SRC_DIR/sitemap.xml" || true)
-SOURCE_MULTILINGUAL_COUNT=$(find "$SRC_DIR/en" "$SRC_DIR/zh" "$SRC_DIR/ar" -maxdepth 1 -type f -name '*.html' | wc -l | tr -d ' ')
+SOURCE_MULTILINGUAL_COUNT=$(find "$SRC_DIR/en" "$SRC_DIR/zh" "$SRC_DIR/ar" -maxdepth 1 -type f -name '*.html' ! -name privacy-policy.html ! -name analytics-consent.html | wc -l | tr -d ' ')
 COUNT=0
 publish_file() {
   source_file=$1
@@ -294,7 +294,7 @@ HEALTH_TMP=$(mktemp "$SITE_DIR/.zeus-health.XXXXXXXX")
   echo "source_multilingual_html_count=$SOURCE_MULTILINGUAL_COUNT"
   echo "security_headers_verified=$SECURITY_APPLIED"
   echo "github_source=rustamovaf46-max/yurist-rustamova-site/main"
-  echo "multilingual_html_count=$(find "$SITE_DIR/en" "$SITE_DIR/zh" "$SITE_DIR/ar" -maxdepth 1 -type f -name '*.html' 2>/dev/null | wc -l | tr -d ' ')"
+  echo "multilingual_html_count=$(find "$SITE_DIR/en" "$SITE_DIR/zh" "$SITE_DIR/ar" -maxdepth 1 -type f -name '*.html' ! -name privacy-policy.html ! -name analytics-consent.html 2>/dev/null | wc -l | tr -d ' ')"
   echo "deploy_script_version=2026-11-24-llms-v4"
 } > "$HEALTH_TMP"
 chmod 644 "$HEALTH_TMP"

@@ -39,7 +39,12 @@ class LanguageHubs(unittest.TestCase):
                 self.assertGreaterEqual(len(listed),20)
                 expected={BASE+"/"+lang+"/"+f.name for f in (ROOT/lang).glob("*.html") if f.name!="index.html"}
                 self.assertEqual(listed,expected,"Hub must reach every translated source file")
-                self.assertTrue(listed<=urls)
+                disclosures={url+'privacy-policy.html',url+'analytics-consent.html'}
+                self.assertTrue(disclosures<=listed)
+                self.assertTrue((listed-disclosures)<=urls)
+                self.assertTrue(disclosures.isdisjoint(urls))
+                for disclosure in disclosures:
+                    self.assertIn('name="robots" content="noindex,follow"', (ROOT/urlparse(disclosure).path.lstrip('/')).read_text())
                 for target in listed:
                     self.assertTrue((ROOT/urlparse(target).path.lstrip("/")).is_file(),target)
                 self.assertIn("tel:+79099282398",page.links)

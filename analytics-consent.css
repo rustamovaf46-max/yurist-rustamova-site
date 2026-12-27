@@ -10,3 +10,7 @@
 .analytics-preferences{margin:14px auto 0;max-width:1180px;padding:0 18px;font:12px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
 .analytics-preferences a{color:#d8b66f;text-decoration:underline}
 @media(max-width:700px){.analytics-consent{right:12px;bottom:calc(85px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-height:60vh;padding:15px;font-size:13px}.analytics-consent__actions button{flex:1}.analytics-preferences{padding:0 18px}}
+
+/* On translated pages both decisions have equal visual weight and preserve RTL. */
+.analytics-consent[dir] .analytics-consent__actions button{flex:1;background:transparent;color:#f2dfc2}
+.analytics-consent[dir="rtl"]{text-align:right}

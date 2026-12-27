@@ -4,8 +4,8 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 const path = require('node:path');
 const code = fs.readFileSync(path.join(__dirname,'../analytics-consent.js'),'utf8');
-const KEY = 'rustamova_analytics_consent_v1';
-const valid = choice => JSON.stringify({choice,version:'2026-10-18-webvisor',time:Date.now()});
+const KEY = 'rustamova_ru_analytics_consent_v2';
+const valid = choice => JSON.stringify({choice,version:'ru-webvisor-v2',time:Date.now()});
 
 function page(saved,blocked=false) {
   const data = saved === undefined ? {} : {[KEY]:saved};
@@ -69,7 +69,7 @@ test('Отзыв до загрузки tag.js удаляет отложенны�
   assert.equal(p.calls().filter(x=>x[1]==='reachGoal').length,0);
 });
 test('Истёкшее, повреждённое или чужое согласие не разрешает сбор',()=>{
-  for(const raw of ['bad',JSON.stringify({choice:'accepted',time:0,version:'2026-10-18-webvisor'}),
+  for(const raw of ['bad',JSON.stringify({choice:'accepted',time:0,version:'ru-webvisor-v2'}),
       JSON.stringify({choice:'accepted',time:Date.now(),version:'old'})]) {
     const p=page(raw);assert.equal(p.window.ym,undefined);assert.equal(p.panels[0].hidden,false);
   }

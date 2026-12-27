@@ -83,8 +83,7 @@
     if(!['assistant_open','assistant_qualified','assistant_contact'].includes(id))return;
     if(typeof window.ym!=='function'||emittedGoals.has(id))return;
     try {
-      const c=JSON.parse(window.localStorage.getItem('rustamova_analytics_consent_v1'));
-      if(c&&c.choice==='accepted'&&c.version==='2026-10-18-webvisor'&&typeof c.time==='number'&&c.time<=Date.now()&&Date.now()-c.time<180*86400000) {window.ym(113668938,'reachGoal',id);emittedGoals.add(id);}
+      if(window.rustamovaAnalyticsConsent && typeof window.rustamovaAnalyticsConsent.isAllowed==='function' && window.rustamovaAnalyticsConsent.isAllowed()) {window.ym(113668938,'reachGoal',id);emittedGoals.add(id);}
     }catch(_){}
   }
   const launcher=E('div','intake-launcher');
