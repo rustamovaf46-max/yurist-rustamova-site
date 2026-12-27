@@ -63,6 +63,27 @@ class LanguageHubs(unittest.TestCase):
                 self.assertIn('rel="noopener noreferrer"',links[0])
                 self.assertIn('<source src="/assets/edinstvo-rossiyskoy-zashchity.mp4"',text)
 
+    def test_film_video_upload_datetime_matches_original_source(self):
+        # Original YouTube metadata: https://www.youtube.com/watch?v=4RFgpjK-zIo
+        from datetime import datetime
+        import json
+        expected = "2026-12-22T16:25:12-08:00"
+        for lang in ("",)+LANGS:
+            rel = (lang+"/" if lang else "")+"edinstvo-rossiyskoy-zashchity-video.html"
+            text=(ROOT/rel).read_text()
+            docs=[json.loads(raw) for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)]
+            def videos(obj):
+                if isinstance(obj,dict):
+                    if obj.get("@type")=="VideoObject": yield obj
+                    for val in obj.values(): yield from videos(val)
+                elif isinstance(obj,list):
+                    for val in obj: yield from videos(val)
+            found=[v for doc in docs for v in videos(doc)]
+            self.assertEqual(len(found),1,rel)
+            self.assertEqual(found[0]["uploadDate"],expected,rel)
+            self.assertIsNotNone(datetime.fromisoformat(found[0]["uploadDate"]).tzinfo)
+            self.assertIn("4RFgpjK-zIo",found[0]["embedUrl"])
+
     def test_russian_home_links_to_all_hubs(self):
         text=(ROOT/"index.html").read_text()
         for lang in LANGS:
