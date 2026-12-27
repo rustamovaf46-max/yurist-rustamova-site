@@ -52,7 +52,7 @@ class ProfessionalSections(unittest.TestCase):
   for p in PREFIXES:
    s=(ROOT/(p+SLUGS[1])).read_text();d=Doc(s)
    self.assertTrue({'journals','editorial','professional'}<=d.ids)
-   self.assertEqual(s.count('class="pubitem"'),117)
+   self.assertEqual(s.count('class="pubitem"'),118)
    milk_link='https://xn--80aaowedegbx6b7a3h.xn--p1ai/articles/tekhnologii/kak-kooperativ-dobilsya-kompensatsii-za-remont-molochnogo-tsekha/'
    pending_credit={
     '':'Редакционная адаптация материала, направленного Фатимой Рустамовой; указание имени автора в публикации уточняется с редакцией.',
@@ -75,6 +75,19 @@ class ProfessionalSections(unittest.TestCase):
  def test_pravoved_2026_12_26_contextual_backlink(self):
   d=Doc((ROOT/'izmenenie-plana-restrukturizatsii-dolgov-grazhdanina-vs-2026.html').read_text())
   self.assertEqual(d.hrefs.count('https://pravoved.ru/lawyer/4568607/blog/spishutsya-li-alimenty-pri-vnesudebnom-bankrotstve-cherez-mfc/'),1)
+ def test_pravoved_2026_12_27_publication_and_contextual_links(self):
+  link='https://pravoved.ru/lawyer/4568607/blog/sud-predlozhil-bankrotstvo-cherez-mfc-kak-postupit-s-zayavleniem-v-arbitrazhnom-sude/'
+  title='Суд предложил банкротство через МФЦ: как поступить с заявлением в арбитражном суде?'
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text();d=Doc(public)
+   self.assertEqual(d.hrefs.count(link),1,(p,link))
+   first=public.split('id="platform-1"',1)[1].split('<li class="pubitem">',2)[1]
+   self.assertIn(title,first);self.assertIn('2026-12-27',first);self.assertIn(link,first)
+   article=(ROOT/(p+'bankrotstvo-grazhdanina-garantii-spisaniya-dolgov-2026.html')).read_text();d=Doc(article)
+   self.assertEqual(d.hrefs.count(link),1,(p,link))
+   self.assertIn('"datePublished":"2026-12-26"',article)
+   self.assertIn('"dateModified":"2026-12-27"',article)
+   self.assertIn('property="article:modified_time" content="2026-12-27"',article)
  def test_pro_bono_projects_separated(self):
   for p in PREFIXES:
    s=(ROOT/(p+SLUGS[2])).read_text();d=Doc(s)
