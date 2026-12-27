@@ -16,16 +16,16 @@
   "missing_expected_locales": [],
   "russian_originals": 100,
   "pages_expected": 400,
-  "language_sets_suspected_incomplete": 56,
-  "individual_translations_suspected_incomplete": 73,
+  "language_sets_suspected_incomplete": 54,
+  "individual_translations_suspected_incomplete": 70,
   "debt": [
     {
       "original": "advokatskaya-monopoliya-predlozheniya-rustamovoy.html",
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.251,
-          "text_characters": 2025
+          "length_ratio": 0.264,
+          "text_characters": 2127
         }
       }
     },
@@ -36,16 +36,6 @@
           "exists": true,
           "length_ratio": 0.238,
           "text_characters": 2646
-        }
-      }
-    },
-    {
-      "original": "arest-sotsialnoy-vyplaty-dokazat-istochnik.html",
-      "suspect_languages": {
-        "zh": {
-          "exists": true,
-          "length_ratio": 0.229,
-          "text_characters": 700
         }
       }
     },
@@ -74,8 +64,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.244,
-          "text_characters": 2661
+          "length_ratio": 0.245,
+          "text_characters": 2675
         }
       }
     },
@@ -114,8 +104,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.221,
-          "text_characters": 3363
+          "length_ratio": 0.225,
+          "text_characters": 3423
         }
       }
     },
@@ -139,8 +129,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.206,
-          "text_characters": 4320
+          "length_ratio": 0.21,
+          "text_characters": 4396
         },
         "ar": {
           "exists": true,
@@ -174,8 +164,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.273,
-          "text_characters": 3430
+          "length_ratio": 0.272,
+          "text_characters": 3421
         }
       }
     },
@@ -184,18 +174,18 @@
       "suspect_languages": {
         "en": {
           "exists": true,
-          "length_ratio": 0.011,
-          "text_characters": 2219
+          "length_ratio": 0.025,
+          "text_characters": 5150
         },
         "zh": {
           "exists": true,
-          "length_ratio": 0.004,
-          "text_characters": 757
+          "length_ratio": 0.008,
+          "text_characters": 1637
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.009,
-          "text_characters": 1896
+          "length_ratio": 0.022,
+          "text_characters": 4528
         }
       }
     },
@@ -204,8 +194,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.217,
-          "text_characters": 913
+          "length_ratio": 0.233,
+          "text_characters": 979
         }
       }
     },
@@ -216,16 +206,6 @@
           "exists": true,
           "length_ratio": 0.282,
           "text_characters": 3754
-        }
-      }
-    },
-    {
-      "original": "naymodatel-smenil-zamok-dostup-v-kvartiru.html",
-      "suspect_languages": {
-        "zh": {
-          "exists": true,
-          "length_ratio": 0.294,
-          "text_characters": 971
         }
       }
     },
@@ -264,8 +244,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.234,
-          "text_characters": 3299
+          "length_ratio": 0.236,
+          "text_characters": 3331
         }
       }
     },
@@ -274,18 +254,18 @@
       "suspect_languages": {
         "en": {
           "exists": true,
-          "length_ratio": 0.448,
-          "text_characters": 12068
+          "length_ratio": 0.471,
+          "text_characters": 12684
         },
         "zh": {
           "exists": true,
-          "length_ratio": 0.149,
-          "text_characters": 4015
+          "length_ratio": 0.157,
+          "text_characters": 4237
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.367,
-          "text_characters": 9884
+          "length_ratio": 0.388,
+          "text_characters": 10452
         }
       }
     },
@@ -344,8 +324,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.259,
-          "text_characters": 2977
+          "length_ratio": 0.26,
+          "text_characters": 2994
         }
       }
     },
@@ -449,8 +429,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.253,
-          "text_characters": 7358
+          "length_ratio": 0.256,
+          "text_characters": 7443
         },
         "ar": {
           "exists": true,
@@ -464,8 +444,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.235,
-          "text_characters": 3488
+          "length_ratio": 0.234,
+          "text_characters": 3473
         }
       }
     },
@@ -504,8 +484,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.229,
-          "text_characters": 3012
+          "length_ratio": 0.231,
+          "text_characters": 3032
         }
       }
     },
@@ -524,8 +504,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.203,
-          "text_characters": 4194
+          "length_ratio": 0.204,
+          "text_characters": 4218
         },
         "ar": {
           "exists": true,
@@ -539,8 +519,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.245,
-          "text_characters": 2803
+          "length_ratio": 0.248,
+          "text_characters": 2828
         }
       }
     },
@@ -564,8 +544,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.269,
-          "text_characters": 2330
+          "length_ratio": 0.262,
+          "text_characters": 2269
         }
       }
     },
@@ -580,7 +560,7 @@
         "zh": {
           "exists": true,
           "length_ratio": 0.19,
-          "text_characters": 4052
+          "text_characters": 4032
         },
         "ar": {
           "exists": true,
@@ -594,8 +574,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.232,
-          "text_characters": 4526
+          "length_ratio": 0.233,
+          "text_characters": 4551
         }
       }
     },
@@ -604,8 +584,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.187,
-          "text_characters": 2879
+          "length_ratio": 0.185,
+          "text_characters": 2848
         },
         "ar": {
           "exists": true,
@@ -637,20 +617,15 @@
     {
       "original": "zaliv-kvartiry-sosed-ili-upravlyayushchaya-kompaniya.html",
       "suspect_languages": {
-        "en": {
-          "exists": true,
-          "length_ratio": 0.593,
-          "text_characters": 13467
-        },
         "zh": {
           "exists": true,
-          "length_ratio": 0.183,
-          "text_characters": 4145
+          "length_ratio": 0.191,
+          "text_characters": 4338
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.452,
-          "text_characters": 10266
+          "length_ratio": 0.477,
+          "text_characters": 10831
         }
       }
     },
@@ -659,8 +634,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.207,
-          "text_characters": 2718
+          "length_ratio": 0.209,
+          "text_characters": 2743
         }
       }
     }
@@ -682,11 +657,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 2025,
-          "length_ratio_vs_ru": 0.251,
+          "text_characters": 2127,
+          "length_ratio_vs_ru": 0.264,
           "suspected_incomplete": true,
           "published": "2026-12-05",
-          "modified": "2026-12-05"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
@@ -810,11 +785,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 700,
-          "length_ratio_vs_ru": 0.229,
-          "suspected_incomplete": true,
+          "text_characters": 919,
+          "length_ratio_vs_ru": 0.3,
+          "suspected_incomplete": false,
           "published": "2026-12-20",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
@@ -1130,11 +1105,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 2661,
-          "length_ratio_vs_ru": 0.244,
+          "text_characters": 2675,
+          "length_ratio_vs_ru": 0.245,
           "suspected_incomplete": true,
           "published": "2026-11-22",
-          "modified": "2026-12-05"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
@@ -1322,11 +1297,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 3363,
-          "length_ratio_vs_ru": 0.221,
+          "text_characters": 3423,
+          "length_ratio_vs_ru": 0.225,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
@@ -1386,11 +1361,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 4320,
-          "length_ratio_vs_ru": 0.206,
+          "text_characters": 4396,
+          "length_ratio_vs_ru": 0.21,
           "suspected_incomplete": true,
           "published": "2026-11-28",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
@@ -1482,11 +1457,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 3430,
-          "length_ratio_vs_ru": 0.273,
+          "text_characters": 3421,
+          "length_ratio_vs_ru": 0.272,
           "suspected_incomplete": true,
           "published": "2026-12-01",
-          "modified": "2026-12-05"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
@@ -1538,27 +1513,27 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 2219,
-          "length_ratio_vs_ru": 0.011,
+          "text_characters": 5150,
+          "length_ratio_vs_ru": 0.025,
           "suspected_incomplete": true,
           "published": "2026-12-18",
-          "modified": "2026-12-18"
+          "modified": "2026-12-27"
         },
         "zh": {
           "exists": true,
-          "text_characters": 757,
-          "length_ratio_vs_ru": 0.004,
+          "text_characters": 1637,
+          "length_ratio_vs_ru": 0.008,
           "suspected_incomplete": true,
           "published": "2026-12-18",
-          "modified": "2026-12-18"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
-          "text_characters": 1896,
-          "length_ratio_vs_ru": 0.009,
+          "text_characters": 4528,
+          "length_ratio_vs_ru": 0.022,
           "suspected_incomplete": true,
           "published": "2026-12-18",
-          "modified": "2026-12-18"
+          "modified": "2026-12-27"
         }
       }
     },
@@ -1706,11 +1681,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 913,
-          "length_ratio_vs_ru": 0.217,
+          "text_characters": 979,
+          "length_ratio_vs_ru": 0.233,
           "suspected_incomplete": true,
           "published": "2026-12-14",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
@@ -1820,33 +1795,33 @@
     },
     {
       "original": "naymodatel-smenil-zamok-dostup-v-kvartiru.html",
-      "ru_text_characters": 3301,
+      "ru_text_characters": 3865,
       "published": "2026-12-20",
-      "modified": "2026-12-20",
+      "modified": "2026-12-27",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 3131,
-          "length_ratio_vs_ru": 0.949,
+          "text_characters": 3778,
+          "length_ratio_vs_ru": 0.977,
           "suspected_incomplete": false,
           "published": "2026-12-20",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         },
         "zh": {
           "exists": true,
-          "text_characters": 971,
-          "length_ratio_vs_ru": 0.294,
-          "suspected_incomplete": true,
+          "text_characters": 1176,
+          "length_ratio_vs_ru": 0.304,
+          "suspected_incomplete": false,
           "published": "2026-12-20",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
-          "text_characters": 2467,
-          "length_ratio_vs_ru": 0.747,
+          "text_characters": 2999,
+          "length_ratio_vs_ru": 0.776,
           "suspected_incomplete": false,
           "published": "2026-12-20",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         }
       }
     },
@@ -2026,11 +2001,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 3299,
-          "length_ratio_vs_ru": 0.234,
+          "text_characters": 3331,
+          "length_ratio_vs_ru": 0.236,
           "suspected_incomplete": true,
           "published": "2026-10-14",
-          "modified": "2026-12-05"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
@@ -2082,27 +2057,27 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 12068,
-          "length_ratio_vs_ru": 0.448,
+          "text_characters": 12684,
+          "length_ratio_vs_ru": 0.471,
           "suspected_incomplete": true,
           "published": "2026-11-10",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         },
         "zh": {
           "exists": true,
-          "text_characters": 4015,
-          "length_ratio_vs_ru": 0.149,
+          "text_characters": 4237,
+          "length_ratio_vs_ru": 0.157,
           "suspected_incomplete": true,
           "published": "2026-11-10",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
-          "text_characters": 9884,
-          "length_ratio_vs_ru": 0.367,
+          "text_characters": 10452,
+          "length_ratio_vs_ru": 0.388,
           "suspected_incomplete": true,
           "published": "2026-11-10",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         }
       }
     },
@@ -2140,33 +2115,33 @@
     },
     {
       "original": "otdelnyy-platezh-za-stoyak-v-kvitantsii.html",
-      "ru_text_characters": 4079,
+      "ru_text_characters": 4230,
       "published": "2026-12-15",
-      "modified": "2026-12-15",
+      "modified": "2026-12-27",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 4399,
-          "length_ratio_vs_ru": 1.078,
+          "text_characters": 4574,
+          "length_ratio_vs_ru": 1.081,
           "suspected_incomplete": false,
           "published": "2026-12-15",
-          "modified": "2026-12-15"
+          "modified": "2026-12-27"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1302,
-          "length_ratio_vs_ru": 0.319,
+          "text_characters": 1353,
+          "length_ratio_vs_ru": 0.32,
           "suspected_incomplete": false,
           "published": "2026-12-15",
-          "modified": "2026-12-15"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
-          "text_characters": 3409,
-          "length_ratio_vs_ru": 0.836,
+          "text_characters": 3553,
+          "length_ratio_vs_ru": 0.84,
           "suspected_incomplete": false,
           "published": "2026-12-15",
-          "modified": "2026-12-15"
+          "modified": "2026-12-27"
         }
       }
     },
@@ -2410,11 +2385,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 2977,
-          "length_ratio_vs_ru": 0.259,
+          "text_characters": 2994,
+          "length_ratio_vs_ru": 0.26,
           "suspected_incomplete": true,
           "published": "2026-12-01",
-          "modified": "2026-12-05"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
@@ -2922,11 +2897,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 7358,
-          "length_ratio_vs_ru": 0.253,
+          "text_characters": 7443,
+          "length_ratio_vs_ru": 0.256,
           "suspected_incomplete": true,
           "published": "2026-11-11",
-          "modified": "2026-12-05"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
@@ -2954,11 +2929,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 3488,
-          "length_ratio_vs_ru": 0.235,
+          "text_characters": 3473,
+          "length_ratio_vs_ru": 0.234,
           "suspected_incomplete": true,
           "published": "2026-11-28",
-          "modified": "2026-12-11"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
@@ -3146,11 +3121,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 3012,
-          "length_ratio_vs_ru": 0.229,
+          "text_characters": 3032,
+          "length_ratio_vs_ru": 0.231,
           "suspected_incomplete": true,
           "published": "2026-11-28",
-          "modified": "2026-12-25"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
@@ -3370,11 +3345,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 4194,
-          "length_ratio_vs_ru": 0.203,
+          "text_characters": 4218,
+          "length_ratio_vs_ru": 0.204,
           "suspected_incomplete": true,
           "published": "2026-11-28",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
@@ -3402,11 +3377,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 2803,
-          "length_ratio_vs_ru": 0.245,
+          "text_characters": 2828,
+          "length_ratio_vs_ru": 0.248,
           "suspected_incomplete": true,
           "published": "2026-12-01",
-          "modified": "2026-12-05"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
@@ -3498,11 +3473,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 2330,
-          "length_ratio_vs_ru": 0.269,
+          "text_characters": 2269,
+          "length_ratio_vs_ru": 0.262,
           "suspected_incomplete": true,
           "published": "2026-12-01",
-          "modified": "2026-12-05"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
@@ -3530,11 +3505,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 4052,
+          "text_characters": 4032,
           "length_ratio_vs_ru": 0.19,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-06"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
@@ -3562,8 +3537,8 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 4526,
-          "length_ratio_vs_ru": 0.232,
+          "text_characters": 4551,
+          "length_ratio_vs_ru": 0.233,
           "suspected_incomplete": true,
           "published": "2026-11-29",
           "modified": "2026-12-27"
@@ -3594,11 +3569,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 2879,
-          "length_ratio_vs_ru": 0.187,
+          "text_characters": 2848,
+          "length_ratio_vs_ru": 0.185,
           "suspected_incomplete": true,
           "published": "2026-11-28",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
@@ -3682,27 +3657,27 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 13467,
-          "length_ratio_vs_ru": 0.593,
-          "suspected_incomplete": true,
+          "text_characters": 14167,
+          "length_ratio_vs_ru": 0.624,
+          "suspected_incomplete": false,
           "published": "2026-11-29",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         },
         "zh": {
           "exists": true,
-          "text_characters": 4145,
-          "length_ratio_vs_ru": 0.183,
+          "text_characters": 4338,
+          "length_ratio_vs_ru": 0.191,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
-          "text_characters": 10266,
-          "length_ratio_vs_ru": 0.452,
+          "text_characters": 10831,
+          "length_ratio_vs_ru": 0.477,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         }
       }
     },
@@ -3818,11 +3793,11 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 2718,
-          "length_ratio_vs_ru": 0.207,
+          "text_characters": 2743,
+          "length_ratio_vs_ru": 0.209,
           "suspected_incomplete": true,
           "published": "2026-11-13",
-          "modified": "2026-12-05"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
