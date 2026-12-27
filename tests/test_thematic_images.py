@@ -12,9 +12,11 @@ class ThematicImages(unittest.TestCase):
  def test_public_inventory(self):
   report=audit.inventory(ROOT)
   count=len(ET.parse(ROOT/"sitemap.xml").findall("./{*}url/{*}loc"))
-  self.assertEqual(report["pages"],count)
+  self.assertEqual(report["sitemap_pages"],count)
+  self.assertEqual(report["pages"],count+report["supplemental_pages"])
+  self.assertEqual(report["supplemental_pages"],6)
   self.assertEqual(report["technical_findings"],[])
-  self.assertEqual(report["missing"].get("editorial",[]),[], "Every public editorial page needs a thematic body illustration.")
+  self.assertEqual(report["missing"],{}, "Every public content page needs relevant body imagery, including context-appropriate portraits.")
  def test_restored_families_have_local_images_in_every_language(self):
   required={
    'obyazatelnaya-dolya-v-nasledstve','nasledstvennaya-transmissiya-naslednik-umer',
@@ -60,7 +62,7 @@ class ThematicImages(unittest.TestCase):
   for slug in sorted(required):
    rel=f'assets/theme-{slug}.svg'
    tree=ET.parse(ROOT/rel);self.assertEqual(tree.getroot().get('viewBox'),'0 0 1200 630')
-   self.assertFalse(list(tree.iter('{*}script')),(slug,'script not allowed'))
+   self.assertFalse(any(n.tag.endswith('}script') for n in tree.getroot().iter()),(slug,'script not allowed'))
    alts=[]
    for pref in ('','en/','zh/','ar/'):
     doc=audit.BodyImages((ROOT/(pref+slug+'.html')).read_text())
@@ -70,4 +72,23 @@ class ThematicImages(unittest.TestCase):
     self.assertTrue(found[0].get('alt','').strip())
     alts.append(found[0]['alt'])
    self.assertEqual(len(set(alts)),4,(slug,'localized alt'))
+ def test_court_cards_are_schematic_and_repeat_recorded_facts(self):
+  import json
+  records=json.loads((ROOT/'data/courts-moscow-mo-2026.json').read_text())['records']
+  self.assertEqual(len(records),98)
+  for record in records:
+   slug=record['slug'].removesuffix('.html')
+   file=ROOT/f'assets/court-guide-{slug}.svg'
+   tree=ET.parse(file)
+   words=' '.join((n.text or '').strip() for n in tree.getroot().iter() if n.tag.endswith('}text'))
+   self.assertIn(record['name'],words)
+   self.assertIn(record['region'],words)
+   self.assertIn(' '.join(record['address'].split()),words)
+   self.assertIn('29.11.2026',words)
+   self.assertIn('Схема, не фотография',words)
+   doc=audit.BodyImages((ROOT/record['slug']).read_text())
+   matching=[a for a in doc.images if a.get('src')==f'/assets/court-guide-{slug}.svg']
+   self.assertEqual(len(matching),1,slug)
+   self.assertIn('не фотография',matching[0]['alt'])
+   self.assertEqual((matching[0]['width'],matching[0]['height']),('1200','630'))
 if __name__=='__main__':unittest.main()

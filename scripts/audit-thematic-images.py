@@ -9,6 +9,8 @@ import argparse, json, re
 
 ROOT=Path(__file__).resolve().parents[1]
 LOCALES={"en","zh","ar"}
+SERVICES={slug+".html" for slug in ("predstavitelstvo-v-sude-moskva","zemelnye-spory-yurist-moskva","semeynye-spory-yurist-moskva","nasledstvennye-spory-yurist-moskva","zhilishchnye-spory-yurist-moskva","arbitrazhnye-spory-yurist-moskva","pensionnye-spory-sfr-sud-moskva","voennye-spory-vyplaty-semyam-moskva","stoimost-sudebnogo-predstavitelstva-moskva")}
+PERSONAL={"index.html": "fatima-white-suit-hero.avif", "pamyati-salamudina-rustamova.html": "salamudin-rustamov-portrait.webp", "manifest-printsipy-raboty-yurista.html": "fatima-white-suit-hero.avif"}
 GENERIC=re.compile(r'(?:portrait|logo|favicon|hero[-_]handshake|avatar|flag|fatima[-_]|diplom)',re.I)
 
 class BodyImages(HTMLParser):
@@ -26,6 +28,7 @@ class BodyImages(HTMLParser):
         if tag in {"main","article"}: self.depth=max(0,self.depth-1)
 
 def categories(html,slug):
+    if slug in SERVICES:return "service"
     if slug.startswith(("sud-mo-","sud-msk-")): return "court"
     if slug.startswith(("privacy-policy","analytics-consent")) or slug in {"robots.txt","sitemap.xml"}: return "technical"
     types=set()
@@ -46,8 +49,11 @@ def categories(html,slug):
 def inventory(root=ROOT):
     sitemap=ET.parse(root/"sitemap.xml")
     checked=[]; problems=[]; absent=defaultdict(list)
-    for node in sitemap.findall("./{*}url/{*}loc"):
-        url=node.text; parts=urlsplit(url); rel=parts.path.lstrip("/")
+    sitemap_urls=[node.text for node in sitemap.findall("./{*}url/{*}loc")]
+    origin=urlsplit(sitemap_urls[0])
+    extras=[f"{origin.scheme}://{origin.netloc}/{lang}/{slug}" for lang in sorted(LOCALES) for slug in ("privacy-policy.html","analytics-consent.html") if (root/lang/slug).is_file() and f"{origin.scheme}://{origin.netloc}/{lang}/{slug}" not in sitemap_urls]
+    for url in sitemap_urls+extras:
+        parts=urlsplit(url); rel=parts.path.lstrip("/")
         if not rel or rel.endswith("/"):rel+="index.html"
         bits=rel.split("/"); lang=bits[0] if bits[0] in LOCALES else "ru"
         slug=bits[-1]
@@ -70,19 +76,19 @@ def inventory(root=ROOT):
             if not local.is_file():
                 problems.append({"page":rel,"problem":"broken local image src","src":src}); continue
             graphic_count+=1
-            if not GENERIC.search(local.name):genuine=True
+            if not GENERIC.search(local.name) or (category=="other" and PERSONAL.get(slug)==local.name):genuine=True
         if any(x.get("aria-label","").strip() or x.get("aria-labelledby","").strip() for x in parser.inline):
             genuine=True
         if not genuine:
             absent[category].append({"page":rel,"family":slug,"lang":lang,"body_images":len(parser.images),"inline_semantic_svg":len(parser.inline)})
         checked.append({"page":rel,"family":slug,"lang":lang,"category":category,"body_images":len(parser.images),"local_graphic_count":graphic_count,"thematic":genuine})
-    return {"pages":len(checked),"categories":dict(Counter(x["category"] for x in checked)),"missing":dict(absent),"technical_findings":problems}
+    return {"pages":len(checked),"sitemap_pages":len(sitemap_urls),"supplemental_pages":len(extras),"categories":dict(Counter(x["category"] for x in checked)),"missing":dict(absent),"technical_findings":problems}
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--json",action="store_true");args=p.parse_args()
     report=inventory()
     if args.json: print(json.dumps(report,ensure_ascii=False,indent=2));return
-    print(f"Public pages: {report['pages']}; thematic coverage scan by page category:")
+    print(f"Public pages: {report['pages']} ({report['sitemap_pages']} sitemap + {report['supplemental_pages']} accessible supplementary pages); visual coverage by category:")
     for k,n in sorted(report["categories"].items()):
         rows=report["missing"].get(k,[])
         print(f"  {k}: {n-len(rows)}/{n} with detected thematic imagery; {len(rows)} require assessment")
