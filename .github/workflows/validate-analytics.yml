@@ -1,10 +1,10 @@
-name: Проверка согласия, Метрики и Вебвизора
+name: Проверка согласия и четырёх языков Метрики
 on:
   push:
     branches: [main]
-    paths: ['*.html', 'analytics-consent.js', 'analytics-consent.css', 'scripts/install-analytics.py', 'tests/analytics-consent.test.cjs', '.github/workflows/validate-analytics.yml']
+    paths: ['*.html', 'en/*.html', 'zh/*.html', 'ar/*.html', 'analytics-consent.js', 'analytics-consent.css', 'assets/analytics-consent-v2.*', 'assets/intake-assistant.js', 'scripts/install-analytics.py', 'scripts/build-localized-privacy.py', 'tests/*analytics*.cjs', 'tests/test_localized_analytics.py', '.github/workflows/validate-analytics.yml']
   pull_request:
-    paths: ['*.html', 'analytics-consent.js', 'analytics-consent.css', 'scripts/install-analytics.py', 'tests/analytics-consent.test.cjs']
+    paths: ['*.html', 'en/*.html', 'zh/*.html', 'ar/*.html', 'analytics-consent.js', 'analytics-consent.css', 'assets/analytics-consent-v2.*', 'assets/intake-assistant.js', 'scripts/install-analytics.py', 'scripts/build-localized-privacy.py', 'tests/*analytics*.cjs', 'tests/test_localized_analytics.py', '.github/workflows/validate-analytics.yml']
 permissions:
   contents: read
 jobs:
@@ -13,4 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/install-analytics.py --check
-      - run: node --test tests/analytics-consent.test.cjs
+      - run: python3 scripts/build-localized-privacy.py --check
+      - run: python3 -m unittest discover -s tests -p test_localized_analytics.py
+      - run: node --test tests/analytics-consent.test.cjs tests/localized-analytics-pilot.test.cjs tests/intake-assistant.test.cjs

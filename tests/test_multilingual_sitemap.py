@@ -39,7 +39,7 @@ class MultilingualSitemapTest(unittest.TestCase):
             self.assertNotIn('name="robots" content="noindex', html.lower(), path)
             declared.add(path)
         actual = {f"{lang}/{p.name}" for lang in LANGUAGES
-                  for p in (ROOT / lang).glob("*.html") if p.is_file()}
+                  for p in (ROOT / lang).glob("*.html") if p.is_file() and p.name not in {"privacy-policy.html","analytics-consent.html"}}
         self.assertEqual(declared, actual,
                          f"Multilingual sitemap/file mismatch: missing={sorted(actual-declared)} extra={sorted(declared-actual)}")
 
@@ -100,8 +100,12 @@ class MultilingualSitemapTest(unittest.TestCase):
                     if rel in {"en/index.html", "zh/index.html", "ar/index.html"}:
                         rel = rel.removesuffix("index.html")
                     expected = "https://" + HOST + "/" + rel
-                    self.assertEqual(parser.canonicals, [expected])
-                    self.assertFalse({"noindex", "none"} & set(parser.robots))
+                    if page.name in {"privacy-policy.html","analytics-consent.html"}:
+                        self.assertIn("noindex",parser.robots)
+                        self.assertEqual(parser.canonicals,[])
+                    else:
+                        self.assertEqual(parser.canonicals, [expected])
+                        self.assertFalse({"noindex", "none"} & set(parser.robots))
 
     def test_reciprocal_hreflang_clusters(self):
         from html.parser import HTMLParser
@@ -118,6 +122,7 @@ class MultilingualSitemapTest(unittest.TestCase):
         base = "https://" + HOST + "/"
         for page in sorted((ROOT / "en").glob("*.html")):
             slug = page.name
+            if slug in {"privacy-policy.html","analytics-consent.html"}: continue
             public_slug = "" if slug == "index.html" else slug
             expected = {"ru": base + public_slug, "x-default": base + public_slug}
             expected.update({lang: base + lang + "/" + public_slug for lang in LANGUAGES})

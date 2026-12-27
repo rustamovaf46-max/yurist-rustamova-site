@@ -18,162 +18,6 @@ a{color:#795326;text-underline-offset:3px}p{margin:14px 0}.eyebrow{font-size:13p
 .langbar{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:13px}
 @media(max-width:720px){.award{grid-template-columns:1fr}main{padding-top:27px}}
 </style>
-<!-- Analytics consent start -->
-<style id="analytics-consent-style">
-.analytics-consent[hidden]{display:none!important}
-.analytics-consent{box-sizing:border-box;position:fixed;right:18px;bottom:18px;z-index:90;width:min(620px,calc(100% - 36px));max-height:70vh;overflow:auto;padding:19px 21px;border:1px solid #b38b57;border-radius:4px;background:#1b1916;color:#f4ebdf;box-shadow:0 8px 32px #0005;font:14px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif;text-align:left}
-.analytics-consent p{margin:0 0 10px;color:#f4ebdf;font:inherit}
-.analytics-consent strong{font-weight:650;color:#e8c18c}
-.analytics-consent a{color:#eed0a1;text-decoration:underline}
-.analytics-consent__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}
-.analytics-consent__actions button{min-height:44px;cursor:pointer;padding:10px 17px;border:1px solid #d1aa72;border-radius:3px;background:#e5c18b;color:#21180f;font:600 14px/1.35 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-.analytics-consent__actions [data-analytics-reject]{background:transparent;color:#f2dfc2}
-.analytics-consent__actions button:focus-visible,.analytics-consent a:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.analytics-preferences{margin:14px auto 0;max-width:1180px;padding:0 18px;font:12px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-.analytics-preferences a{color:#d8b66f;text-decoration:underline}
-@media(max-width:700px){.analytics-consent{right:12px;bottom:calc(85px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-height:60vh;padding:15px;font-size:13px}.analytics-consent__actions button{flex:1}.analytics-preferences{padding:0 18px}}
-</style>
-<script id="analytics-consent-script" data-metrika-id="113668938">
-/* Яндекс.Метрика 113668938: загрузка только после отдельного согласия. */
-(function () {
-  'use strict';
-  if (window.rustamovaAnalyticsConsent) return;
-  var COUNTER = 113668938;
-  var VERSION = '2026-10-18-webvisor';
-  var KEY = 'rustamova_analytics_consent_v1';
-  var LIFETIME = 180 * 24 * 60 * 60 * 1000;
-  var started = false;
-  var choice = readChoice();
-  var panel;
-
-  function readChoice() {
-    try {
-      var value = JSON.parse(window.localStorage.getItem(KEY));
-      if (value && value.version === VERSION &&
-          (value.choice === 'accepted' || value.choice === 'rejected') &&
-          typeof value.time === 'number' && value.time <= Date.now() &&
-          Date.now() - value.time < LIFETIME) return value.choice;
-    } catch (_) { /* Без хранилища решение действует на текущей странице. */ }
-    return null;
-  }
-
-  function pageUrl(value) {
-    try {
-      var url = new URL(value);
-      return /^https?:$/.test(url.protocol) ? url.origin + url.pathname : '';
-    } catch (_) { return ''; }
-  }
-
-  function start() {
-    if (started || choice !== 'accepted') return;
-    started = true;
-    // Официальный загрузчик Яндекса выполняется только после согласия.
-    (function(m,e,t,r,i,k,a){
-      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-      m[i].l=1*new Date();
-      for (var j=0;j<document.scripts.length;j++) {if(document.scripts[j].src===r) return;}
-      k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;
-      k.id='rustamova-metrika-tag';a.parentNode.insertBefore(k,a);
-    })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113668938','ym');
-    window.ym(COUNTER,'init',{
-      ssr:true,clickmap:true,webvisor:true,trackLinks:true,accurateTrackBounce:true,
-      referrer:pageUrl(document.referrer),url:pageUrl(window.location.href)
-    });
-  }
-
-  function removeMetrikaStorage() {
-    var domains = ['', window.location.hostname, '.' + window.location.hostname];
-    var paths = ['/'];
-    var parts = window.location.pathname.split('/');
-    for (var p=1;p<parts.length;p++) paths.push(parts.slice(0,p+1).join('/') || '/');
-    document.cookie.split(';').forEach(function (cookie) {
-      var name = cookie.trim().split('=')[0];
-      if (!/^_ym/.test(name)) return;
-      domains.forEach(function (domain) {
-        paths.forEach(function (path) {
-          document.cookie = name + '=; Max-Age=0; path=' + path +
-            (domain ? '; domain=' + domain : '') + '; SameSite=Lax';
-        });
-      });
-    });
-    ['localStorage', 'sessionStorage'].forEach(function (storageName) {
-      try {
-        var storage = window[storageName];
-        Object.keys(storage).forEach(function (name) {
-          if (/^_ym/.test(name)) storage.removeItem(name);
-        });
-      } catch (_) { /* Хранилище может быть отключено браузером. */ }
-    });
-  }
-
-  function stop() {
-    if (started && typeof window.ym === 'function') {
-      // Не оставляем отложенный init, если отказ дан до загрузки tag.js.
-      if (Array.isArray(window.ym.a)) window.ym.a.length = 0;
-      window.ym(COUNTER,'destruct');
-    }
-    started = false;
-    removeMetrikaStorage();
-  }
-
-  function choose(value) {
-    choice = value;
-    try {
-      window.localStorage.setItem(KEY,JSON.stringify({choice:value,time:Date.now(),version:VERSION}));
-    } catch (_) { /* Работа сайта не зависит от доступа к localStorage. */ }
-    if (value === 'accepted') start(); else stop();
-    panel.hidden = true;
-    document.querySelectorAll('[data-analytics-status]').forEach(function (node) {
-      node.textContent = value === 'accepted' ? 'Аналитика и Вебвизор включены.' : 'Аналитика и Вебвизор выключены.';
-    });
-  }
-
-  function show() {
-    panel.hidden = false;
-    panel.querySelector('[data-analytics-reject]').focus();
-  }
-
-  function init() {
-    panel = document.createElement('section');
-    panel.className = 'analytics-consent ym-hide-content';
-    panel.setAttribute('role','region');
-    panel.setAttribute('aria-label','Настройки аналитики и Вебвизора');
-    panel.innerHTML = '<p><strong>Аналитика сайта и Вебвизор</strong></p>' +
-      '<p>Яндекс Метрика использует cookie и записывает действия на страницах: клики, прокрутку и движения указателя. Нажимая «Разрешить», вы даёте <a href="/analytics-consent.html">отдельное согласие</a> на такую обработку данных. <a href="/privacy-policy.html#analytics">Политика обработки данных</a>.</p>' +
-      '<div class="analytics-consent__actions"><button type="button" data-analytics-accept>Разрешить</button>' +
-      '<button type="button" data-analytics-reject>Без аналитики</button></div>';
-    panel.hidden = choice !== null;
-    document.body.appendChild(panel);
-    panel.querySelector('[data-analytics-accept]').addEventListener('click',function(){choose('accepted');});
-    panel.querySelector('[data-analytics-reject]').addEventListener('click',function(){choose('rejected');});
-    document.addEventListener('click',function(event){
-      var target = event.target;
-      if (!target || typeof target.closest !== 'function') return;
-      if (target.closest('[data-analytics-settings]')) { event.preventDefault(); show(); return; }
-      if (choice !== 'accepted' || !started || typeof window.ym !== 'function') return;
-      var link = target.closest('a[href]');
-      if (!link) return;
-      if (/^tel:/i.test(link.getAttribute('href'))) window.ym(COUNTER,'reachGoal','contact_phone');
-      else if (/^https:\/\/(www\.)?max\.ru\//i.test(link.href)) window.ym(COUNTER,'reachGoal','contact_max');
-    });
-    // Отзыв в другой вкладке останавливает сбор и в уже открытой странице.
-    window.addEventListener('storage',function(event){
-      if (event.key !== KEY && event.key !== null) return;
-      choice = readChoice();
-      if (choice === 'accepted') start(); else stop();
-      panel.hidden = choice !== null;
-    });
-    if (choice === 'accepted') start();
-    document.querySelectorAll('[data-analytics-status]').forEach(function(node){
-      node.textContent = choice === 'accepted' ? 'Аналитика и Вебвизор включены.' : 'Аналитика и Вебвизор выключены.';
-    });
-  }
-  window.rustamovaAnalyticsConsent = {open:show};
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
-  else init();
-})();
-</script>
-<!-- Analytics consent end -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"مراجعة القيمة المساحية السابقة المعتمدة لحساب الضريبة في روسيا","datePublished":"2026-11-10","dateModified":"2026-12-20","inLanguage":"ar","mainEntityOfPage":"https://xn--80aafwvmkbibjcl2m.xn--p1ai/ar/osparivanie-arhivnoy-kadastrovoy-stoimosti-dlya-naloga.html","author":{"@type":"Person","name":"فاطمة روستاموفا"}}</script><meta property="og:type" content="article">
 <meta property="og:title" content="مراجعة القيمة المساحية السابقة المعتمدة لحساب الضريبة في روسيا">
 <meta property="og:description" content="قد يظهر في السجل الروسي الموحد للعقارات (EGRN) تقييم جديد بينما تُحسب ضريبة سنة سابقة على قيمة أقدم">
@@ -181,6 +25,10 @@ a{color:#795326;text-underline-offset:3px}p{margin:14px 0}.eyebrow{font-size:13p
 <meta property="og:locale" content="ar_SA">
 <meta property="og:image" content="https://xn--80aafwvmkbibjcl2m.xn--p1ai/assets/hero-handshake.webp">
 <meta name="twitter:card" content="summary_large_image">
+<!-- Analytics consent start -->
+<link rel="stylesheet" id="analytics-consent-style" href="/assets/analytics-consent-v2.css?v=8d8da7b999af">
+<script defer id="analytics-consent-script" src="/assets/analytics-consent-v2.js?v=89731b217a2c" data-metrika-id="113668938"></script>
+<!-- Analytics consent end -->
 <!-- Owner identity layout: start --><link rel="stylesheet" href="../assets/owner-site-consistency.css"><!-- Owner identity layout: end --><!-- Owner contact channels: start --><link rel="stylesheet" href="../assets/contact-channels.css"><!-- Owner contact channels: end --></head><body><header><nav aria-label="Languages"><a href="/osparivanie-arhivnoy-kadastrovoy-stoimosti-dlya-naloga.html" hreflang="ru">Русский</a> · <a href="/en/osparivanie-arhivnoy-kadastrovoy-stoimosti-dlya-naloga.html" hreflang="en">English</a> · <a href="/zh/osparivanie-arhivnoy-kadastrovoy-stoimosti-dlya-naloga.html" hreflang="zh">中文</a> · <a href="/ar/osparivanie-arhivnoy-kadastrovoy-stoimosti-dlya-naloga.html" hreflang="ar" aria-current="page">العربية</a></nav></header><main><p class="eyebrow">صياغة عربية · فاطمة روستاموفا · نُشر النص الروسي في <time datetime="2026-11-10">10 نوفمبر 2026</time> · حُدّثت النسخة العربية في <time datetime="2026-12-03">3 ديسمبر 2026</time></p><h1>مراجعة القيمة المساحية السابقة المعتمدة لحساب الضريبة في روسيا</h1><p class="lead">قد يظهر في السجل الروسي الموحد للعقارات (EGRN) تقييم جديد بينما تُحسب ضريبة سنة سابقة على قيمة أقدم. ابدأ بمراجعة إشعار السنة المتنازع عليها، وحدّد رقم العقار والقيمة التي اعتمدتها مصلحة الضرائب وتاريخ توقف العمل بها. فأسعار العرض الحالية لا تكشف وحدها عن صحة الحساب القديم. إذا كان الاعتراض على تقدير الخبير القضائي للقيمة السوقية لا على قيمة قديمة لحساب الضريبة، فراجع <a href="/ar/povtornaya-ekspertiza-stoimosti-zemelnogo-uchastka-vs-2026.html">إعادة الخبرة القضائية لتقييم الأرض</a>.</p>
 <section><h2>من يستفيد من حكم المحكمة الدستورية رقم 48-П؟</h2><p>يتعلق حكم 14 يوليو 2026 بفرد حسن النية غير مسجل بصفة رائد أعمال فردي، استمر التقييم السابق لعقاره في التأثير على ضريبة الأرض أو ضريبة أملاك الأفراد. وضعت المحكمة ترتيباً مؤقتاً لحين تعديل التشريع. أما الشركات والإيجارات وثمن شراء الأرض فتحتاج إلى تحليل مستقل. تُراجع القواعد السارية يوم تقديم الطلب.</p></section>
 <section><h2>مهلة السنة ونطاق السنوات السابقة</h2><p>تبدأ سنة تقديم الطلب إلى مؤسسة التقييم الإقليمية يوم علم المكلّف بالآثار الضريبية أو اليوم الذي كان عليه أن يعلم فيه بها. وقد يختلف تاريخ اعتبار الإشعار مستلماً قانوناً عن تاريخ فتحه فعلاً. احتفظ بإثبات التسليم الإلكتروني أو المظروف والإشعار. يشير الحكم إلى الوعاء في أول يناير من السنة المعنية ضمن السنوات الثلاث التي تسبق سنة الطلب. حدّد القيمة والتاريخ لكل سنة على حدة.</p></section>
@@ -201,5 +49,5 @@ a{color:#795326;text-underline-offset:3px}p{margin:14px 0}.eyebrow{font-size:13p
 <section><h2>مثال زمني: مهلة السنة ليست فترة إعادة الحساب</h2><p>لنفترض أن مالكاً مستوفياً للشروط اعتُبر متسلماً في سبتمبر 2026 إخطاراً بيّن للمرة الأولى استعمال القيمة السابقة لضريبة سنة 2025. إذا قدم طلبه في 2026، فالسنوات الثلاث السابقة هي 2023 و2024 و2025، لكن الإخطار في هذا المثال يتعلق بسنة 2025 وحدها. وإذا قدم الطلب في 2027، ولو كان لا يزال داخل مهلة السنة، انتقلت نافذة السنوات السابقة إلى 2024–2026، وقد تصبح سنة 2023 خارج نطاق الإجراء المؤقت. هذا مثال افتراضي. الدليل الحاسم هو تاريخ تلقي الإخطار وفق القانون والبيانات الضريبية الخاصة بكل سنة.</p></section>
 <section><h2>صياغة مقترحة للطلب إلى مؤسسة التقييم الإقليمية</h2><blockquote><p>أطلب تحديد القيمة المساحية السابقة للعقار [العنوان، الرقم المساحي]، البالغة [المبلغ]، بمقدار القيمة السوقية [المبلغ] لأغراض تحديد الوعاء الضريبي في 1 يناير من [السنة الضريبية السابقة المعنية]. ويثبت تقرير التقييم المرفق [الرقم وتاريخ الإصدار] القيمة السوقية في [التاريخ المرجعي للتقييم وفق القانون]. ولا تزال القيمة السابقة مستخدمة في احتساب [ضريبة الأرض / ضريبة أملاك الأفراد] عن سنة [السنة]، وفق الإخطار [الرقم والتاريخ]. علمت بالآثار الضريبية أو اعتُبرت عالماً بها في [التاريخ ووجه الإثبات]. وتسجيل القيمة الجديدة لم يغيّر القيمة المستعملة عن الفترة المعنية. يرجى النظر في الطلب وفق حكم المحكمة الدستورية الروسية رقم 48-П المؤرخ في 14 يوليو 2026 وإبلاغي بالقرار كتابةً.</p></blockquote><p>استخدم النموذج المعمول به لدى المؤسسة واحتفظ بإثبات الاستلام وقائمة المرفقات. وتذكر أن تثبيت القيمة السوقية وطلب إعادة احتساب الضريبة إجراءان منفصلان أمام جهتين مختلفتين. وميّز بين رفض قبول المستندات والرفض بعد نظر الموضوع والخطأ في الحساب الضريبي. عند اللجوء للقضاء، افصل بين طلب إلغاء قرار الرفض وطلب تحديد القيمة السوقية نفسها عندما يسمح الإجراء بذلك، واحفظ ما يثبت تاريخ العلم بالرفض.</p><p><a href="/ar/zemelnye-spory-yurist-moskva.html">المساعدة القانونية في المنازعات العقارية بموسكو ومقاطعة موسكو</a>.</p></section>
 <h2>المصادر والمواد ذات الصلة</h2><ul><li><a href="https://publication.pravo.gov.ru/document/0001202607150001">حكم المحكمة الدستورية الروسية رقم 48-П المؤرخ في 14 يوليو 2026 (النشر الرسمي)</a></li><li><a href="https://www.consultant.ru/document/cons_doc_LAW_539371/">48-П</a></li><li><a href="https://www.vsrf.ru/Show_pdf.php?Id=10128">ВС РФ № 28 · 30.06.2015</a></li><li><a href="/osparivanie-arhivnoy-kadastrovoy-stoimosti-dlya-naloga.html">النص الروسي الكامل</a></li><li><a href="/ar/predstavitelstvo-v-sude-moskva.html">التمثيل القضائي في موسكو ومقاطعة موسكو</a></li></ul><p><a href="tel:+79099282398">+7 909 928-23-98</a> · <a href="https://max.ru/u/f9LHodD0cOJXOThelfL4zEZsDHL2apF2b_WxxjVt948nXhHX6XZt-opsspM">MAX</a></p><!-- Owner contact channels: start --><details class="contact-ways" data-contact-ways="normal"><summary><span class="contact-ways-long">طرق تواصل أخرى</span><span class="contact-ways-short">المزيد</span></summary><ul class="contact-ways-links"><li><a href="mailto:rustamovaf46@gmail.com">البريد الإلكتروني</a></li></ul></details><!-- Owner contact channels: end --><section class="source-references"><h2>المراجع الواردة في النص الروسي</h2><ul><li><a lang="ru" href="https://www.consultant.ru/document/cons_doc_LAW_176147/ede8ef3a81d4fa0a072e3a09c70b1f2b5f92b0ba/">пункту 15 части 1 статьи 20 КАС РФ</a></li><li><a lang="ru" href="https://www.consultant.ru/document/cons_doc_LAW_200504/135e0b9c50769c66cfa8e7e5fb71b918a70702e4/">статья 22.1 Федерального закона № 237-ФЗ «О государственной кадастровой оценке»</a></li><li><a lang="ru" href="https://www.consultant.ru/document/cons_doc_LAW_176147/8a655f9e024935bd5117dc52ea308607fd9227a0/">статья 245 КАС РФ</a></li><li><a lang="ru" href="https://www.consultant.ru/document/cons_doc_LAW_28165/d36363d427eab17744e49ef6f68eae5481107a64/">статья 391 НК РФ</a></li><li><a lang="ru" href="https://www.consultant.ru/document/cons_doc_LAW_28165/af875796b72f2d6dc0d39944b2f5e549d02112fd/">статья 403 НК РФ</a></li><li><a lang="ru" href="https://www.consultant.ru/document/cons_doc_LAW_196359/">237-ФЗ о государственной кадастровой оценке</a></li><li><a lang="ru" href="https://www.consultant.ru/document/cons_doc_LAW_28165/">НК РФ (статьи 390–391, 402–403, 378.2)</a></li><li><a lang="ru" href="https://www.consultant.ru/document/cons_doc_LAW_182661/">218-ФЗ о ЕГРН</a></li></ul></section>
-</main><footer><a href="/">Фатима Рустамова</a> · <a href="/privacy-policy.html">Политика конфиденциальности</a><div class="analytics-preferences"><a href="/analytics-consent.html#settings" data-analytics-settings>Настройки аналитики и cookie</a></div><!-- Owner signature: start --><aside class="site-owner-signature" aria-label="مؤلفة مواد الموقع"><p class="site-owner-title">مؤلفة مواد الموقع</p><p><strong class="site-owner-name">فاطمة سلامودينوفنا روستاموفا</strong><span lang="ru" dir="ltr"> (Фатима Саламудиновна Рустамова)</span></p><p class="site-owner-role">اختصاصية قانونية وممثلة أمام المحاكم، تتمتع بخبرة تزيد على 15 عامًا في الممارسة القانونية.</p><ul class="site-owner-regalia"><li>عضوة في اتحاد القانونيين وممثلي المتقاضين أمام المحاكم</li><li>عضوة في جمعية المتطوعين الفكريين (AIV)</li><li>خبيرة في العمل القانوني التطوعي (pro bono) لدى مفوّض حماية حقوق روّاد الأعمال في مدينة موسكو</li></ul><nav class="site-owner-practice" aria-label="مجالات التمثيل أمام المحاكم"><p class="site-owner-title">مجالات التمثيل أمام المحاكم</p><ul class="owner-practice-links"><li><a href="/ar/zhilishchnye-spory-yurist-moskva.html">منازعات السكن</a></li><li><a href="/ar/semeynye-spory-yurist-moskva.html">منازعات الأسرة</a></li><li><a href="/ar/nasledstvennye-spory-yurist-moskva.html">منازعات الميراث</a></li><li><a href="/ar/zemelnye-spory-yurist-moskva.html">منازعات الأراضي</a></li><li><a href="/ar/arbitrazhnye-spory-yurist-moskva.html">المنازعات التجارية والتعاقدية والمتعلقة بالشركات أمام المحاكم التجارية الحكومية الروسية</a></li><li><a href="/ar/pensionnye-spory-sfr-sud-moskva.html">منازعات المعاشات مع الصندوق الاجتماعي لروسيا (SFR)</a></li><li><a href="/ar/voennye-spory-vyplaty-semyam-moskva.html">منازعات الخدمة العسكرية وحقوق أسر العسكريين</a></li><li><a href="/ar/predstavitelstvo-v-sude-moskva.html#practice-employment">المنازعات العمالية</a></li><li><a href="/ar/predstavitelstvo-v-sude-moskva.html#practice-other-civil">منازعات مدنية أخرى، بما فيها المنازعات التعاقدية والمتعلقة بالملكية</a></li></ul></nav></aside><!-- Owner signature: end --></footer>
+</main><footer><a href="/">Фатима Рустамова</a> · <a href="/ar/privacy-policy.html">سياسة معالجة البيانات الشخصية</a><!-- Analytics preferences start --><div class="analytics-preferences"><a href="/ar/analytics-consent.html#settings" data-analytics-settings>إعدادات التحليلات وملفات تعريف الارتباط</a> · <a href="/ar/privacy-policy.html">سياسة معالجة البيانات الشخصية</a> · <a href="/ar/analytics-consent.html">الموافقة على التحليلات</a> · <a href="/privacy-policy.html" lang="ru" data-original-policy>Русский текст</a></div><!-- Analytics preferences end --><!-- Owner signature: start --><aside class="site-owner-signature" aria-label="مؤلفة مواد الموقع"><p class="site-owner-title">مؤلفة مواد الموقع</p><p><strong class="site-owner-name">فاطمة سلامودينوفنا روستاموفا</strong><span lang="ru" dir="ltr"> (Фатима Саламудиновна Рустамова)</span></p><p class="site-owner-role">اختصاصية قانونية وممثلة أمام المحاكم، تتمتع بخبرة تزيد على 15 عامًا في الممارسة القانونية.</p><ul class="site-owner-regalia"><li>عضوة في اتحاد القانونيين وممثلي المتقاضين أمام المحاكم</li><li>عضوة في جمعية المتطوعين الفكريين (AIV)</li><li>خبيرة في العمل القانوني التطوعي (pro bono) لدى مفوّض حماية حقوق روّاد الأعمال في مدينة موسكو</li></ul><nav class="site-owner-practice" aria-label="مجالات التمثيل أمام المحاكم"><p class="site-owner-title">مجالات التمثيل أمام المحاكم</p><ul class="owner-practice-links"><li><a href="/ar/zhilishchnye-spory-yurist-moskva.html">منازعات السكن</a></li><li><a href="/ar/semeynye-spory-yurist-moskva.html">منازعات الأسرة</a></li><li><a href="/ar/nasledstvennye-spory-yurist-moskva.html">منازعات الميراث</a></li><li><a href="/ar/zemelnye-spory-yurist-moskva.html">منازعات الأراضي</a></li><li><a href="/ar/arbitrazhnye-spory-yurist-moskva.html">المنازعات التجارية والتعاقدية والمتعلقة بالشركات أمام المحاكم التجارية الحكومية الروسية</a></li><li><a href="/ar/pensionnye-spory-sfr-sud-moskva.html">منازعات المعاشات مع الصندوق الاجتماعي لروسيا (SFR)</a></li><li><a href="/ar/voennye-spory-vyplaty-semyam-moskva.html">منازعات الخدمة العسكرية وحقوق أسر العسكريين</a></li><li><a href="/ar/predstavitelstvo-v-sude-moskva.html#practice-employment">المنازعات العمالية</a></li><li><a href="/ar/predstavitelstvo-v-sude-moskva.html#practice-other-civil">منازعات مدنية أخرى، بما فيها المنازعات التعاقدية والمتعلقة بالملكية</a></li></ul></nav></aside><!-- Owner signature: end --></footer>
 </body></html>

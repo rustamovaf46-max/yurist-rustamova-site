@@ -4,6 +4,7 @@ This is a source-repository safeguard, not a guarantee about REG.RU,
 the visitor's device, MAX or other third-party infrastructure.
 """
 from html.parser import HTMLParser
+import hashlib
 from pathlib import Path
 from urllib.parse import urlparse, unquote
 from xml.etree import ElementTree
@@ -50,7 +51,9 @@ class PublicSurface(HTMLParser):
         if tag == "script" and attr.get("src"):
             # Yandex Metrika is injected by the existing consent-gated
             # loader only. No new synchronous external scripts are allowed.
-            if not (self.path in INTAKE_PILOT_PAGES and attr == {"src": "/assets/intake-assistant.js", "defer": ""}):
+            analytics_src="/assets/analytics-consent-v2.js?v="+hashlib.sha256((ROOT/"analytics-consent.js").read_bytes()).hexdigest()[:12]
+            analytics_ok=attr == {"src":analytics_src,"defer":"","id":"analytics-consent-script","data-metrika-id":"113668938"}
+            if not (analytics_ok or (self.path in INTAKE_PILOT_PAGES and attr == {"src": "/assets/intake-assistant.js", "defer": ""})):
                 self.alerts.append("unreviewed script src: " + attr["src"][:140])
         if tag in {"iframe", "frame", "frameset", "object", "embed", "base", "form"}:
             self.alerts.append("unexpected HTML element: " + tag)

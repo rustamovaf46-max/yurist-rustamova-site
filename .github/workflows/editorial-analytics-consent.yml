@@ -4,6 +4,10 @@ on:
     branches: [main]
     paths:
       - '*.html'
+      - 'en/*.html'
+      - 'zh/*.html'
+      - 'ar/*.html'
+      - 'scripts/build-localized-privacy.py'
       - 'analytics-consent.css'
       - 'analytics-consent.js'
       - 'scripts/install-analytics.py'
@@ -24,17 +28,19 @@ jobs:
           persist-credentials: true
       - name: Ensure inline Yandex Metrica only loads after explicit consent
         run: |
+          python3 scripts/build-localized-privacy.py
           python3 scripts/install-analytics.py
           python3 scripts/install-analytics.py --check
+          python3 scripts/build-localized-privacy.py --check
       - name: Commit only actual updated public HTML files
         shell: bash
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- '*.html'
+          git add -- '*.html' en/ zh/ ar/ assets/analytics-consent-v2.js assets/analytics-consent-v2.css
           if git diff --cached --quiet; then
-            echo 'Consent is already installed in all root HTML pages.'
+            echo 'Consent is already installed in all four language sets.'
           else
             git commit -m 'Install consent-safe Metrica on newly published editorial pages'
             git pull --rebase origin main

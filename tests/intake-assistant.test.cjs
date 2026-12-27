@@ -32,7 +32,7 @@ test('interaction gate and reset in simulated DOM, analytics opt-in only',()=>{
   }
   const anchor=new El('div'),body=new El('body');
   const sandbox={document:{body,createElement:t=>t==='dialog'?new Dialog():new El(t),querySelector:()=>anchor,getElementById:()=>null,get activeElement(){return active;}},HTMLDialogElement:Dialog,
-  location:{pathname:'/'},window:{addEventListener:(k,f)=>{windowEvents[k]=f;},ym:(...a)=>goals.push(a),localStorage:{getItem:k=>JSON.stringify({choice:accepted?'accepted':'rejected',version:'2026-10-18-webvisor',time:Date.now()})}},
+  location:{pathname:'/'},window:{rustamovaAnalyticsConsent:{isAllowed:()=>accepted},addEventListener:(k,f)=>{windowEvents[k]=f;},ym:(...a)=>goals.push(a),localStorage:{getItem:k=>JSON.stringify({choice:accepted?'accepted':'rejected',version:'2026-10-18-webvisor',time:Date.now()})}},
   navigator:{clipboard:{writeText:async()=>{}}}};
   vm.runInNewContext(code,sandbox);
   const dialog=elements.find(e=>e.tagName==='dialog');

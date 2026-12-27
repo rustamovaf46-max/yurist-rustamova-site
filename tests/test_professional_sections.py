@@ -35,7 +35,7 @@ class ProfessionalSections(unittest.TestCase):
       if slug!=other:self.assertIn('/'+prefix+other,d.hrefs)
      for other in PREFIXES:self.assertIn('/'+other+slug,d.hrefs)
      home=Doc((ROOT/(prefix+'index.html')).read_text());self.assertIn('/'+rel,home.hrefs)
-     self.assertEqual('id="analytics-consent-script"' in source,not prefix)
+     self.assertIn('id="analytics-consent-script"',source)
      if not prefix:self.assertIn('<a href="/analytics-consent.html#settings" data-analytics-settings>',source)
      for href in ('tel:+79099282398','https://max.ru/u/f9LHodD0cOJXOThelfL4zEZsDHL2apF2b_WxxjVt948nXhHX6XZt-opsspM'):
       self.assertEqual(d.hrefs.count(href),3,(rel,href))
