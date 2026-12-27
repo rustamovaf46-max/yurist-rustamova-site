@@ -4,6 +4,10 @@
 Runs without external dependencies. Screening for missing/shortened pages does
 not certify translation accuracy; an editor must check legal meaning too.
 """
+import importlib.util
+from collections import Counter, defaultdict
+from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
 import json
 import re
 import sys
@@ -11,7 +15,6 @@ from html import unescape
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
-CATALOG = BASE / "sudebnaya-praktika-i-obraztsy.html"
 OUTPUT = BASE / "reports" / "zeus-translation-coverage-current.json"
 LANGUAGES = ("en", "zh", "ar")
 # Chinese source/target text has very different average char counts.
@@ -40,10 +43,33 @@ def main_text(path):
 
 
 def main():
-    source = CATALOG.read_text(encoding="utf-8")
-    slugs = list(dict.fromkeys(LINK_RE.findall(source)))
+    spec = importlib.util.spec_from_file_location("thematic_categories", BASE / "scripts/audit-thematic-images.py")
+    classifier = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(classifier)
+    families = defaultdict(dict)
+    for entry in ET.parse(BASE / "sitemap.xml").getroot().findall(".//{*}url/{*}loc"):
+        rel = urlsplit(entry.text).path.lstrip("/")
+        if not rel or rel.endswith("/"):
+            rel += "index.html"
+        parts = rel.split("/")
+        lang = parts[0] if parts[0] in LANGUAGES else "ru"
+        slug = parts[-1]
+        path = BASE / rel
+        if not path.is_file():
+            raise SystemExit(f"Sitemap file missing: {rel}")
+        families[slug][lang] = classifier.categories(path.read_text(encoding="utf-8"), slug)
+    categories = Counter()
+    missing_expected_locales = []
+    for slug, versions in sorted(families.items()):
+        category = versions.get("ru", "no-russian-source")
+        categories[category] += 1
+        if category in {"editorial", "service"} or any(lang in versions for lang in LANGUAGES):
+            absent = sorted({"ru", *LANGUAGES} - versions.keys())
+            if absent:
+                missing_expected_locales.append({"original": slug, "category": category, "missing": absent})
+    slugs = [slug for slug, versions in sorted(families.items()) if versions.get("ru") == "editorial"]
     if not slugs:
-        raise SystemExit("No Russian article catalog records could be parsed")
+        raise SystemExit("No Russian editorial families found in sitemap")
     debt = []
     overview = []
     for slug in slugs:
@@ -77,6 +103,9 @@ def main():
     report = {
         "note": "Screening by length only, not human-certified translation fidelity. Do not mark debt cleared solely because ratio passes.",
         "minimum_length_ratios": MIN_RATIO,
+        "all_family_counts_by_category": dict(sorted(categories.items())),
+        "multilingual_families": sum(len(versions) == 4 for versions in families.values()),
+        "missing_expected_locales": missing_expected_locales,
         "russian_originals": len(slugs),
         "pages_expected": len(slugs) * 4,
         "language_sets_suspected_incomplete": len(debt),
@@ -87,7 +116,7 @@ def main():
     OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f'ZEUS_COVERAGE originals={len(slugs)} pages={len(slugs)*4} suspect_sets={len(debt)} suspect_languages={report["individual_translations_suspected_incomplete"]}')
     print(f'ZEUS_COVERAGE_REPORT={OUTPUT.relative_to(BASE)}')
-    return 0
+    return 2 if missing_expected_locales else 0
 
 
 if __name__ == "__main__":

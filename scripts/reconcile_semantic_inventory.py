@@ -16,13 +16,13 @@ def read_rows(path):
     with path.open(encoding='utf-8-sig', newline='') as stream:
         return list(csv.DictReader(stream))
 
-def reconcile():
+def reconcile(*, report_missing=False):
     locs=[e.text for e in ET.parse(ROOT/'sitemap.xml').getroot().findall('.//{*}url/{*}loc')]
     sitemap=set(locs)
     if len(locs)!=len(sitemap) or not all(url.startswith(BASE+'/') for url in sitemap):
         raise ValueError('Sitemap duplicates or foreign URLs')
     base=read_rows(BASELINE)
-    extra=read_rows(SUPPLEMENT)
+    extra=[row for path in sorted(REPORTS.glob("zeus-semantic-supplement-*.csv")) for row in read_rows(path)]
     mapped={}
     queries=set()
     for entry in base+extra:
@@ -34,12 +34,15 @@ def reconcile():
             raise ValueError(f'Empty, duplicated or wrong-language query: {key}')
         queries.add(key)
         mapped.setdefault(url,lang)
-    if sitemap!=set(mapped):
-        raise ValueError(f'Unmapped: {sorted(sitemap-set(mapped))}; invalid: {sorted(set(mapped)-sitemap)}')
+    missing=sorted(sitemap-set(mapped))
+    invalid=sorted(set(mapped)-sitemap)
+    if invalid or (missing and not report_missing):
+        raise ValueError(f'Unmapped: {missing}; invalid: {invalid}')
     return base+extra, {
       'baseline_queries': len(base), 'supplement_queries':len(extra),
       'unique_language_query_pairs':len(queries), 'sitemap_urls':len(sitemap),
       'covered_canonical_urls':len(mapped),
+      'unmapped_canonical_urls':missing, 'invalid_canonical_urls':invalid,
       'fragment_targets':sum(bool(urldefrag(r['Основная страница']).fragment) for r in base+extra),
       'supplement_by_language':dict(sorted(collections.Counter(r['Язык'] for r in extra).items())),
       'limitation':'Editorial mapping only; no frequency data or search index guarantee.'}
@@ -47,8 +50,9 @@ def reconcile():
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=__import__('pathlib').Path)
+    parser.add_argument('--report-missing',action='store_true',help='Report unmapped new URLs for editorial review without blocking new content; invalid, duplicate, or wrong-language entries still fail.')
     args=parser.parse_args()
-    full, stats=reconcile()
+    full, stats=reconcile(report_missing=args.report_missing)
     if args.out:
         with args.out.open('w',encoding='utf-8-sig',newline='') as stream:
             writer=csv.DictWriter(stream, fieldnames=COLUMNS,lineterminator='\n')
