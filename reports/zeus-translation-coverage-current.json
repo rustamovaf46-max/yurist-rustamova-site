@@ -95,8 +95,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.246,
-          "text_characters": 1976
+          "length_ratio": 0.251,
+          "text_characters": 2025
         }
       }
     },
@@ -315,8 +315,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.221,
-          "text_characters": 3687
+          "length_ratio": 0.232,
+          "text_characters": 4526
         }
       }
     },
@@ -556,7 +556,7 @@
         "zh": {
           "exists": true,
           "length_ratio": 0.278,
-          "text_characters": 3916
+          "text_characters": 3912
         }
       }
     },
@@ -1111,30 +1111,30 @@
     },
     {
       "original": "vozvrat-avansa-proektnye-raboty.html",
-      "ru_text_characters": 4952,
+      "ru_text_characters": 4981,
       "published": "2026-12-13",
       "modified": "2026-12-13",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 5028,
-          "length_ratio_vs_ru": 1.015,
+          "text_characters": 5117,
+          "length_ratio_vs_ru": 1.027,
           "suspected_incomplete": false,
           "published": "2026-12-13",
           "modified": "2026-12-13"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1555,
-          "length_ratio_vs_ru": 0.314,
+          "text_characters": 1604,
+          "length_ratio_vs_ru": 0.322,
           "suspected_incomplete": false,
           "published": "2026-12-13",
           "modified": "2026-12-13"
         },
         "ar": {
           "exists": true,
-          "text_characters": 3986,
-          "length_ratio_vs_ru": 0.805,
+          "text_characters": 4103,
+          "length_ratio_vs_ru": 0.824,
           "suspected_incomplete": false,
           "published": "2026-12-13",
           "modified": "2026-12-13"
@@ -1399,30 +1399,30 @@
     },
     {
       "original": "advokatskaya-monopoliya-predlozheniya-rustamovoy.html",
-      "ru_text_characters": 8032,
+      "ru_text_characters": 8061,
       "published": "2026-12-05",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 6576,
-          "length_ratio_vs_ru": 0.819,
+          "text_characters": 6665,
+          "length_ratio_vs_ru": 0.827,
           "suspected_incomplete": false,
           "published": "2026-12-05",
           "modified": "2026-12-05"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1976,
-          "length_ratio_vs_ru": 0.246,
+          "text_characters": 2025,
+          "length_ratio_vs_ru": 0.251,
           "suspected_incomplete": true,
           "published": "2026-12-05",
           "modified": "2026-12-05"
         },
         "ar": {
           "exists": true,
-          "text_characters": 4922,
-          "length_ratio_vs_ru": 0.613,
+          "text_characters": 5039,
+          "length_ratio_vs_ru": 0.625,
           "suspected_incomplete": false,
           "published": "2026-12-05",
           "modified": "2026-12-05"
@@ -2391,33 +2391,33 @@
     },
     {
       "original": "vzyskanie-dolga-po-dogovoru-postavki.html",
-      "ru_text_characters": 16663,
+      "ru_text_characters": 19545,
       "published": "2026-10-29",
-      "modified": "2026-12-05",
+      "modified": "2026-12-27",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 12301,
-          "length_ratio_vs_ru": 0.738,
+          "text_characters": 15025,
+          "length_ratio_vs_ru": 0.769,
           "suspected_incomplete": false,
           "published": "2026-11-29",
-          "modified": "2026-12-05"
+          "modified": "2026-12-27"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3687,
-          "length_ratio_vs_ru": 0.221,
+          "text_characters": 4526,
+          "length_ratio_vs_ru": 0.232,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-05"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
-          "text_characters": 9572,
-          "length_ratio_vs_ru": 0.574,
+          "text_characters": 11840,
+          "length_ratio_vs_ru": 0.606,
           "suspected_incomplete": false,
           "published": "2026-11-29",
-          "modified": "2026-12-05"
+          "modified": "2026-12-27"
         }
       }
     },
@@ -3229,7 +3229,7 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 13055,
+          "text_characters": 13053,
           "length_ratio_vs_ru": 0.927,
           "suspected_incomplete": false,
           "published": "2026-10-11",
@@ -3237,7 +3237,7 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 3916,
+          "text_characters": 3912,
           "length_ratio_vs_ru": 0.278,
           "suspected_incomplete": true,
           "published": "2026-10-11",
@@ -3245,7 +3245,7 @@
         },
         "ar": {
           "exists": true,
-          "text_characters": 10381,
+          "text_characters": 10377,
           "length_ratio_vs_ru": 0.737,
           "suspected_incomplete": false,
           "published": "2026-10-11",
