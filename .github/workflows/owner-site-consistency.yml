@@ -12,6 +12,9 @@ on:
       - 'assets/owner-site-consistency.css'
       - 'assets/contact-channels.css'
       - 'scripts/install-owner-identity.py'
+      - 'scripts/audit-thematic-images.py'
+      - 'tests/test_thematic_images.py'
+      - 'assets/theme-*.svg'
       - 'tests/test_owner_site_consistency.py'
       - 'tests/owner-site-consistency.browser.py'
       - '.github/workflows/owner-site-consistency.yml'
@@ -26,6 +29,9 @@ on:
       - 'assets/owner-site-consistency.css'
       - 'assets/contact-channels.css'
       - 'scripts/install-owner-identity.py'
+      - 'scripts/audit-thematic-images.py'
+      - 'tests/test_thematic_images.py'
+      - 'assets/theme-*.svg'
       - 'tests/test_owner_site_consistency.py'
       - 'tests/owner-site-consistency.browser.py'
       - '.github/workflows/owner-site-consistency.yml'
@@ -44,6 +50,10 @@ jobs:
         run: |
           python3 scripts/install-owner-identity.py --check
           python3 -m unittest discover -s tests -p test_owner_site_consistency.py
+      - name: Inventory body images for all public sitemap pages
+        run: |
+          python3 scripts/audit-thematic-images.py
+          python3 -m unittest discover -s tests -p test_thematic_images.py
       - name: Install Chromium for candidate-only mobile and desktop checks
         run: |
           python3 -m pip install playwright==1.62.0
