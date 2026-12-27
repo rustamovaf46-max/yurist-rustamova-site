@@ -5,11 +5,21 @@
     "zh": 0.3,
     "ar": 0.52
   },
-  "russian_originals": 87,
-  "pages_expected": 348,
-  "language_sets_suspected_incomplete": 50,
-  "individual_translations_suspected_incomplete": 67,
+  "russian_originals": 88,
+  "pages_expected": 352,
+  "language_sets_suspected_incomplete": 51,
+  "individual_translations_suspected_incomplete": 68,
   "debt": [
+    {
+      "original": "publichnyy-servitut-plata-za-inzhenernye-sooruzheniya-vs.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.291,
+          "text_characters": 1538
+        }
+      }
+    },
     {
       "original": "izmenenie-plana-restrukturizatsii-dolgov-grazhdanina-vs-2026.html",
       "suspect_languages": {
@@ -599,33 +609,65 @@
   "page_details": [
     {
       "original": "bankrotstvo-grazhdanina-garantii-spisaniya-dolgov-2026.html",
-      "ru_text_characters": 8109,
+      "ru_text_characters": 8238,
       "published": "2026-12-26",
-      "modified": "2026-12-26",
+      "modified": "2026-12-27",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 7920,
-          "length_ratio_vs_ru": 0.977,
+          "text_characters": 8056,
+          "length_ratio_vs_ru": 0.978,
           "suspected_incomplete": false,
           "published": "2026-12-26",
-          "modified": "2026-12-26"
+          "modified": "2026-12-27"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2474,
-          "length_ratio_vs_ru": 0.305,
+          "text_characters": 2535,
+          "length_ratio_vs_ru": 0.308,
           "suspected_incomplete": false,
           "published": "2026-12-26",
-          "modified": "2026-12-26"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
-          "text_characters": 6654,
-          "length_ratio_vs_ru": 0.821,
+          "text_characters": 6800,
+          "length_ratio_vs_ru": 0.825,
           "suspected_incomplete": false,
           "published": "2026-12-26",
-          "modified": "2026-12-26"
+          "modified": "2026-12-27"
+        }
+      }
+    },
+    {
+      "original": "publichnyy-servitut-plata-za-inzhenernye-sooruzheniya-vs.html",
+      "ru_text_characters": 5278,
+      "published": "2026-12-27",
+      "modified": "2026-12-27",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 5029,
+          "length_ratio_vs_ru": 0.953,
+          "suspected_incomplete": false,
+          "published": "2026-12-27",
+          "modified": "2026-12-27"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 1538,
+          "length_ratio_vs_ru": 0.291,
+          "suspected_incomplete": true,
+          "published": "2026-12-27",
+          "modified": "2026-12-27"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 4500,
+          "length_ratio_vs_ru": 0.853,
+          "suspected_incomplete": false,
+          "published": "2026-12-27",
+          "modified": "2026-12-27"
         }
       }
     },
@@ -2519,33 +2561,33 @@
     },
     {
       "original": "obyazatelnaya-dolya-v-nasledstve.html",
-      "ru_text_characters": 17407,
+      "ru_text_characters": 18315,
       "published": "2026-10-24",
-      "modified": "2026-12-20",
+      "modified": "2026-12-27",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 16828,
-          "length_ratio_vs_ru": 0.967,
+          "text_characters": 17958,
+          "length_ratio_vs_ru": 0.981,
           "suspected_incomplete": false,
           "published": "2026-10-24",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         },
         "zh": {
           "exists": true,
-          "text_characters": 5232,
-          "length_ratio_vs_ru": 0.301,
+          "text_characters": 5675,
+          "length_ratio_vs_ru": 0.31,
           "suspected_incomplete": false,
           "published": "2026-10-24",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
-          "text_characters": 13352,
-          "length_ratio_vs_ru": 0.767,
+          "text_characters": 14434,
+          "length_ratio_vs_ru": 0.788,
           "suspected_incomplete": false,
           "published": "2026-10-24",
-          "modified": "2026-12-20"
+          "modified": "2026-12-27"
         }
       }
     },
