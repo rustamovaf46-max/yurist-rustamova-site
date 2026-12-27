@@ -15,6 +15,13 @@ on:
       - 'sitemap.xml'
       - 'robots.txt'
       - 'scripts/seo_audit.py'
+      - 'scripts/reconcile_semantic_inventory.py'
+      - 'scripts/build_semantic_inventory.py'
+      - 'scripts/zeus_translation_coverage.py'
+      - 'scripts/audit-thematic-images.py'
+      - 'scripts/audit_editorial_metadata.py'
+      - 'reports/zeus-semantic*.csv'
+      - 'tests/test_semantic_and_translation_coverage.py'
       - 'scripts/audit_multilingual_judicial_library.py'
       - 'tests/test_multilingual_land_archive_2026.py'
       - 'tests/test_court_guides_2026.py'
@@ -75,5 +82,25 @@ jobs:
           if-no-files-found: ignore
       - name: Verify every new legal article is linked from judicial library
         run: python3 -m unittest discover -s tests -p 'test_editorial_library_coverage.py' -v
+      - name: Reconcile reviewed semantic map; list new unmapped pages
+        run: |
+          set -o pipefail
+          python3 scripts/reconcile_semantic_inventory.py --report-missing | tee /tmp/zeus-semantic-audit.json
+      - name: Screen complete editorial translation inventory
+        run: python3 scripts/zeus_translation_coverage.py
+      - name: Inventory metadata and external source candidates
+        run: python3 scripts/audit_editorial_metadata.py --out /tmp/zeus-editorial-metadata.json
+      - name: Test full-site editorial audits
+        run: python3 -m unittest discover -s tests -p 'test_semantic_and_translation_coverage.py' -v
+      - name: Upload semantic and translation queues
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zeus-semantic-translation-audit
+          path: |
+            /tmp/zeus-semantic-audit.json
+            /tmp/zeus-editorial-metadata.json
+            reports/zeus-translation-coverage-current.json
+          if-no-files-found: ignore
       - name: Audit all published pages and sitemap
         run: python3 scripts/seo_audit.py
