@@ -95,19 +95,20 @@ class SiteSecurityTests(unittest.TestCase):
         # 26.12.2026: на главную добавлена ссылка на правовой мониторинг.
         self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/"], "2026-12-26")
         self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/novye-zakony-i-pravovye-razyasneniya.html"], "2026-12-27")
-        # 27.12.2026: добавлен материал о публичном сервитуте,
-        # обновлены только существующие языковые хабы, рубрики и библиотека.
+        # 28.12.2026: добавлен материал о расчёте при увольнении;
+        # обновлены существующие языковые хабы, рубрики и библиотека.
         for lang in ("en", "zh", "ar"):
-            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{lang}/"], "2026-12-27")
-        # 27.12.2026: добавлена карточка статьи о публичном сервитуте.
-        self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/sudebnaya-praktika-i-obraztsy.html"], "2026-12-27")
+            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{lang}/"], "2026-12-28")
+        # 28.12.2026: добавлена карточка статьи о расчёте при увольнении.
+        self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/sudebnaya-praktika-i-obraztsy.html"], "2026-12-28")
         for path in ("", "en/", "zh/", "ar/"):
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}igor-krasnov-plenum-obratnaya-svyaz-regiony-2026.html"], "2026-12-25")
         for path in ("", "en/", "zh/", "ar/"):
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}izmenenie-plana-restrukturizatsii-dolgov-grazhdanina-vs-2026.html"], "2026-12-26")
-            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}praktika-vs-i-ks.html"], "2026-12-27")
+            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}praktika-vs-i-ks.html"], "2026-12-28")
         for path in ("", "en/", "zh/", "ar/"):
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}publichnyy-servitut-plata-za-inzhenernye-sooruzheniya-vs.html"], "2026-12-27")
+            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}raschet-pri-uvolnenii-kompensatsiya-za-zaderzhku.html"], "2026-12-28")
         self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/privacy-policy.html"], "2026-11-24")
 
 if __name__ == "__main__":
