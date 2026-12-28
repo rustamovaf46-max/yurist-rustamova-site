@@ -130,6 +130,17 @@ class ProfessionalSections(unittest.TestCase):
     self.assertEqual(len(matching),1,(p,link))
     self.assertIn(title,matching[0]);self.assertIn(date,matching[0])
     self.assertIn('<b>'+verified[p]+'</b>',matching[0])
+   # Only this approved direct Author.Today work may appear; no profile/archive.
+   approved_author_today={'https://author.today/work/710156':('Свобода, которая умеет остановиться','2026-12-29')}
+   self.assertCountEqual([href for href in d.hrefs if 'author.today' in href], approved_author_today)
+   author_today_section=s.split('id="platform-15"',1)[1].split('</section>',1)[0]
+   author_today_cards=re.findall(r'<li class="pubitem">.*?</li>',author_today_section,re.S)
+   self.assertEqual(len(author_today_cards),len(approved_author_today))
+   for link,(title,date) in approved_author_today.items():
+    matching=[card for card in author_today_cards if Doc(card).hrefs==[link]]
+    self.assertEqual(len(matching),1,(p,link))
+    self.assertIn(title,matching[0]);self.assertIn(date,matching[0])
+    self.assertIn('<b>'+verified[p]+'</b>',matching[0])
    self.assertIn('https://dzen.ru/id/614765cb00f4102c84688306',d.hrefs)
    self.assertIn('https://pravoved.ru/lawyer/4568607/blog/',d.hrefs)
    items=re.findall(r'<li class="pubitem">[^<]*(?:.*?)</li>',s,re.S)
