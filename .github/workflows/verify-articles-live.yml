@@ -109,6 +109,11 @@ jobs:
           UA = "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 YaBrowser/24.12"
           run_id = os.environ.get("GITHUB_RUN_ID", "check")
           sync_window_seconds = 2 * 60 * 60
+          publication_catalog_files = {
+              prefix + "publikatsii-i-nauchnye-raboty.html"
+              for prefix in ("", "en/", "zh/", "ar/")
+          }
+          pending_publication_catalogs = []
 
           def fetch(url):
               request = Request(url, headers={"User-Agent": UA, "Cache-Control": "no-cache"})
@@ -122,7 +127,7 @@ jobs:
                           raise RuntimeError(f"X-Robots-Tag noindex: {url}")
                   return response.read().decode("utf-8"), response.headers
 
-          def author_profile_pending(filename, actual):
+          def author_profile_pending(filename, actual, *, require_catalog_marker=False):
               latest = int(subprocess.check_output(
                   ["git", "log", "-1", "--first-parent", "--format=%ct", "--", filename],
                   text=True,
@@ -133,6 +138,11 @@ jobs:
 
               stamp, _ = fetch(BASE + "/zeus-sync-status.txt?run=" + run_id)
               values = dict(line.split("=", 1) for line in stamp.splitlines() if "=" in line)
+              if require_catalog_marker and (
+                  values.get("github_source") != "rustamovaf46-max/yurist-rustamova-site/main"
+                  or values.get("security_headers_verified") != "yes"
+              ):
+                  return False
               published_at = datetime.strptime(values["published_at_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
               if not 0 <= now - published_at.timestamp() < sync_window_seconds or published_at.timestamp() >= latest:
                   return False
@@ -146,6 +156,19 @@ jobs:
           def verify_version(filename, actual):
               if actual == Path(filename).read_bytes():
                   return
+              if filename in publication_catalog_files:
+                  if not author_profile_pending(filename, actual, require_catalog_marker=True):
+                      raise RuntimeError(f"Файл {filename} на REG.RU отличается от GitHub main.")
+                  pending_publication_catalogs.append(filename)
+                  pending_message = (
+                      f"REG.RU ещё отдаёт точную first-parent версию {filename} на момент маркера; "
+                      "выкладка нового main не подтверждена, ожидается синхронизация."
+                  )
+                  print(f"::notice::{pending_message}")
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                      print(f"**REG.RU — ожидается выкладка (pending).** {pending_message}", file=summary)
+                  # Keep checking the page's actual H1, robots, phone and MAX, then all other pages.
+                  return True
               if filename == "o-yuriste-fatima-rustamova.html":
                   if not author_profile_pending(filename, actual):
                       raise RuntimeError(f"Файл {filename} на REG.RU отличается от GitHub main.")
@@ -308,7 +331,10 @@ jobs:
                   raise RuntimeError(f"Живая телефонная ссылка отсутствует или расходится: {url}")
               version = "known deployed HTML; new version pending" if version_pending else "exact GitHub HTML"
               print("PASS:", url, f"HTTP 200, {version}, H1, indexable, live MAX/phone, sitemap")
-          print(f"VERIFIED: {len(library_pages)} legal articles, sitemap identical to GitHub, {len(catalog.cards)} catalog cards and dedicated court representation on REG.RU")
+          if pending_publication_catalogs:
+              print(f"PUBLICATION CATALOGS PENDING: {', '.join(pending_publication_catalogs)}; all remaining live checks passed; new catalogues not verified as deployed.")
+          else:
+              print(f"VERIFIED: {len(library_pages)} legal articles, sitemap identical to GitHub, {len(catalog.cards)} catalog cards and dedicated court representation on REG.RU")
           print("This checks technical accessibility, not actual Yandex/Google indexing.")
           PY
 
