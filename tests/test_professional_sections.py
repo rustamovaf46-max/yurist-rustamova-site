@@ -118,6 +118,18 @@ class ProfessionalSections(unittest.TestCase):
     self.assertEqual(len(matching),1,(p,link))
     self.assertIn(title,matching[0]);self.assertIn(date,matching[0])
     self.assertIn('<b>'+verified[p]+'</b>',matching[0])
+   # Proza.ru also permits only explicitly approved direct professional essays.
+   # The profile and literary archive remain outside this catalogue.
+   approved_proza_articles={'https://proza.ru/2026/12/29/135':('О чём договориться заранее','2026-12-29')}
+   self.assertCountEqual([href for href in d.hrefs if 'proza.ru' in href], approved_proza_articles)
+   proza_section=s.split('id="platform-14"',1)[1].split('</section>',1)[0]
+   proza_cards=re.findall(r'<li class="pubitem">.*?</li>',proza_section,re.S)
+   self.assertEqual(len(proza_cards),len(approved_proza_articles))
+   for link,(title,date) in approved_proza_articles.items():
+    matching=[card for card in proza_cards if Doc(card).hrefs==[link]]
+    self.assertEqual(len(matching),1,(p,link))
+    self.assertIn(title,matching[0]);self.assertIn(date,matching[0])
+    self.assertIn('<b>'+verified[p]+'</b>',matching[0])
    self.assertIn('https://dzen.ru/id/614765cb00f4102c84688306',d.hrefs)
    self.assertIn('https://pravoved.ru/lawyer/4568607/blog/',d.hrefs)
    items=re.findall(r'<li class="pubitem">[^<]*(?:.*?)</li>',s,re.S)
