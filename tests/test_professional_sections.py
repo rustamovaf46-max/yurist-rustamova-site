@@ -126,13 +126,31 @@ class ProfessionalSections(unittest.TestCase):
   for p in PREFIXES:
    public=(ROOT/(p+SLUGS[1])).read_text();d=Doc(public)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
-   first=public.split('id="platform-1"',1)[1].split('<li class="pubitem">',2)[1]
-   self.assertIn(title,first);self.assertIn('2026-12-27',first);self.assertIn(link,first)
+   section=public.split('id="platform-1"',1)[1].split('</section>',1)[0]
+   cards=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
+   matching=[card for card in cards if link in card]
+   self.assertEqual(len(matching),1,(p,link))
+   self.assertEqual(matching[0],cards[1],(p,'27 December card must remain immediately second'))
+   self.assertIn(title,matching[0]);self.assertIn('2026-12-27',matching[0]);self.assertIn(link,matching[0])
    article=(ROOT/(p+'bankrotstvo-grazhdanina-garantii-spisaniya-dolgov-2026.html')).read_text();d=Doc(article)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
    self.assertIn('"datePublished":"2026-12-26"',article)
    self.assertIn('"dateModified":"2026-12-27"',article)
    self.assertIn('property="article:modified_time" content="2026-12-27"',article)
+ def test_pravoved_2026_12_29_publication(self):
+  link='https://pravoved.ru/lawyer/4568607/blog/sud-ne-soglasen-s-tehnicheskim-zaklyucheniem-kogda-prosit-dopolnitelnuyu-ekspertizu/'
+  title='Суд не согласен с техническим заключением: когда просить дополнительную экспертизу'
+  verified={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
+  updated={'':'Обновлено: 29 декабря 2026 г.','en/':'Updated: 29 December 2026','zh/':'更新：2026年12月29日','ar/':'تحديث: 29 ديسمبر 2026'}
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text();d=Doc(public)
+   self.assertEqual(d.hrefs.count(link),1,(p,link))
+   section=public.split('id="platform-1"',1)[1].split('</section>',1)[0]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
+   self.assertIn(title,first);self.assertIn('2026-12-29',first);self.assertIn(link,first)
+   self.assertIn('<b>'+verified[p]+'</b>',first)
+   self.assertIn('<p>'+updated[p]+'</p>',public)
+   self.assertIn('"dateModified":"2026-12-29"',public)
  def test_pro_bono_projects_separated(self):
   for p in PREFIXES:
    s=(ROOT/(p+SLUGS[2])).read_text();d=Doc(s)
