@@ -579,12 +579,12 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.185,
+          "length_ratio": 0.182,
           "text_characters": 2848
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.487,
+          "length_ratio": 0.477,
           "text_characters": 7481
         }
       }
@@ -3230,33 +3230,33 @@
     },
     {
       "original": "vosstanovlenie-sroka-prinyatiya-nasledstva.html",
-      "ru_text_characters": 16569,
+      "ru_text_characters": 16749,
       "published": "2026-10-13",
-      "modified": "2026-12-26",
+      "modified": "2026-12-28",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 16587,
-          "length_ratio_vs_ru": 1.001,
+          "text_characters": 17012,
+          "length_ratio_vs_ru": 1.016,
           "suspected_incomplete": false,
           "published": "2026-10-13",
-          "modified": "2026-12-26"
+          "modified": "2026-12-28"
         },
         "zh": {
           "exists": true,
-          "text_characters": 5356,
-          "length_ratio_vs_ru": 0.323,
+          "text_characters": 5463,
+          "length_ratio_vs_ru": 0.326,
           "suspected_incomplete": false,
           "published": "2026-10-13",
-          "modified": "2026-12-26"
+          "modified": "2026-12-28"
         },
         "ar": {
           "exists": true,
-          "text_characters": 13020,
-          "length_ratio_vs_ru": 0.786,
+          "text_characters": 13327,
+          "length_ratio_vs_ru": 0.796,
           "suspected_incomplete": false,
           "published": "2026-10-13",
-          "modified": "2026-12-26"
+          "modified": "2026-12-28"
         }
       }
     },
@@ -3582,14 +3582,14 @@
     },
     {
       "original": "vzyskanie-sudebnyh-rashodov-na-predstavitelya.html",
-      "ru_text_characters": 15369,
+      "ru_text_characters": 15680,
       "published": "2026-10-17",
-      "modified": "2026-12-20",
+      "modified": "2026-12-28",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 9627,
-          "length_ratio_vs_ru": 0.626,
+          "length_ratio_vs_ru": 0.614,
           "suspected_incomplete": false,
           "published": "2026-11-28",
           "modified": "2026-12-20"
@@ -3597,7 +3597,7 @@
         "zh": {
           "exists": true,
           "text_characters": 2848,
-          "length_ratio_vs_ru": 0.185,
+          "length_ratio_vs_ru": 0.182,
           "suspected_incomplete": true,
           "published": "2026-11-28",
           "modified": "2026-12-27"
@@ -3605,7 +3605,7 @@
         "ar": {
           "exists": true,
           "text_characters": 7481,
-          "length_ratio_vs_ru": 0.487,
+          "length_ratio_vs_ru": 0.477,
           "suspected_incomplete": true,
           "published": "2026-11-28",
           "modified": "2026-12-27"
