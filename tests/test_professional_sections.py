@@ -98,19 +98,24 @@ class ProfessionalSections(unittest.TestCase):
    self.assertEqual(d.hrefs.count('https://dzen.ru/a/ay7zVXwwMgo1_JH5'),1)
    self.assertIn('/o-yuriste-fatima-rustamova.html#publikatsii-i-issledovaniya',d.hrefs)
    self.assertIn('<details>',s)
- def test_literary_archive_and_pending_access(self):
+ def test_professional_scope_and_pending_access(self):
   for p in PREFIXES:
    s=(ROOT/(p+SLUGS[1])).read_text()
    d=Doc(s)
-   self.assertTrue({'literary','pending-access'}<=d.ids)
-   self.assertIn('https://stihi.ru/avtor/meloday',d.hrefs)
+   self.assertIn('pending-access',d.ids)
+   self.assertNotIn('literary',d.ids)
+   self.assertNotIn('#literary',d.hrefs)
+   self.assertFalse(any('stihi.ru' in href for href in d.hrefs))
    self.assertIn('https://dzen.ru/id/614765cb00f4102c84688306',d.hrefs)
    self.assertIn('https://pravoved.ru/lawyer/4568607/blog/',d.hrefs)
-   poems=re.findall(r'<li class="pubitem">[^<]*(?:.*?)</li>',s,re.S)
-   self.assertEqual(sum('https://stihi.ru/2011/' in item for item in poems),28)
+   items=re.findall(r'<li class="pubitem">[^<]*(?:.*?)</li>',s,re.S)
+   required=set(json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls'])
+   item_urls=[href for item in items for href in Doc(item).hrefs]
+   self.assertEqual(len(item_urls),len(set(item_urls)))
+   self.assertTrue(required<=set(item_urls))
    mel='https://mel.fm/blog/zashchitnik-rustamova/81965-spor-v-shkole'
    self.assertEqual(d.hrefs.count(mel),1)
-   self.assertTrue(all(mel not in item for item in poems))
+   self.assertTrue(all(mel not in item for item in items))
    self.assertIn('HTTP 404',s)
  def test_pravoved_2026_12_26_contextual_backlink(self):
   d=Doc((ROOT/'izmenenie-plana-restrukturizatsii-dolgov-grazhdanina-vs-2026.html').read_text())
