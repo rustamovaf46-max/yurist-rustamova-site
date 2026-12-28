@@ -4,6 +4,7 @@ This test never loads the production website or any external URLs, never grants
 analytics consent, and submits no forms. It is intentionally limited to the
 candidate checkout used in the existing browser-regression CI workflow.
 """
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -148,7 +149,10 @@ try:
                         page.evaluate('window.scrollTo(0,0)')
 
                     if slug == SLUGS[1]:
-                        assert page.locator('.pubitem').count() == 108, (width,path)
+                        required = set(json.loads((ROOT / 'data/publication-catalog-required-urls.json').read_text())['urls'])
+                        actual = set(page.locator('.pubitem a').evaluate_all('(links) => links.map(a => a.getAttribute("href"))'))
+                        assert required <= actual, (width,path,sorted(required-actual))
+                        assert len(actual) == page.locator('.pubitem a').count(), (width,path,'duplicate publication link')
                         for archive in page.locator('main details').all():
                             archive.locator('summary').click()
                             assert archive.get_attribute('open') is not None, (width,path)
