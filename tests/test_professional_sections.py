@@ -105,7 +105,19 @@ class ProfessionalSections(unittest.TestCase):
    self.assertIn('pending-access',d.ids)
    self.assertNotIn('literary',d.ids)
    self.assertNotIn('#literary',d.hrefs)
-   self.assertFalse(any('stihi.ru' in href for href in d.hrefs))
+   # Only individual philosophical articles explicitly approved for this catalogue
+   # may be added here; never reintroduce the author profile or poetry archive.
+   approved_stihi_articles={'https://stihi.ru/2026/12/29/496':('Обычай и справедливость','2026-12-29')}
+   self.assertCountEqual([href for href in d.hrefs if 'stihi.ru' in href], approved_stihi_articles)
+   stihi_section=s.split('id="platform-13"',1)[1].split('</section>',1)[0]
+   stihi_cards=re.findall(r'<li class="pubitem">.*?</li>',stihi_section,re.S)
+   self.assertEqual(len(stihi_cards),len(approved_stihi_articles))
+   verified={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
+   for link,(title,date) in approved_stihi_articles.items():
+    matching=[card for card in stihi_cards if Doc(card).hrefs==[link]]
+    self.assertEqual(len(matching),1,(p,link))
+    self.assertIn(title,matching[0]);self.assertIn(date,matching[0])
+    self.assertIn('<b>'+verified[p]+'</b>',matching[0])
    self.assertIn('https://dzen.ru/id/614765cb00f4102c84688306',d.hrefs)
    self.assertIn('https://pravoved.ru/lawyer/4568607/blog/',d.hrefs)
    items=re.findall(r'<li class="pubitem">[^<]*(?:.*?)</li>',s,re.S)
