@@ -16,8 +16,8 @@
   "missing_expected_locales": [],
   "russian_originals": 101,
   "pages_expected": 404,
-  "language_sets_suspected_incomplete": 53,
-  "individual_translations_suspected_incomplete": 68,
+  "language_sets_suspected_incomplete": 54,
+  "individual_translations_suspected_incomplete": 69,
   "debt": [
     {
       "original": "advokatskaya-monopoliya-predlozheniya-rustamovoy.html",
@@ -386,6 +386,16 @@
           "exists": true,
           "length_ratio": 0.291,
           "text_characters": 1538
+        }
+      }
+    },
+    {
+      "original": "raschet-pri-uvolnenii-kompensatsiya-za-zaderzhku.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.295,
+          "text_characters": 1807
         }
       }
     },
@@ -2676,14 +2686,14 @@
     },
     {
       "original": "raschet-pri-uvolnenii-kompensatsiya-za-zaderzhku.html",
-      "ru_text_characters": 5969,
+      "ru_text_characters": 6119,
       "published": "2026-12-28",
       "modified": "2026-12-28",
       "translations": {
         "en": {
           "exists": true,
           "text_characters": 5586,
-          "length_ratio_vs_ru": 0.936,
+          "length_ratio_vs_ru": 0.913,
           "suspected_incomplete": false,
           "published": "2026-12-28",
           "modified": "2026-12-28"
@@ -2691,15 +2701,15 @@
         "zh": {
           "exists": true,
           "text_characters": 1807,
-          "length_ratio_vs_ru": 0.303,
-          "suspected_incomplete": false,
+          "length_ratio_vs_ru": 0.295,
+          "suspected_incomplete": true,
           "published": "2026-12-28",
           "modified": "2026-12-28"
         },
         "ar": {
           "exists": true,
           "text_characters": 4878,
-          "length_ratio_vs_ru": 0.817,
+          "length_ratio_vs_ru": 0.797,
           "suspected_incomplete": false,
           "published": "2026-12-28",
           "modified": "2026-12-28"
