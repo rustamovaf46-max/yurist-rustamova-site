@@ -165,7 +165,7 @@ class ProfessionalSections(unittest.TestCase):
    cards=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
    matching=[card for card in cards if link in card]
    self.assertEqual(len(matching),1,(p,link))
-   self.assertEqual(matching[0],cards[1],(p,'27 December card must remain immediately second'))
+   self.assertEqual(matching[0],cards[2],(p,'27 December card must remain immediately third'))
    self.assertIn(title,matching[0]);self.assertIn('2026-12-27',matching[0]);self.assertIn(link,matching[0])
    article=(ROOT/(p+'bankrotstvo-grazhdanina-garantii-spisaniya-dolgov-2026.html')).read_text();d=Doc(article)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
@@ -181,11 +181,27 @@ class ProfessionalSections(unittest.TestCase):
    public=(ROOT/(p+SLUGS[1])).read_text();d=Doc(public)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
    section=public.split('id="platform-1"',1)[1].split('</section>',1)[0]
-   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
-   self.assertIn(title,first);self.assertIn('2026-12-29',first);self.assertIn(link,first)
-   self.assertIn('<b>'+verified[p]+'</b>',first)
+   second=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[1]
+   self.assertIn(title,second);self.assertIn('2026-12-29',second);self.assertIn(link,second)
+   self.assertIn('<b>'+verified[p]+'</b>',second)
    self.assertIn('<p>'+updated[p]+'</p>',public)
    self.assertIn('"dateModified":"2026-12-30"',public)
+ def test_pravoved_2026_12_30_publication(self):
+  link='https://pravoved.ru/lawyer/4568607/blog/administraciya-otkazala-soglasovat-granicy-uchastka-iz-za-ih-slozhnoy-formy-chto-neobhodimo-dokazat/'
+  title='Администрация отказала согласовать границы участка из-за их сложной формы: что необходимо доказать'
+  verified={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   self.assertEqual(d.hrefs.count(link),1,(p,link))
+   section=public.split('id="platform-1"',1)[1].split('</section>',1)[0]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
+   self.assertEqual(Doc(first).hrefs,[link])
+   self.assertIn(title,first)
+   self.assertIn('2026-12-30',first)
+   self.assertIn('<b>'+verified[p]+'</b>',first)
  def test_9111_2026_12_30_publication(self):
   link='https://pub.9111.ru/legal/25146822-dogovor-ipoteki-priznali-nedeystvitelnim/'
   title='Договор ипотеки признали недействительным. Почему квартира, проданная с торгов, не возвращается автоматически?'
