@@ -218,6 +218,38 @@ class ProfessionalSections(unittest.TestCase):
    self.assertIn(title,first)
    self.assertIn('2026-12-30',first)
    self.assertIn('<b>'+verified[p]+'</b>',first)
+ def test_dzen_2026_12_30_author_confirmed(self):
+  link='https://m.dzen.ru/a/azQtb8nMHBZ63v_i'
+  title='ОСАГО выплатило 400 тысяч, а ремонт стоит дороже: с кого требовать разницу?'
+  author_confirmed={'': 'Размещение подтверждено автором; открытый доступ независимо не проверен', 'en/': 'Placement confirmed by the author; public access not independently verified', 'zh/': '作者确认已发布；公开访问尚未独立核实', 'ar/': 'أكدت المؤلفة النشر؛ لم يُتحقق من الإتاحة العامة بصورة مستقلة'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   self.assertEqual(d.hrefs.count(link),1,(p,link))
+   section=public.split('id="platform-8"',1)[1].split('</section>',1)[0]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
+   self.assertEqual(Doc(first).hrefs,[link])
+   self.assertIn(title,first)
+   self.assertIn('2026-12-30',first)
+   self.assertIn('<b>'+author_confirmed[p]+'</b>',first)
+ def test_teletype_2026_12_30_publication(self):
+  link='https://teletype.in/@fatima-rustamova/HOZmHJXvZYW'
+  title='Супруги разделили имущество у нотариуса. Может ли суд уменьшить согласованную выплату вдвое?'
+  verified={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   self.assertEqual(d.hrefs.count(link),1,(p,link))
+   section=public.split('id="platform-9"',1)[1].split('</section>',1)[0]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
+   self.assertEqual(Doc(first).hrefs,[link])
+   self.assertIn(title,first)
+   self.assertIn('2026-12-30',first)
+   self.assertIn('<b>'+verified[p]+'</b>',first)
  def test_pro_bono_projects_separated(self):
   for p in PREFIXES:
    s=(ROOT/(p+SLUGS[2])).read_text();d=Doc(s)
