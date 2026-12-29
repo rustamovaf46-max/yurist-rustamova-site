@@ -266,6 +266,22 @@ class ProfessionalSections(unittest.TestCase):
    self.assertIn(title,first)
    self.assertIn('2026-12-30',first)
    self.assertIn('<b>'+verified[p]+'</b>',first)
+ def test_zakon_2026_12_30_author_confirmed(self):
+  link='https://zakon.ru/blog/2026/12/30/pozhertvovanie_v_2_mln_rublej_i_ugolovnoe_delo_pochemu_status_poterpevshego_ne_zamenyaet_dokazatelst'
+  title='Пожертвование в 2 млн рублей и уголовное дело: почему статус потерпевшего не заменяет доказательства отсутствия воли'
+  author_confirmed={'': 'Размещение подтверждено автором; открытый доступ независимо не проверен', 'en/': 'Placement confirmed by the author; public access not independently verified', 'zh/': '作者确认已发布；公开访问尚未独立核实', 'ar/': 'أكدت المؤلفة النشر؛ لم يُتحقق من الإتاحة العامة بصورة مستقلة'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   self.assertEqual(d.hrefs.count(link),1,(p,link))
+   section=public.split('id="platform-5"',1)[1].split('</section>',1)[0]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
+   self.assertEqual(Doc(first).hrefs,[link])
+   self.assertIn(title,first)
+   self.assertIn('2026-12-30',first)
+   self.assertIn('<b>'+author_confirmed[p]+'</b>',first)
  def test_pro_bono_projects_separated(self):
   for p in PREFIXES:
    s=(ROOT/(p+SLUGS[2])).read_text();d=Doc(s)
