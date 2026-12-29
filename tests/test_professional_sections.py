@@ -176,7 +176,7 @@ class ProfessionalSections(unittest.TestCase):
   link='https://pravoved.ru/lawyer/4568607/blog/sud-ne-soglasen-s-tehnicheskim-zaklyucheniem-kogda-prosit-dopolnitelnuyu-ekspertizu/'
   title='Суд не согласен с техническим заключением: когда просить дополнительную экспертизу'
   verified={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
-  updated={'':'Обновлено: 29 декабря 2026 г.','en/':'Updated: 29 December 2026','zh/':'更新：2026年12月29日','ar/':'تحديث: 29 ديسمبر 2026'}
+  updated={'':'Обновлено: 30 декабря 2026 г.','en/':'Updated: 30 December 2026','zh/':'更新：2026年12月30日','ar/':'تحديث: 30 ديسمبر 2026'}
   for p in PREFIXES:
    public=(ROOT/(p+SLUGS[1])).read_text();d=Doc(public)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
@@ -185,7 +185,23 @@ class ProfessionalSections(unittest.TestCase):
    self.assertIn(title,first);self.assertIn('2026-12-29',first);self.assertIn(link,first)
    self.assertIn('<b>'+verified[p]+'</b>',first)
    self.assertIn('<p>'+updated[p]+'</p>',public)
-   self.assertIn('"dateModified":"2026-12-29"',public)
+   self.assertIn('"dateModified":"2026-12-30"',public)
+ def test_9111_2026_12_30_publication(self):
+  link='https://pub.9111.ru/legal/25146822-dogovor-ipoteki-priznali-nedeystvitelnim/'
+  title='Договор ипотеки признали недействительным. Почему квартира, проданная с торгов, не возвращается автоматически?'
+  verified={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   self.assertEqual(d.hrefs.count(link),1,(p,link))
+   section=public.split('id="platform-7"',1)[1].split('</section>',1)[0]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
+   self.assertEqual(Doc(first).hrefs,[link])
+   self.assertIn(title,first)
+   self.assertIn('2026-12-30',first)
+   self.assertIn('<b>'+verified[p]+'</b>',first)
  def test_pro_bono_projects_separated(self):
   for p in PREFIXES:
    s=(ROOT/(p+SLUGS[2])).read_text();d=Doc(s)
