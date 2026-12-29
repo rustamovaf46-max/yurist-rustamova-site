@@ -29,3 +29,10 @@
 .owner-extra-services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-block:18px}
 .owner-strategy-note{color:inherit;text-align:center;margin:14px 0}
 @media(max-width:700px){.owner-extra-services-grid{grid-template-columns:1fr;gap:10px}}
+
+/* Localized, non-interactive topic labels for individual canonical pages. */
+.site-page-topics{box-sizing:border-box;display:block;grid-column:1/-1;flex:0 0 100%;width:min(calc(100% - 2rem),1080px);max-width:100%;min-width:0;margin:1.5rem auto;padding:12px 16px;background:#f7ecdb;color:#30251a;border:1px solid #b99a70;border-radius:4px;text-align:start;font:normal 14px/1.45 system-ui,Arial,sans-serif;overflow-wrap:anywhere}
+.site-page-topics .site-page-topics-label{margin:0 0 7px!important;font:600 14px/1.4 system-ui,Arial,sans-serif;color:inherit!important}
+.site-page-topics .site-page-topics-list{display:flex;flex-wrap:wrap;gap:6px;list-style:none!important;padding:0!important;margin:0!important;min-width:0}
+.site-page-topics .site-page-topics-list li{box-sizing:border-box;max-width:100%;min-width:0;list-style:none!important;padding:4px 9px;margin:0!important;border:1px solid #c0a376;background:#fff9ef;color:#513819;border-radius:4px;font:normal 13px/1.35 system-ui,Arial,sans-serif;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:480px){.site-page-topics{width:min(calc(100% - 1rem),1080px);padding:10px;margin-block:1rem}}
