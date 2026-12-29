@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Vehicle registration evidence and ownership documents">
+<defs>
+ <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#201b18"/><stop offset="1" stop-color="#513d2d"/></linearGradient>
+ <linearGradient id="paper" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff4db"/><stop offset="1" stop-color="#e7d2ad"/></linearGradient>
+ <linearGradient id="auto" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c8975f"/><stop offset="1" stop-color="#6b492e"/></linearGradient>
+</defs>
+<rect width="1200" height="630" rx="22" fill="url(#bg)"/>
+<circle cx="690" cy="285" r="260" fill="#c28c52" opacity=".08"/>
+<circle cx="250" cy="410" r="280" fill="#edd3a1" opacity=".035"/>
+<g transform="translate(105 100)">
+ <rect width="340" height="395" rx="16" fill="#17120f" opacity=".38" transform="translate(16 19)"/>
+ <rect width="340" height="395" rx="16" fill="url(#paper)"/>
+ <rect x="25" y="28" width="290" height="65" rx="6" fill="#927253"/>
+ <path d="M48 119h244M48 145h215M48 171h244" stroke="#a28c70" stroke-width="13" stroke-linecap="round"/>
+ <rect x="48" y="210" width="244" height="106" fill="#d4be9c" rx="8"/>
+ <path d="M72 235h196M72 264h160M72 293h170" stroke="#907351" stroke-width="8" stroke-linecap="round"/>
+ <circle cx="264" cy="350" r="28" fill="none" stroke="#9b6740" stroke-width="5"/>
+ <path d="m250 350 8 8 19-22" fill="none" stroke="#9b6740" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(450 162)">
+ <ellipse cx="285" cy="356" rx="276" ry="30" fill="#130e0b" opacity=".42"/>
+ <path d="M32 224q20-52 73-59l60-18 69-78q17-17 39-17h101q31 1 52 23l56 72 42 14q29 9 35 44l12 66q4 24-20 26H35q-23 0-24-22l2-34q0-10 19-17z" fill="url(#auto)" stroke="#e9c08e" stroke-width="4"/>
+ <path d="m180 143 65-68 90 1v67zm173-67 38 1 56 66h-94z" fill="#877b70" stroke="#e1cdac" stroke-width="4"/>
+ <path d="M26 254h38m443 0h44" stroke="#f9e6bb" stroke-width="15" stroke-linecap="round"/>
+ <path d="M177 172h252M221 215h39m133 0h37" stroke="#eed2a0" stroke-width="6" stroke-linecap="round"/>
+ <circle cx="127" cy="294" r="52" fill="#201b18" stroke="#a18868" stroke-width="5"/>
+ <circle cx="127" cy="294" r="23" fill="#d8ba91"/>
+ <circle cx="457" cy="294" r="52" fill="#201b18" stroke="#a18868" stroke-width="5"/>
+ <circle cx="457" cy="294" r="23" fill="#d8ba91"/>
+</g>
+<g transform="translate(795 53)" stroke="#f2d7a8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <path d="M148 28v187m-62 0h124m-62-157h-99m99 0h99"/>
+ <circle cx="148" cy="28" r="10" fill="#d9b880"/>
+ <path d="m48 58-40 99h80zm199 0-40 99h80z" stroke-width="4"/>
+ <path d="M8 157q40 43 80 0m119 0q40 43 80 0" fill="#a97746" stroke="#e0c292" stroke-width="4"/>
+ <circle cx="148" cy="57" r="8" fill="#ebc88e"/>
+</g>
+</svg>
