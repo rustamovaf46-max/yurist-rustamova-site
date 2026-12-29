@@ -3033,33 +3033,33 @@
     },
     {
       "original": "sud-otpravil-reshenie-na-staryy-adres-apellyatsiya.html",
-      "ru_text_characters": 2378,
+      "ru_text_characters": 5748,
       "published": "2026-12-20",
-      "modified": "2026-12-20",
+      "modified": "2026-12-29",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 2085,
-          "length_ratio_vs_ru": 0.877,
+          "text_characters": 6028,
+          "length_ratio_vs_ru": 1.049,
           "suspected_incomplete": false,
           "published": "2026-12-20",
-          "modified": "2026-12-20"
+          "modified": "2026-12-29"
         },
         "zh": {
           "exists": true,
-          "text_characters": 748,
-          "length_ratio_vs_ru": 0.315,
+          "text_characters": 1971,
+          "length_ratio_vs_ru": 0.343,
           "suspected_incomplete": false,
           "published": "2026-12-20",
-          "modified": "2026-12-27"
+          "modified": "2026-12-29"
         },
         "ar": {
           "exists": true,
-          "text_characters": 1671,
-          "length_ratio_vs_ru": 0.703,
+          "text_characters": 4993,
+          "length_ratio_vs_ru": 0.869,
           "suspected_incomplete": false,
           "published": "2026-12-20",
-          "modified": "2026-12-20"
+          "modified": "2026-12-29"
         }
       }
     },
