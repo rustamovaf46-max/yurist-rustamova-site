@@ -7,17 +7,17 @@
   },
   "all_family_counts_by_category": {
     "court": 98,
-    "editorial": 101,
+    "editorial": 102,
     "other": 19,
     "service": 9,
     "technical": 2
   },
-  "multilingual_families": 121,
+  "multilingual_families": 122,
   "missing_expected_locales": [],
-  "russian_originals": 101,
-  "pages_expected": 404,
+  "russian_originals": 102,
+  "pages_expected": 408,
   "language_sets_suspected_incomplete": 54,
-  "individual_translations_suspected_incomplete": 69,
+  "individual_translations_suspected_incomplete": 68,
   "debt": [
     {
       "original": "advokatskaya-monopoliya-predlozheniya-rustamovoy.html",
@@ -579,13 +579,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.2,
-          "text_characters": 3286
-        },
-        "ar": {
-          "exists": true,
-          "length_ratio": 0.518,
-          "text_characters": 8524
+          "length_ratio": 0.215,
+          "text_characters": 4030
         }
       }
     },
@@ -953,6 +948,38 @@
           "suspected_incomplete": false,
           "published": "2026-12-20",
           "modified": "2026-12-20"
+        }
+      }
+    },
+    {
+      "original": "dolgi-nasledodatelya-avtomobil-v-nasledstve.html",
+      "ru_text_characters": 8620,
+      "published": "2026-12-29",
+      "modified": "2026-12-29",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 8168,
+          "length_ratio_vs_ru": 0.948,
+          "suspected_incomplete": false,
+          "published": "2026-12-29",
+          "modified": "2026-12-29"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 2642,
+          "length_ratio_vs_ru": 0.306,
+          "suspected_incomplete": false,
+          "published": "2026-12-29",
+          "modified": "2026-12-29"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 6605,
+          "length_ratio_vs_ru": 0.766,
+          "suspected_incomplete": false,
+          "published": "2026-12-29",
+          "modified": "2026-12-29"
         }
       }
     },
@@ -3582,31 +3609,31 @@
     },
     {
       "original": "vzyskanie-sudebnyh-rashodov-na-predstavitelya.html",
-      "ru_text_characters": 16458,
+      "ru_text_characters": 18766,
       "published": "2026-10-17",
       "modified": "2026-12-29",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 10731,
-          "length_ratio_vs_ru": 0.652,
+          "text_characters": 13085,
+          "length_ratio_vs_ru": 0.697,
           "suspected_incomplete": false,
           "published": "2026-11-28",
           "modified": "2026-12-29"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3286,
-          "length_ratio_vs_ru": 0.2,
+          "text_characters": 4030,
+          "length_ratio_vs_ru": 0.215,
           "suspected_incomplete": true,
           "published": "2026-11-28",
           "modified": "2026-12-29"
         },
         "ar": {
           "exists": true,
-          "text_characters": 8524,
-          "length_ratio_vs_ru": 0.518,
-          "suspected_incomplete": true,
+          "text_characters": 10500,
+          "length_ratio_vs_ru": 0.56,
+          "suspected_incomplete": false,
           "published": "2026-11-28",
           "modified": "2026-12-29"
         }
