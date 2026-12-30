@@ -559,8 +559,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.233,
-          "text_characters": 4551
+          "length_ratio": 0.23,
+          "text_characters": 4343
         }
       }
     },
@@ -3599,33 +3599,33 @@
     },
     {
       "original": "vzyskanie-dolga-po-dogovoru-postavki.html",
-      "ru_text_characters": 19545,
+      "ru_text_characters": 18911,
       "published": "2026-10-29",
-      "modified": "2026-12-27",
+      "modified": "2026-12-30",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 15025,
-          "length_ratio_vs_ru": 0.769,
+          "text_characters": 14613,
+          "length_ratio_vs_ru": 0.773,
           "suspected_incomplete": false,
           "published": "2026-11-29",
-          "modified": "2026-12-27"
+          "modified": "2026-12-30"
         },
         "zh": {
           "exists": true,
-          "text_characters": 4551,
-          "length_ratio_vs_ru": 0.233,
+          "text_characters": 4343,
+          "length_ratio_vs_ru": 0.23,
           "suspected_incomplete": true,
           "published": "2026-11-29",
-          "modified": "2026-12-27"
+          "modified": "2026-12-30"
         },
         "ar": {
           "exists": true,
-          "text_characters": 11840,
-          "length_ratio_vs_ru": 0.606,
+          "text_characters": 11483,
+          "length_ratio_vs_ru": 0.607,
           "suspected_incomplete": false,
           "published": "2026-11-29",
-          "modified": "2026-12-27"
+          "modified": "2026-12-30"
         }
       }
     },
