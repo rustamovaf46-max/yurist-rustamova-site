@@ -7,25 +7,25 @@
   },
   "all_family_counts_by_category": {
     "court": 98,
-    "editorial": 102,
+    "editorial": 103,
     "other": 19,
     "service": 9,
     "technical": 2
   },
-  "multilingual_families": 122,
+  "multilingual_families": 123,
   "missing_expected_locales": [],
-  "russian_originals": 102,
-  "pages_expected": 408,
-  "language_sets_suspected_incomplete": 54,
-  "individual_translations_suspected_incomplete": 68,
+  "russian_originals": 103,
+  "pages_expected": 412,
+  "language_sets_suspected_incomplete": 53,
+  "individual_translations_suspected_incomplete": 67,
   "debt": [
     {
       "original": "advokatskaya-monopoliya-predlozheniya-rustamovoy.html",
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.265,
-          "text_characters": 2126
+          "length_ratio": 0.267,
+          "text_characters": 2168
         }
       }
     },
@@ -34,8 +34,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.238,
-          "text_characters": 2646
+          "length_ratio": 0.242,
+          "text_characters": 2681
         }
       }
     },
@@ -45,7 +45,7 @@
         "zh": {
           "exists": true,
           "length_ratio": 0.297,
-          "text_characters": 3437
+          "text_characters": 3471
         }
       }
     },
@@ -54,8 +54,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.285,
-          "text_characters": 3012
+          "length_ratio": 0.284,
+          "text_characters": 3045
         }
       }
     },
@@ -65,17 +65,7 @@
         "zh": {
           "exists": true,
           "length_ratio": 0.245,
-          "text_characters": 2675
-        }
-      }
-    },
-    {
-      "original": "fakticheskoe-prinyatie-nasledstva-cherez-sud.html",
-      "suspect_languages": {
-        "zh": {
-          "exists": true,
-          "length_ratio": 0.299,
-          "text_characters": 6633
+          "text_characters": 2713
         }
       }
     },
@@ -244,8 +234,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.236,
-          "text_characters": 3331
+          "length_ratio": 0.239,
+          "text_characters": 3367
         }
       }
     },
@@ -254,18 +244,18 @@
       "suspect_languages": {
         "en": {
           "exists": true,
-          "length_ratio": 0.471,
-          "text_characters": 12684
+          "length_ratio": 0.475,
+          "text_characters": 12795
         },
         "zh": {
           "exists": true,
-          "length_ratio": 0.157,
-          "text_characters": 4237
+          "length_ratio": 0.159,
+          "text_characters": 4268
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.388,
-          "text_characters": 10452
+          "length_ratio": 0.392,
+          "text_characters": 10540
         }
       }
     },
@@ -274,8 +264,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.282,
-          "text_characters": 5834
+          "length_ratio": 0.283,
+          "text_characters": 5865
         }
       }
     },
@@ -284,8 +274,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.256,
-          "text_characters": 5215
+          "length_ratio": 0.258,
+          "text_characters": 5250
         }
       }
     },
@@ -335,7 +325,7 @@
         "zh": {
           "exists": true,
           "length_ratio": 0.29,
-          "text_characters": 2756
+          "text_characters": 2786
         }
       }
     },
@@ -354,8 +344,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.231,
-          "text_characters": 3718
+          "length_ratio": 0.233,
+          "text_characters": 3751
         }
       }
     },
@@ -364,8 +354,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.278,
-          "text_characters": 3914
+          "length_ratio": 0.28,
+          "text_characters": 3947
         }
       }
     },
@@ -374,8 +364,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.29,
-          "text_characters": 2896
+          "length_ratio": 0.291,
+          "text_characters": 2944
         }
       }
     },
@@ -394,8 +384,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.295,
-          "text_characters": 1807
+          "length_ratio": 0.296,
+          "text_characters": 1841
         }
       }
     },
@@ -404,13 +394,13 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.18,
-          "text_characters": 2830
+          "length_ratio": 0.182,
+          "text_characters": 2863
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.489,
-          "text_characters": 7709
+          "length_ratio": 0.495,
+          "text_characters": 7792
         }
       }
     },
@@ -460,7 +450,7 @@
         "zh": {
           "exists": true,
           "length_ratio": 0.271,
-          "text_characters": 2807
+          "text_characters": 2840
         }
       }
     },
@@ -624,8 +614,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.209,
-          "text_characters": 2743
+          "length_ratio": 0.21,
+          "text_characters": 2777
         }
       }
     }
@@ -633,30 +623,30 @@
   "page_details": [
     {
       "original": "advokatskaya-monopoliya-predlozheniya-rustamovoy.html",
-      "ru_text_characters": 8008,
+      "ru_text_characters": 8120,
       "published": "2026-12-05",
       "modified": "2026-12-27",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 6611,
-          "length_ratio_vs_ru": 0.826,
+          "text_characters": 6728,
+          "length_ratio_vs_ru": 0.829,
           "suspected_incomplete": false,
           "published": "2026-12-05",
           "modified": "2026-12-27"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2126,
-          "length_ratio_vs_ru": 0.265,
+          "text_characters": 2168,
+          "length_ratio_vs_ru": 0.267,
           "suspected_incomplete": true,
           "published": "2026-12-05",
           "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
-          "text_characters": 5047,
-          "length_ratio_vs_ru": 0.63,
+          "text_characters": 5140,
+          "length_ratio_vs_ru": 0.633,
           "suspected_incomplete": false,
           "published": "2026-12-05",
           "modified": "2026-12-27"
@@ -703,24 +693,24 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 8819,
-          "length_ratio_vs_ru": 0.795,
+          "text_characters": 8926,
+          "length_ratio_vs_ru": 0.804,
           "suspected_incomplete": false,
           "published": "2026-10-16",
           "modified": "2026-12-23"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2646,
-          "length_ratio_vs_ru": 0.238,
+          "text_characters": 2681,
+          "length_ratio_vs_ru": 0.242,
           "suspected_incomplete": true,
           "published": "2026-10-16",
           "modified": "2026-12-23"
         },
         "ar": {
           "exists": true,
-          "text_characters": 6854,
-          "length_ratio_vs_ru": 0.618,
+          "text_characters": 6936,
+          "length_ratio_vs_ru": 0.625,
           "suspected_incomplete": false,
           "published": "2026-10-16",
           "modified": "2026-12-23"
@@ -857,21 +847,21 @@
     },
     {
       "original": "beregovaya-polosa-uchastok-dobrosovestnyy-pokupatel-vs-2026.html",
-      "ru_text_characters": 11575,
+      "ru_text_characters": 11691,
       "published": "2026-11-22",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 12691,
-          "length_ratio_vs_ru": 1.096,
+          "text_characters": 12807,
+          "length_ratio_vs_ru": 1.095,
           "suspected_incomplete": false,
           "published": "2026-11-22",
           "modified": "2026-12-05"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3437,
+          "text_characters": 3471,
           "length_ratio_vs_ru": 0.297,
           "suspected_incomplete": true,
           "published": "2026-11-22",
@@ -879,7 +869,7 @@
         },
         "ar": {
           "exists": true,
-          "text_characters": 9801,
+          "text_characters": 9897,
           "length_ratio_vs_ru": 0.847,
           "suspected_incomplete": false,
           "published": "2026-11-22",
@@ -889,30 +879,30 @@
     },
     {
       "original": "diplom-pro-bono-300-pravovaya-opora-2026.html",
-      "ru_text_characters": 1960,
+      "ru_text_characters": 2062,
       "published": "2026-11-30",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 1541,
-          "length_ratio_vs_ru": 0.786,
+          "text_characters": 1640,
+          "length_ratio_vs_ru": 0.795,
           "suspected_incomplete": false,
           "published": "2026-11-30",
           "modified": "2026-12-05"
         },
         "zh": {
           "exists": true,
-          "text_characters": 596,
-          "length_ratio_vs_ru": 0.304,
+          "text_characters": 639,
+          "length_ratio_vs_ru": 0.31,
           "suspected_incomplete": false,
           "published": "2026-11-30",
           "modified": "2026-12-05"
         },
         "ar": {
           "exists": true,
-          "text_characters": 1314,
-          "length_ratio_vs_ru": 0.67,
+          "text_characters": 1404,
+          "length_ratio_vs_ru": 0.681,
           "suspected_incomplete": false,
           "published": "2026-11-30",
           "modified": "2026-12-05"
@@ -953,30 +943,30 @@
     },
     {
       "original": "dolgi-nasledodatelya-avtomobil-v-nasledstve.html",
-      "ru_text_characters": 8620,
+      "ru_text_characters": 8718,
       "published": "2026-12-29",
       "modified": "2026-12-29",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 8168,
-          "length_ratio_vs_ru": 0.948,
+          "text_characters": 8272,
+          "length_ratio_vs_ru": 0.949,
           "suspected_incomplete": false,
           "published": "2026-12-29",
           "modified": "2026-12-29"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2642,
-          "length_ratio_vs_ru": 0.306,
+          "text_characters": 2681,
+          "length_ratio_vs_ru": 0.308,
           "suspected_incomplete": false,
           "published": "2026-12-29",
           "modified": "2026-12-29"
         },
         "ar": {
           "exists": true,
-          "text_characters": 6605,
-          "length_ratio_vs_ru": 0.766,
+          "text_characters": 6716,
+          "length_ratio_vs_ru": 0.77,
           "suspected_incomplete": false,
           "published": "2026-12-29",
           "modified": "2026-12-29"
@@ -1081,30 +1071,30 @@
     },
     {
       "original": "elektronnye-dokazatelstva-perepiska-v-sude-2026.html",
-      "ru_text_characters": 10582,
+      "ru_text_characters": 10716,
       "published": "2026-11-23",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 9733,
-          "length_ratio_vs_ru": 0.92,
+          "text_characters": 9848,
+          "length_ratio_vs_ru": 0.919,
           "suspected_incomplete": false,
           "published": "2026-11-23",
           "modified": "2026-12-05"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3012,
-          "length_ratio_vs_ru": 0.285,
+          "text_characters": 3045,
+          "length_ratio_vs_ru": 0.284,
           "suspected_incomplete": true,
           "published": "2026-11-23",
           "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
-          "text_characters": 8810,
-          "length_ratio_vs_ru": 0.833,
+          "text_characters": 8888,
+          "length_ratio_vs_ru": 0.829,
           "suspected_incomplete": false,
           "published": "2026-11-23",
           "modified": "2026-12-26"
@@ -1113,21 +1103,21 @@
     },
     {
       "original": "esv-seme-pogibshego-sotrudnika-mvd-sud-2026.html",
-      "ru_text_characters": 10916,
+      "ru_text_characters": 11052,
       "published": "2026-11-22",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 10945,
-          "length_ratio_vs_ru": 1.003,
+          "text_characters": 11062,
+          "length_ratio_vs_ru": 1.001,
           "suspected_incomplete": false,
           "published": "2026-11-22",
           "modified": "2026-12-05"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2675,
+          "text_characters": 2713,
           "length_ratio_vs_ru": 0.245,
           "suspected_incomplete": true,
           "published": "2026-11-22",
@@ -1135,8 +1125,8 @@
         },
         "ar": {
           "exists": true,
-          "text_characters": 10848,
-          "length_ratio_vs_ru": 0.994,
+          "text_characters": 10948,
+          "length_ratio_vs_ru": 0.991,
           "suspected_incomplete": false,
           "published": "2026-11-22",
           "modified": "2026-12-26"
@@ -1151,17 +1141,17 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 18939,
-          "length_ratio_vs_ru": 0.853,
+          "text_characters": 19059,
+          "length_ratio_vs_ru": 0.859,
           "suspected_incomplete": false,
           "published": "2026-10-27",
           "modified": "2026-12-20"
         },
         "zh": {
           "exists": true,
-          "text_characters": 6633,
-          "length_ratio_vs_ru": 0.299,
-          "suspected_incomplete": true,
+          "text_characters": 6666,
+          "length_ratio_vs_ru": 0.3,
+          "suspected_incomplete": false,
           "published": "2026-10-27",
           "modified": "2026-12-27"
         },
@@ -1625,13 +1615,13 @@
     },
     {
       "original": "ks-ozelenenie-kompensatsiya-68-p-2026.html",
-      "ru_text_characters": 2154,
+      "ru_text_characters": 2269,
       "published": "2026-12-05",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 2428,
+          "text_characters": 2557,
           "length_ratio_vs_ru": 1.127,
           "suspected_incomplete": false,
           "published": "2026-12-05",
@@ -1639,16 +1629,16 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 832,
-          "length_ratio_vs_ru": 0.386,
+          "text_characters": 864,
+          "length_ratio_vs_ru": 0.381,
           "suspected_incomplete": false,
           "published": "2026-12-05",
           "modified": "2026-12-05"
         },
         "ar": {
           "exists": true,
-          "text_characters": 2079,
-          "length_ratio_vs_ru": 0.965,
+          "text_characters": 2175,
+          "length_ratio_vs_ru": 0.959,
           "suspected_incomplete": false,
           "published": "2026-12-05",
           "modified": "2026-12-05"
@@ -1657,13 +1647,13 @@
     },
     {
       "original": "ks-predel-soderzhaniya-pod-strazhey-69-p-2026.html",
-      "ru_text_characters": 2727,
+      "ru_text_characters": 2843,
       "published": "2026-12-08",
       "modified": "2026-12-08",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 2837,
+          "text_characters": 2957,
           "length_ratio_vs_ru": 1.04,
           "suspected_incomplete": false,
           "published": "2026-12-08",
@@ -1671,16 +1661,16 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 994,
-          "length_ratio_vs_ru": 0.365,
+          "text_characters": 1033,
+          "length_ratio_vs_ru": 0.363,
           "suspected_incomplete": false,
           "published": "2026-12-08",
           "modified": "2026-12-08"
         },
         "ar": {
           "exists": true,
-          "text_characters": 2520,
-          "length_ratio_vs_ru": 0.924,
+          "text_characters": 2614,
+          "length_ratio_vs_ru": 0.919,
           "suspected_incomplete": false,
           "published": "2026-12-08",
           "modified": "2026-12-08"
@@ -1721,30 +1711,30 @@
     },
     {
       "original": "machta-svyazi-308-es26-14335.html",
-      "ru_text_characters": 2656,
+      "ru_text_characters": 2792,
       "published": "2026-12-12",
       "modified": "2026-12-12",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 2902,
-          "length_ratio_vs_ru": 1.093,
+          "text_characters": 3020,
+          "length_ratio_vs_ru": 1.082,
           "suspected_incomplete": false,
           "published": "2026-12-12",
           "modified": "2026-12-12"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1042,
-          "length_ratio_vs_ru": 0.392,
+          "text_characters": 1073,
+          "length_ratio_vs_ru": 0.384,
           "suspected_incomplete": false,
           "published": "2026-12-12",
           "modified": "2026-12-12"
         },
         "ar": {
           "exists": true,
-          "text_characters": 2613,
-          "length_ratio_vs_ru": 0.984,
+          "text_characters": 2695,
+          "length_ratio_vs_ru": 0.965,
           "suspected_incomplete": false,
           "published": "2026-12-12",
           "modified": "2026-12-12"
@@ -1951,24 +1941,24 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 17958,
-          "length_ratio_vs_ru": 0.981,
+          "text_characters": 18062,
+          "length_ratio_vs_ru": 0.986,
           "suspected_incomplete": false,
           "published": "2026-10-24",
           "modified": "2026-12-27"
         },
         "zh": {
           "exists": true,
-          "text_characters": 5675,
-          "length_ratio_vs_ru": 0.31,
+          "text_characters": 5710,
+          "length_ratio_vs_ru": 0.312,
           "suspected_incomplete": false,
           "published": "2026-10-24",
           "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
-          "text_characters": 14434,
-          "length_ratio_vs_ru": 0.788,
+          "text_characters": 14520,
+          "length_ratio_vs_ru": 0.793,
           "suspected_incomplete": false,
           "published": "2026-10-24",
           "modified": "2026-12-27"
@@ -2015,24 +2005,24 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 12221,
-          "length_ratio_vs_ru": 0.867,
+          "text_characters": 12332,
+          "length_ratio_vs_ru": 0.875,
           "suspected_incomplete": false,
           "published": "2026-10-14",
           "modified": "2026-12-05"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3331,
-          "length_ratio_vs_ru": 0.236,
+          "text_characters": 3367,
+          "length_ratio_vs_ru": 0.239,
           "suspected_incomplete": true,
           "published": "2026-10-14",
           "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
-          "text_characters": 8934,
-          "length_ratio_vs_ru": 0.634,
+          "text_characters": 9012,
+          "length_ratio_vs_ru": 0.64,
           "suspected_incomplete": false,
           "published": "2026-10-14",
           "modified": "2026-12-05"
@@ -2079,24 +2069,24 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 12684,
-          "length_ratio_vs_ru": 0.471,
+          "text_characters": 12795,
+          "length_ratio_vs_ru": 0.475,
           "suspected_incomplete": true,
           "published": "2026-11-10",
           "modified": "2026-12-27"
         },
         "zh": {
           "exists": true,
-          "text_characters": 4237,
-          "length_ratio_vs_ru": 0.157,
+          "text_characters": 4268,
+          "length_ratio_vs_ru": 0.159,
           "suspected_incomplete": true,
           "published": "2026-11-10",
           "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
-          "text_characters": 10452,
-          "length_ratio_vs_ru": 0.388,
+          "text_characters": 10540,
+          "length_ratio_vs_ru": 0.392,
           "suspected_incomplete": true,
           "published": "2026-11-10",
           "modified": "2026-12-27"
@@ -2111,16 +2101,16 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 19589,
-          "length_ratio_vs_ru": 0.947,
+          "text_characters": 19688,
+          "length_ratio_vs_ru": 0.951,
           "suspected_incomplete": false,
           "published": "2026-10-21",
           "modified": "2026-12-20"
         },
         "zh": {
           "exists": true,
-          "text_characters": 5834,
-          "length_ratio_vs_ru": 0.282,
+          "text_characters": 5865,
+          "length_ratio_vs_ru": 0.283,
           "suspected_incomplete": true,
           "published": "2026-10-21",
           "modified": "2026-12-27"
@@ -2207,24 +2197,24 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 13989,
-          "length_ratio_vs_ru": 0.687,
+          "text_characters": 14094,
+          "length_ratio_vs_ru": 0.693,
           "suspected_incomplete": false,
           "published": "2026-10-26",
           "modified": "2026-12-13"
         },
         "zh": {
           "exists": true,
-          "text_characters": 5215,
-          "length_ratio_vs_ru": 0.256,
+          "text_characters": 5250,
+          "length_ratio_vs_ru": 0.258,
           "suspected_incomplete": true,
           "published": "2026-10-26",
           "modified": "2026-12-13"
         },
         "ar": {
           "exists": true,
-          "text_characters": 11888,
-          "length_ratio_vs_ru": 0.584,
+          "text_characters": 11984,
+          "length_ratio_vs_ru": 0.589,
           "suspected_incomplete": false,
           "published": "2026-10-26",
           "modified": "2026-12-13"
@@ -2425,21 +2415,21 @@
     },
     {
       "original": "pereplata-zarplaty-schetnaya-oshibka-vs-2026.html",
-      "ru_text_characters": 9499,
+      "ru_text_characters": 9609,
       "published": "2026-11-22",
       "modified": "2026-12-15",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 9075,
-          "length_ratio_vs_ru": 0.955,
+          "text_characters": 9189,
+          "length_ratio_vs_ru": 0.956,
           "suspected_incomplete": false,
           "published": "2026-11-22",
           "modified": "2026-12-15"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2756,
+          "text_characters": 2786,
           "length_ratio_vs_ru": 0.29,
           "suspected_incomplete": true,
           "published": "2026-11-22",
@@ -2447,11 +2437,43 @@
         },
         "ar": {
           "exists": true,
-          "text_characters": 8686,
-          "length_ratio_vs_ru": 0.914,
+          "text_characters": 8769,
+          "length_ratio_vs_ru": 0.913,
           "suspected_incomplete": false,
           "published": "2026-11-22",
           "modified": "2026-12-26"
+        }
+      }
+    },
+    {
+      "original": "pereraschet-arendnoy-platy-za-federalnyy-zemelnyy-uchastok.html",
+      "ru_text_characters": 10525,
+      "published": "2026-12-30",
+      "modified": "2026-12-30",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 11240,
+          "length_ratio_vs_ru": 1.068,
+          "suspected_incomplete": false,
+          "published": "2026-12-30",
+          "modified": "2026-12-30"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 3423,
+          "length_ratio_vs_ru": 0.325,
+          "suspected_incomplete": false,
+          "published": "2026-12-30",
+          "modified": "2026-12-30"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 9563,
+          "length_ratio_vs_ru": 0.909,
+          "suspected_incomplete": false,
+          "published": "2026-12-30",
+          "modified": "2026-12-30"
         }
       }
     },
@@ -2527,24 +2549,24 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 12257,
-          "length_ratio_vs_ru": 0.763,
+          "text_characters": 12354,
+          "length_ratio_vs_ru": 0.769,
           "suspected_incomplete": false,
           "published": "2026-11-01",
           "modified": "2026-12-05"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3718,
-          "length_ratio_vs_ru": 0.231,
+          "text_characters": 3751,
+          "length_ratio_vs_ru": 0.233,
           "suspected_incomplete": true,
           "published": "2026-11-01",
           "modified": "2026-12-05"
         },
         "ar": {
           "exists": true,
-          "text_characters": 9930,
-          "length_ratio_vs_ru": 0.618,
+          "text_characters": 10022,
+          "length_ratio_vs_ru": 0.624,
           "suspected_incomplete": false,
           "published": "2026-11-01",
           "modified": "2026-12-05"
@@ -2559,24 +2581,24 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 13053,
-          "length_ratio_vs_ru": 0.927,
+          "text_characters": 13147,
+          "length_ratio_vs_ru": 0.933,
           "suspected_incomplete": false,
           "published": "2026-10-11",
           "modified": "2026-12-04"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3914,
-          "length_ratio_vs_ru": 0.278,
+          "text_characters": 3947,
+          "length_ratio_vs_ru": 0.28,
           "suspected_incomplete": true,
           "published": "2026-10-11",
           "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
-          "text_characters": 10377,
-          "length_ratio_vs_ru": 0.737,
+          "text_characters": 10463,
+          "length_ratio_vs_ru": 0.743,
           "suspected_incomplete": false,
           "published": "2026-10-11",
           "modified": "2026-12-04"
@@ -2585,30 +2607,30 @@
     },
     {
       "original": "povtornaya-ekspertiza-stoimosti-zemelnogo-uchastka-vs-2026.html",
-      "ru_text_characters": 9975,
+      "ru_text_characters": 10110,
       "published": "2026-11-25",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 9245,
-          "length_ratio_vs_ru": 0.927,
+          "text_characters": 9357,
+          "length_ratio_vs_ru": 0.926,
           "suspected_incomplete": false,
           "published": "2026-11-25",
           "modified": "2026-12-05"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2896,
-          "length_ratio_vs_ru": 0.29,
+          "text_characters": 2944,
+          "length_ratio_vs_ru": 0.291,
           "suspected_incomplete": true,
           "published": "2026-11-25",
           "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
-          "text_characters": 8143,
-          "length_ratio_vs_ru": 0.816,
+          "text_characters": 8233,
+          "length_ratio_vs_ru": 0.814,
           "suspected_incomplete": false,
           "published": "2026-11-25",
           "modified": "2026-12-26"
@@ -2713,30 +2735,30 @@
     },
     {
       "original": "raschet-pri-uvolnenii-kompensatsiya-za-zaderzhku.html",
-      "ru_text_characters": 6119,
+      "ru_text_characters": 6212,
       "published": "2026-12-28",
       "modified": "2026-12-28",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 5586,
-          "length_ratio_vs_ru": 0.913,
+          "text_characters": 5679,
+          "length_ratio_vs_ru": 0.914,
           "suspected_incomplete": false,
           "published": "2026-12-28",
           "modified": "2026-12-28"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1807,
-          "length_ratio_vs_ru": 0.295,
+          "text_characters": 1841,
+          "length_ratio_vs_ru": 0.296,
           "suspected_incomplete": true,
           "published": "2026-12-28",
           "modified": "2026-12-28"
         },
         "ar": {
           "exists": true,
-          "text_characters": 4878,
-          "length_ratio_vs_ru": 0.797,
+          "text_characters": 4972,
+          "length_ratio_vs_ru": 0.8,
           "suspected_incomplete": false,
           "published": "2026-12-28",
           "modified": "2026-12-28"
@@ -2745,33 +2767,33 @@
     },
     {
       "original": "rassrochka-ispolneniya-resheniya-suda-gpk.html",
-      "ru_text_characters": 3851,
+      "ru_text_characters": 5662,
       "published": "2026-12-20",
-      "modified": "2026-12-20",
+      "modified": "2026-12-30",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 3920,
-          "length_ratio_vs_ru": 1.018,
+          "text_characters": 5752,
+          "length_ratio_vs_ru": 1.016,
           "suspected_incomplete": false,
           "published": "2026-12-20",
-          "modified": "2026-12-20"
+          "modified": "2026-12-30"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1243,
-          "length_ratio_vs_ru": 0.323,
+          "text_characters": 1782,
+          "length_ratio_vs_ru": 0.315,
           "suspected_incomplete": false,
           "published": "2026-12-20",
-          "modified": "2026-12-20"
+          "modified": "2026-12-30"
         },
         "ar": {
           "exists": true,
-          "text_characters": 3103,
-          "length_ratio_vs_ru": 0.806,
+          "text_characters": 4451,
+          "length_ratio_vs_ru": 0.786,
           "suspected_incomplete": false,
           "published": "2026-12-20",
-          "modified": "2026-12-20"
+          "modified": "2026-12-30"
         }
       }
     },
@@ -2783,24 +2805,24 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 9637,
-          "length_ratio_vs_ru": 0.612,
+          "text_characters": 9748,
+          "length_ratio_vs_ru": 0.619,
           "suspected_incomplete": false,
           "published": "2026-10-18",
           "modified": "2026-12-20"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2830,
-          "length_ratio_vs_ru": 0.18,
+          "text_characters": 2863,
+          "length_ratio_vs_ru": 0.182,
           "suspected_incomplete": true,
           "published": "2026-10-18",
           "modified": "2026-12-20"
         },
         "ar": {
           "exists": true,
-          "text_characters": 7709,
-          "length_ratio_vs_ru": 0.489,
+          "text_characters": 7792,
+          "length_ratio_vs_ru": 0.495,
           "suspected_incomplete": true,
           "published": "2026-10-18",
           "modified": "2026-12-27"
@@ -3001,13 +3023,13 @@
     },
     {
       "original": "snos-zdaniya-pravo-na-zemlyu-verhovnyy-sud-2026.html",
-      "ru_text_characters": 10346,
+      "ru_text_characters": 10466,
       "published": "2026-11-22",
       "modified": "2026-11-28",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 8903,
+          "text_characters": 9015,
           "length_ratio_vs_ru": 0.861,
           "suspected_incomplete": false,
           "published": "2026-11-22",
@@ -3015,7 +3037,7 @@
         },
         "zh": {
           "exists": true,
-          "text_characters": 2807,
+          "text_characters": 2840,
           "length_ratio_vs_ru": 0.271,
           "suspected_incomplete": true,
           "published": "2026-11-22",
@@ -3023,7 +3045,7 @@
         },
         "ar": {
           "exists": true,
-          "text_characters": 7008,
+          "text_characters": 7086,
           "length_ratio_vs_ru": 0.677,
           "suspected_incomplete": false,
           "published": "2026-11-22",
@@ -3263,16 +3285,16 @@
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 17012,
-          "length_ratio_vs_ru": 1.016,
+          "text_characters": 17118,
+          "length_ratio_vs_ru": 1.022,
           "suspected_incomplete": false,
           "published": "2026-10-13",
           "modified": "2026-12-28"
         },
         "zh": {
           "exists": true,
-          "text_characters": 5463,
-          "length_ratio_vs_ru": 0.326,
+          "text_characters": 5496,
+          "length_ratio_vs_ru": 0.328,
           "suspected_incomplete": false,
           "published": "2026-10-13",
           "modified": "2026-12-28"
@@ -3289,30 +3311,30 @@
     },
     {
       "original": "vozvrat-avansa-proektnye-raboty.html",
-      "ru_text_characters": 4981,
+      "ru_text_characters": 5109,
       "published": "2026-12-13",
       "modified": "2026-12-13",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 5117,
-          "length_ratio_vs_ru": 1.027,
+          "text_characters": 5229,
+          "length_ratio_vs_ru": 1.023,
           "suspected_incomplete": false,
           "published": "2026-12-13",
           "modified": "2026-12-13"
         },
         "zh": {
           "exists": true,
-          "text_characters": 1604,
-          "length_ratio_vs_ru": 0.322,
+          "text_characters": 1639,
+          "length_ratio_vs_ru": 0.321,
           "suspected_incomplete": false,
           "published": "2026-12-13",
           "modified": "2026-12-13"
         },
         "ar": {
           "exists": true,
-          "text_characters": 4103,
-          "length_ratio_vs_ru": 0.824,
+          "text_characters": 4200,
+          "length_ratio_vs_ru": 0.822,
           "suspected_incomplete": false,
           "published": "2026-12-13",
           "modified": "2026-12-13"
@@ -3353,30 +3375,30 @@
     },
     {
       "original": "vs-mezhtarifnaya-raznitsa-149-pek26.html",
-      "ru_text_characters": 2194,
+      "ru_text_characters": 2317,
       "published": "2026-12-05",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 2448,
-          "length_ratio_vs_ru": 1.116,
+          "text_characters": 2551,
+          "length_ratio_vs_ru": 1.101,
           "suspected_incomplete": false,
           "published": "2026-12-05",
           "modified": "2026-12-05"
         },
         "zh": {
           "exists": true,
-          "text_characters": 879,
-          "length_ratio_vs_ru": 0.401,
+          "text_characters": 912,
+          "length_ratio_vs_ru": 0.394,
           "suspected_incomplete": false,
           "published": "2026-12-05",
           "modified": "2026-12-05"
         },
         "ar": {
           "exists": true,
-          "text_characters": 2140,
-          "length_ratio_vs_ru": 0.975,
+          "text_characters": 2218,
+          "length_ratio_vs_ru": 0.957,
           "suspected_incomplete": false,
           "published": "2026-12-05",
           "modified": "2026-12-05"
@@ -3481,30 +3503,30 @@
     },
     {
       "original": "vykup-polya-bez-torgov-308-es26-8265.html",
-      "ru_text_characters": 2344,
+      "ru_text_characters": 2451,
       "published": "2026-12-07",
       "modified": "2026-12-07",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 2482,
-          "length_ratio_vs_ru": 1.059,
+          "text_characters": 2608,
+          "length_ratio_vs_ru": 1.064,
           "suspected_incomplete": false,
           "published": "2026-12-07",
           "modified": "2026-12-07"
         },
         "zh": {
           "exists": true,
-          "text_characters": 903,
-          "length_ratio_vs_ru": 0.385,
+          "text_characters": 938,
+          "length_ratio_vs_ru": 0.383,
           "suspected_incomplete": false,
           "published": "2026-12-07",
           "modified": "2026-12-07"
         },
         "ar": {
           "exists": true,
-          "text_characters": 2276,
-          "length_ratio_vs_ru": 0.971,
+          "text_characters": 2357,
+          "length_ratio_vs_ru": 0.962,
           "suspected_incomplete": false,
           "published": "2026-12-07",
           "modified": "2026-12-07"
@@ -3801,30 +3823,30 @@
     },
     {
       "original": "zaochnoe-reshenie-ne-polucheno-vosstanovlenie-sroka-vs-2026.html",
-      "ru_text_characters": 12495,
+      "ru_text_characters": 12628,
       "published": "2026-11-24",
       "modified": "2026-12-20",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 13043,
-          "length_ratio_vs_ru": 1.044,
+          "text_characters": 13153,
+          "length_ratio_vs_ru": 1.042,
           "suspected_incomplete": false,
           "published": "2026-11-24",
           "modified": "2026-12-20"
         },
         "zh": {
           "exists": true,
-          "text_characters": 4107,
-          "length_ratio_vs_ru": 0.329,
+          "text_characters": 4141,
+          "length_ratio_vs_ru": 0.328,
           "suspected_incomplete": false,
           "published": "2026-11-24",
           "modified": "2026-12-20"
         },
         "ar": {
           "exists": true,
-          "text_characters": 11361,
-          "length_ratio_vs_ru": 0.909,
+          "text_characters": 11441,
+          "length_ratio_vs_ru": 0.906,
           "suspected_incomplete": false,
           "published": "2026-11-24",
           "modified": "2026-12-26"
@@ -3833,30 +3855,30 @@
     },
     {
       "original": "zevs-avtonomnyy-ii-upravlyayushchiy-biznesom.html",
-      "ru_text_characters": 13100,
+      "ru_text_characters": 13194,
       "published": "2026-11-13",
       "modified": "2026-12-05",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 8741,
-          "length_ratio_vs_ru": 0.667,
+          "text_characters": 8835,
+          "length_ratio_vs_ru": 0.67,
           "suspected_incomplete": false,
           "published": "2026-11-13",
           "modified": "2026-12-05"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2743,
-          "length_ratio_vs_ru": 0.209,
+          "text_characters": 2777,
+          "length_ratio_vs_ru": 0.21,
           "suspected_incomplete": true,
           "published": "2026-11-13",
           "modified": "2026-12-27"
         },
         "ar": {
           "exists": true,
-          "text_characters": 7170,
-          "length_ratio_vs_ru": 0.547,
+          "text_characters": 7235,
+          "length_ratio_vs_ru": 0.548,
           "suspected_incomplete": false,
           "published": "2026-11-13",
           "modified": "2026-12-05"
