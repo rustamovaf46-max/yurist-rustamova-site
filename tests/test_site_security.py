@@ -105,7 +105,11 @@ class SiteSecurityTests(unittest.TestCase):
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}igor-krasnov-plenum-obratnaya-svyaz-regiony-2026.html"], "2026-12-25")
         for path in ("", "en/", "zh/", "ar/"):
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}izmenenie-plana-restrukturizatsii-dolgov-grazhdanina-vs-2026.html"], "2026-12-26")
-            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}praktika-vs-i-ks.html"], "2026-12-29")
+            # 30.12.2026: добавлена карточка Президиума ВС РФ № 14-ПВ26.
+            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}praktika-vs-i-ks.html"], "2026-12-30")
+            rubric = (ROOT / f"{path}praktika-vs-i-ks.html").read_text("utf-8")
+            self.assertEqual(rubric.count('id="presidium-14-pv26"'), 1)
+            self.assertIn('"dateModified":"2026-12-30"', rubric)
         for path in ("", "en/", "zh/", "ar/"):
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}publichnyy-servitut-plata-za-inzhenernye-sooruzheniya-vs.html"], "2026-12-27")
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}raschet-pri-uvolnenii-kompensatsiya-za-zaderzhku.html"], "2026-12-28")
