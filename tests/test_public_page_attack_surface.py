@@ -11,6 +11,7 @@ from xml.etree import ElementTree
 import unittest
 
 from scripts.editorial_max import reviewed_editorial_max
+from scripts.editorial_telegram import approved_note, reviewed_editorial_telegram, CATALOGUES, LINK, URL
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "xn--80aafwvmkbibjcl2m.xn--p1ai"
@@ -24,9 +25,10 @@ INTAKE_PILOT_PAGES = {
 
 
 class PublicSurface(HTMLParser):
-    def __init__(self, path=None):
+    def __init__(self, path=None, source=""):
         super().__init__(convert_charrefs=True)
         self.path = path
+        self.source = source
         self.alerts = []
         self.links = []
 
@@ -41,7 +43,8 @@ class PublicSurface(HTMLParser):
             host = (parsed.hostname or "").lower()
             blocked = ("t.me", "telegram.me", "telegram.org", "wa.me", "whatsapp.com")
             if parsed.scheme in {"tg", "whatsapp"} or any(host == h or host.endswith("." + h) for h in blocked):
-                self.alerts.append("disabled messenger URL")
+                if not reviewed_editorial_telegram(self.path, self.source, tag, key, attr, self.get_starttag_text(), len(attrs) == len(attr)):
+                    self.alerts.append("disabled messenger URL")
         if tag in {"a", "area"} and attr.get("href", "").strip().lower().startswith(("javascript:", "data:", "vbscript:")):
             self.alerts.append("unsafe link protocol")
         if tag in {"a", "area"} and attr.get("target", "").lower() == "_blank":
@@ -82,11 +85,39 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
             self.assertTrue(local.is_file(), "Missing page " + relpath)
             paths.append(local)
             with self.subTest(page=relpath):
-                checker = PublicSurface(relpath)
-                checker.feed(local.read_text(encoding="utf-8"))
+                source = local.read_text(encoding="utf-8")
+                checker = PublicSurface(relpath, source)
+                checker.feed(source)
                 self.assertEqual(checker.alerts, [], "Unexpected browser injection or interception path")
         self.assertEqual(len(paths), len(set(paths)), 'Duplicate sitemap page')
         self.assertGreaterEqual(len(paths), 52, 'Sitemap lost public pages')
+
+    def test_telegram_editorial_exception_is_exact(self):
+        page = "publikatsii-i-nauchnye-raboty.html"
+        heading, label = CATALOGUES[page]
+        approved = f'<section id="professional"><h2>{heading}</h2><p class="note">{label}: {LINK}.</p></section>'
+        checker = PublicSurface(page, approved)
+        checker.feed(approved)
+        self.assertEqual(checker.alerts, [])
+        self.assertIsNone(approved_note(page, "<!--" + approved + "-->"))
+        for path, source in [
+            ("index.html", approved),
+            (page, LINK),
+            (page, approved + LINK),
+            (page, approved + LINK.replace('https://t.me/', 'https://t&#46;me/')),
+            (page, '<!--' + approved + '-->' + LINK.replace('https://t.me/', 'https://t&#46;me/')),
+            (page, approved.replace('href="' + URL + '"', 'href="' + URL + '" href="' + URL + '"')),
+            (page, approved.replace('href="' + URL + '"', 'href="https://evil.example/" href="' + URL + '"')),
+            (page, approved.replace('target="_blank"', 'target="_self"')),
+            (page, approved.replace(URL, URL + '?start=whatever')),
+            (page, approved.replace(URL, 'https://t.me/+private')),
+            (page, approved.replace(URL, 'https://wa.me/79999999999')),
+            (page, approved.replace(f'<a href="{URL}"', f'<a data-href="{URL}"')),
+        ]:
+            with self.subTest(path=path, source=source):
+                checker = PublicSurface(path, source)
+                checker.feed(source)
+                self.assertIn("disabled messenger URL", checker.alerts)
 
     def test_local_intake_script_allowlist_is_exact(self):
         for path in INTAKE_PILOT_PAGES:
