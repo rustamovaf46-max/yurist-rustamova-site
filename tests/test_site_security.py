@@ -117,6 +117,10 @@ class SiteSecurityTests(unittest.TestCase):
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}dolgi-nasledodatelya-avtomobil-v-nasledstve.html"], "2026-12-29")
         for path in ("", "en/", "zh/", "ar/"):
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}pereraschet-arendnoy-platy-za-federalnyy-zemelnyy-uchastok.html"], "2026-12-30")
+            article = (ROOT / f"{path}pereraschet-arendnoy-platy-za-federalnyy-zemelnyy-uchastok.html").read_text("utf-8")
+            keywords = re.search(r'<meta name="keywords" content="([^"]+)"', article).group(1).split(", ")
+            social_tags = re.findall(r'<meta property="article:tag" content="([^"]+)"', article)
+            self.assertEqual(social_tags, keywords, "New article must not inherit unrelated social metadata")
         self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/privacy-policy.html"], "2026-11-24")
 
 if __name__ == "__main__":
