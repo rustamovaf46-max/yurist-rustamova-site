@@ -133,8 +133,11 @@ def main():
         for url in doc.findall(".//{*}url"):
             loc = url.findtext("{*}loc", "")
             sitemap.append(loc)
-            if url.find("{*}lastmod") is None:
+            lastmods = url.findall("{*}lastmod")
+            if not lastmods:
                 missing_dates += 1
+            elif len(lastmods) > 1:
+                errors.append("Duplicate sitemap lastmod: " + loc)
     except (ElementTree.ParseError, OSError) as e:
         print("Sitemap unreadable:", e, file=sys.stderr)
         return 1
