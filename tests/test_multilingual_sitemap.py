@@ -13,6 +13,13 @@ LANGUAGES = {"en", "zh", "ar"}
 
 
 class MultilingualSitemapTest(unittest.TestCase):
+    def test_sitemap_has_at_most_one_lastmod_per_url(self):
+        """An update must replace the date, rather than prepend a duplicate."""
+        root = ElementTree.parse(ROOT / "sitemap.xml").getroot()
+        duplicates = [node.findtext("{*}loc") for node in root.findall("{*}url")
+                      if len(node.findall("{*}lastmod")) > 1]
+        self.assertEqual(duplicates, [], "Duplicate <lastmod> in sitemap URL entries")
+
     def test_sitemap_multilingual_files_exist_and_are_publishable(self):
         tree = ElementTree.parse(ROOT / "sitemap.xml")
         declared = set()
