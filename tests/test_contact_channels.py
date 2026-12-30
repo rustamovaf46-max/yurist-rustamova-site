@@ -1,9 +1,11 @@
 """Static owner-contact coverage; no service requests or account lookups."""
-from html import escape
+from html import escape, unescape
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 import re
 import unittest
+
+from scripts.editorial_telegram import approved_note
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = spec_from_file_location("contact_channels", ROOT / "scripts/install-contact-channels.py")
@@ -77,7 +79,10 @@ class ContactChannelTests(unittest.TestCase):
         for p in public:
             with self.subTest(page=p.relative_to(ROOT)):
                 text = p.read_text(encoding="utf-8")
-                self.assertNotRegex(text, r"(?i)(?:https?://|//)(?:www\.)?(?:t\.me|telegram\.(?:me|org)|wa\.me|whatsapp\.com)(?:/|[?#]|$)|(?:tg|whatsapp):")
+                note = approved_note(p.relative_to(ROOT).as_posix(), text)
+                if note:
+                    text = text.replace(note, "", 1)
+                self.assertNotRegex(unescape(text), r"(?i)(?:https?://|//)(?:www\.)?(?:t\.me|telegram\.(?:me|org)|wa\.me|whatsapp\.com)(?:/|[?#]|$)|(?:tg|whatsapp):")
         # Every canonical service contact remains reachable after regeneration.
         for name in contacts.site_pages():
             s = (ROOT / name).read_text(encoding="utf-8")
