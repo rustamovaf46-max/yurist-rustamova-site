@@ -6,6 +6,7 @@ import re
 import unittest
 
 from scripts.editorial_telegram import approved_note
+from scripts.editorial_whatsapp import approved_whatsapp_note
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = spec_from_file_location("contact_channels", ROOT / "scripts/install-contact-channels.py")
@@ -80,9 +81,12 @@ class ContactChannelTests(unittest.TestCase):
             with self.subTest(page=p.relative_to(ROOT)):
                 text = p.read_text(encoding="utf-8")
                 note = approved_note(p.relative_to(ROOT).as_posix(), text)
+                wa_note = approved_whatsapp_note(p.relative_to(ROOT).as_posix(), text)
                 if note:
                     text = text.replace(note, "", 1)
-                self.assertNotRegex(unescape(text), r"(?i)(?:https?://|//)(?:www\.)?(?:t\.me|telegram\.(?:me|org)|wa\.me|whatsapp\.com)(?:/|[?#]|$)|(?:tg|whatsapp):")
+                if wa_note:
+                    text = text.replace(wa_note, "", 1)
+                self.assertNotRegex(unescape(text), r"(?i)(?:https?://|//)(?:www\.)?(?:t\.me|telegram\.(?:me|org)|wa\.me|(?:[a-z0-9-]+\.)*whatsapp\.com)(?:/|[?#]|$)|(?:tg|whatsapp):")
         # Every canonical service contact remains reachable after regeneration.
         for name in contacts.site_pages():
             s = (ROOT / name).read_text(encoding="utf-8")

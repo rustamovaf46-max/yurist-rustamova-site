@@ -12,6 +12,7 @@ import unittest
 
 from scripts.editorial_max import reviewed_editorial_max
 from scripts.editorial_telegram import approved_note, reviewed_editorial_telegram, CATALOGUES, LINK, URL
+from scripts.editorial_whatsapp import approved_whatsapp_note, reviewed_editorial_whatsapp, note_for, URL as WA_URL
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "xn--80aafwvmkbibjcl2m.xn--p1ai"
@@ -43,7 +44,8 @@ class PublicSurface(HTMLParser):
             host = (parsed.hostname or "").lower()
             blocked = ("t.me", "telegram.me", "telegram.org", "wa.me", "whatsapp.com")
             if parsed.scheme in {"tg", "whatsapp"} or any(host == h or host.endswith("." + h) for h in blocked):
-                if not reviewed_editorial_telegram(self.path, self.source, tag, key, attr, self.get_starttag_text(), len(attrs) == len(attr)):
+                if not (reviewed_editorial_telegram(self.path, self.source, tag, key, attr, self.get_starttag_text(), len(attrs) == len(attr))
+                        or reviewed_editorial_whatsapp(self.path, self.source, tag, key, attr, self.get_starttag_text(), len(attrs) == len(attr))):
                     self.alerts.append("disabled messenger URL")
         if tag in {"a", "area"} and attr.get("href", "").strip().lower().startswith(("javascript:", "data:", "vbscript:")):
             self.alerts.append("unsafe link protocol")
@@ -118,6 +120,35 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
                 checker = PublicSurface(path, source)
                 checker.feed(source)
                 self.assertIn("disabled messenger URL", checker.alerts)
+
+    def test_whatsapp_editorial_exception_is_exact(self):
+        for page, (heading, label) in CATALOGUES.items():
+            prior = f'<p class="note">{label}: {LINK}.</p>'
+            note = note_for(page)
+            approved = f'<section id="professional"><h2>{heading}</h2>{prior}{note}</section>'
+            self.assertEqual(approved_whatsapp_note(page, approved), note)
+            checker = PublicSurface(page, approved); checker.feed(approved)
+            self.assertEqual(checker.alerts, [])
+            self.assertIsNone(approved_whatsapp_note(page, '<!--' + approved + '-->'))
+            for path, source in [
+                ('index.html', approved),
+                (page, note),
+                (page, approved + note),
+                (page, approved + note.replace('chat.whatsapp.com', 'chat&#46;whatsapp.com')),
+                (page, approved.replace(WA_URL, WA_URL + '?x=1')),
+                (page, approved.replace(WA_URL, 'https://chat.whatsapp.com/privateGroup')),
+                (page, approved.replace(WA_URL, 'https://wa.me/79999999999')),
+                (page, approved.replace(WA_URL, 'https://www.chat.whatsapp.com/privateGroup')),
+                (page, approved.replace(note, note.replace('target="_blank"', 'target="_self"'))),
+                (page, approved.replace(note, note.replace('rel="noopener noreferrer"', 'rel="noopener"'))),
+                (page, approved.replace(note, note.replace('href="'+WA_URL+'"', 'href="'+WA_URL+'" href="'+WA_URL+'"'))),
+                (page, approved.replace(note, note.replace('href="'+WA_URL+'"', 'data-href="'+WA_URL+'"'))),
+                (page, approved.replace(prior+note, prior+'</section>'+note)),
+            ]:
+                with self.subTest(page=page,path=path,source=source):
+                    self.assertIsNone(approved_whatsapp_note(path, source))
+                    checker = PublicSurface(path, source); checker.feed(source)
+                    self.assertIn('disabled messenger URL', checker.alerts)
 
     def test_local_intake_script_allowlist_is_exact(self):
         for path in INTAKE_PILOT_PAGES:
