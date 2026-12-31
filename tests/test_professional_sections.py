@@ -470,4 +470,28 @@ class ProfessionalSections(unittest.TestCase):
    self.assertTrue({'public-results','delivered','future','recognition'}<=d.ids)
    self.assertIn('https://starikam.org/',d.hrefs)
    self.assertIn('/'+p+SLUGS[0]+'#upcoming',d.hrefs)
+ def test_literary_platforms_2026_12_31_publications(self):
+  publications=[
+   ('platform-13','https://stihi.ru/2026/12/31/8934','Реестровая ошибка в границах участка почему нельзя'),
+   ('platform-14','https://proza.ru/2026/12/31/2301','Годовая премия после увольнения'),
+  ]
+  confirmed={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  for _,link,_ in publications:
+   self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   for platform,link,title in publications:
+    section=public.split('id="'+platform+'"',1)[1].split('</section>',1)[0]
+    items=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
+    self.assertGreaterEqual(len(items),3)
+    self.assertEqual(d.hrefs.count(link),1,(p,link))
+    self.assertEqual(Doc(items[0]).hrefs,[link])
+    self.assertIn(title,items[0])
+    self.assertIn('2026-12-31',items[0])
+    self.assertIn('<b>'+confirmed[p]+'</b>',items[0])
+    self.assertIn('2026-12-30',items[1])
+    self.assertIn('2026-12-29',items[2])
+
 if __name__=='__main__':unittest.main()
