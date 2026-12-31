@@ -14,7 +14,7 @@ from scripts.editorial_max import (reviewed_editorial_max, owner_max_count, appr
     CATALOGUE_LABELS as MAX_CATALOGUE_LABELS, CATALOGUE_CHANNEL, CATALOGUE_POST, CATALOGUE_POST_TITLE)
 from scripts.editorial_telegram import (approved_note, reviewed_editorial_telegram, CATALOGUES, LINK, URL,
                                         approved_post, POST_URL, POST_OPEN_TAG, POST_TITLE, POST_LABELS)
-from scripts.editorial_whatsapp import approved_whatsapp_note, reviewed_editorial_whatsapp, note_for, URL as WA_URL
+from scripts.editorial_whatsapp import approved_whatsapp_note, reviewed_editorial_whatsapp, note_for, card_for, URL as WA_URL
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "xn--80aafwvmkbibjcl2m.xn--p1ai"
@@ -131,7 +131,7 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
                     '<ul class="publist"><li class="pubitem">'
                     f'<h4 lang="ru" dir="ltr">{POST_TITLE}</h4>'
                     f'<p>{post_link}</p></li></ul></section>')
-            approved = f'<section id="professional"><h2>{heading}</h2>{prior}{note_for(page)}{card}</section>'
+            approved = f'<section id="professional"><h2>{heading}</h2>{prior}{card_for(page)}{card}</section>'
             self.assertTrue(approved_post(page, approved))
             checker = PublicSurface(page, approved); checker.feed(approved)
             self.assertEqual(checker.alerts, [])
@@ -169,7 +169,8 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
         for page, (heading, label) in CATALOGUES.items():
             prior = f'<p class="note">{label}: {LINK}.</p>'
             note = note_for(page)
-            approved = f'<section id="professional"><h2>{heading}</h2>{prior}{note}</section>'
+            card = card_for(page)
+            approved = f'<section id="professional"><h2>{heading}</h2>{prior}{card}</section>'
             self.assertEqual(approved_whatsapp_note(page, approved), note)
             checker = PublicSurface(page, approved); checker.feed(approved)
             self.assertEqual(checker.alerts, [])
@@ -187,7 +188,11 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
                 (page, approved.replace(note, note.replace('rel="noopener noreferrer"', 'rel="noopener"'))),
                 (page, approved.replace(note, note.replace('href="'+WA_URL+'"', 'href="'+WA_URL+'" href="'+WA_URL+'"'))),
                 (page, approved.replace(note, note.replace('href="'+WA_URL+'"', 'data-href="'+WA_URL+'"'))),
-                (page, approved.replace(prior+note, prior+'</section>'+note)),
+                (page, approved.replace(prior+card, prior+'</section>'+card)),
+                (page, approved.replace(card, note)),  # former inline location is no longer approved
+                (page, approved.replace('id="platform-18"','id="elsewhere"')),
+                (page, approved.replace(card, card.replace('</section>','<p>unapproved change</p></section>'))),
+                (page, approved + card),
             ]:
                 with self.subTest(page=page,path=path,source=source):
                     self.assertIsNone(approved_whatsapp_note(path, source))
