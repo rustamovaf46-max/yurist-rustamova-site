@@ -167,7 +167,7 @@ class ProfessionalSections(unittest.TestCase):
    cards=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
    matching=[card for card in cards if link in card]
    self.assertEqual(len(matching),1,(p,link))
-   self.assertEqual(matching[0],cards[2],(p,'27 December card must remain immediately third'))
+   self.assertEqual(matching[0],cards[4],(p,'27 December card must remain immediately fifth after new 31 December records'))
    self.assertIn(title,matching[0]);self.assertIn('2026-12-27',matching[0]);self.assertIn(link,matching[0])
    article=(ROOT/(p+'bankrotstvo-grazhdanina-garantii-spisaniya-dolgov-2026.html')).read_text();d=Doc(article)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
@@ -182,7 +182,7 @@ class ProfessionalSections(unittest.TestCase):
    public=(ROOT/(p+SLUGS[1])).read_text();d=Doc(public)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
    section=public.split('id="platform-1"',1)[1].split('</section>',1)[0]
-   second=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[1]
+   second=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[3]
    self.assertIn(title,second);self.assertIn('2026-12-29',second);self.assertIn(link,second)
    self.assertIn('<b>'+verified[p]+'</b>',second)
  def test_telegram_2026_12_31_publication(self):
@@ -215,11 +215,32 @@ class ProfessionalSections(unittest.TestCase):
    d=Doc(public)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
    section=public.split('id="platform-1"',1)[1].split('</section>',1)[0]
-   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[2]
    self.assertEqual(Doc(first).hrefs,[link])
    self.assertIn(title,first)
    self.assertIn('2026-12-30',first)
    self.assertIn('<b>'+verified[p]+'</b>',first)
+ def test_pravoved_2026_12_31_archive_confirmed(self):
+  publications=[
+   ('https://pravoved.ru/lawyer/4568607/blog/kassaciya-izmenila-doli-byvshih-suprugov-v-zemelnom-uchastke-kogda-sud-vyhodit-za-predely-svoih-polnomochiy/','Кассация изменила доли бывших супругов в земельном участке: когда суд выходит за пределы своих полномочий?'),
+   ('https://pravoved.ru/lawyer/4568607/blog/sluzhebnoe-zhile-posle-uvolneniya-iz-rosgvardii-pochemu-vazhno-proverit-zhilischnye-garantii/','Служебное жильё после увольнения из Росгвардии: почему важно проверить жилищные гарантии'),
+  ]
+  confirmed={'':'Публикация подтверждена в публичном архиве; гостевой доступ не перепроверен','en/':'Publication confirmed in the public archive; guest access not rechecked','zh/':'公开档案中已确认发布；访客访问尚未复核','ar/':'تم تأكيد النشر في الأرشيف العام؛ لم تُراجع إتاحة الزوار'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  for link,_ in publications:
+   self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   section=public.split('id="platform-1"',1)[1].split('</section>',1)[0]
+   items=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
+   self.assertGreaterEqual(len(items),5)
+   for item,(link,title) in zip(items[:2],publications):
+    self.assertEqual(d.hrefs.count(link),1,(p,link))
+    self.assertEqual(Doc(item).hrefs,[link])
+    self.assertIn(title,item)
+    self.assertIn('2026-12-31',item)
+    self.assertIn('<b>'+confirmed[p]+'</b>',item)
  def test_9111_2026_12_30_publication(self):
   link='https://pub.9111.ru/legal/25146822-dogovor-ipoteki-priznali-nedeystvitelnim/'
   title='Договор ипотеки признали недействительным. Почему квартира, проданная с торгов, не возвращается автоматически?'
