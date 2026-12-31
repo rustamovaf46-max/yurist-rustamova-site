@@ -7,17 +7,17 @@
   },
   "all_family_counts_by_category": {
     "court": 98,
-    "editorial": 103,
+    "editorial": 104,
     "other": 19,
     "service": 9,
     "technical": 2
   },
-  "multilingual_families": 123,
+  "multilingual_families": 124,
   "missing_expected_locales": [],
-  "russian_originals": 103,
-  "pages_expected": 412,
-  "language_sets_suspected_incomplete": 53,
-  "individual_translations_suspected_incomplete": 67,
+  "russian_originals": 104,
+  "pages_expected": 416,
+  "language_sets_suspected_incomplete": 54,
+  "individual_translations_suspected_incomplete": 68,
   "debt": [
     {
       "original": "advokatskaya-monopoliya-predlozheniya-rustamovoy.html",
@@ -66,6 +66,16 @@
           "exists": true,
           "length_ratio": 0.245,
           "text_characters": 2713
+        }
+      }
+    },
+    {
+      "original": "garazhnaya-amnistiya-krasnye-linii-vs-2026.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.279,
+          "text_characters": 2110
         }
       }
     },
@@ -354,8 +364,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.28,
-          "text_characters": 3947
+          "length_ratio": 0.284,
+          "text_characters": 4368
         }
       }
     },
@@ -1162,6 +1172,38 @@
           "suspected_incomplete": false,
           "published": "2026-10-27",
           "modified": "2026-12-20"
+        }
+      }
+    },
+    {
+      "original": "garazhnaya-amnistiya-krasnye-linii-vs-2026.html",
+      "ru_text_characters": 7562,
+      "published": "2026-12-31",
+      "modified": "2026-12-31",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 7235,
+          "length_ratio_vs_ru": 0.957,
+          "suspected_incomplete": false,
+          "published": "2026-12-31",
+          "modified": "2026-12-31"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 2110,
+          "length_ratio_vs_ru": 0.279,
+          "suspected_incomplete": true,
+          "published": "2026-12-31",
+          "modified": "2026-12-31"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 5833,
+          "length_ratio_vs_ru": 0.771,
+          "suspected_incomplete": false,
+          "published": "2026-12-31",
+          "modified": "2026-12-31"
         }
       }
     },
@@ -2575,33 +2617,33 @@
     },
     {
       "original": "poryadok-polzovaniya-kvartiroy.html",
-      "ru_text_characters": 14085,
+      "ru_text_characters": 15400,
       "published": "2026-10-11",
-      "modified": "2026-12-04",
+      "modified": "2026-12-31",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 13147,
-          "length_ratio_vs_ru": 0.933,
+          "text_characters": 14602,
+          "length_ratio_vs_ru": 0.948,
           "suspected_incomplete": false,
           "published": "2026-10-11",
-          "modified": "2026-12-04"
+          "modified": "2026-12-31"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3947,
-          "length_ratio_vs_ru": 0.28,
+          "text_characters": 4368,
+          "length_ratio_vs_ru": 0.284,
           "suspected_incomplete": true,
           "published": "2026-10-11",
-          "modified": "2026-12-27"
+          "modified": "2026-12-31"
         },
         "ar": {
           "exists": true,
-          "text_characters": 10463,
-          "length_ratio_vs_ru": 0.743,
+          "text_characters": 11667,
+          "length_ratio_vs_ru": 0.758,
           "suspected_incomplete": false,
           "published": "2026-10-11",
-          "modified": "2026-12-04"
+          "modified": "2026-12-31"
         }
       }
     },
