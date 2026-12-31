@@ -73,6 +73,10 @@ class _EditorialPost(HTMLParser):
             else:
                 self.sections.append("professional" if raw == '<section id="professional">' and len(attrs) == len(attr) else None)
         if tag == "li":
+            self.title_verified = False
+            self.in_title = False
+            self.title_parts = []
+            self.in_paragraph = False
             self.items.append(raw == '<li class="pubitem">' and len(attrs) == len(attr))
         if tag == "p":
             self.in_paragraph = raw == "<p>"
@@ -95,10 +99,17 @@ class _EditorialPost(HTMLParser):
             self.in_title = False
         if tag == "p":
             self.in_paragraph = False
-        if tag == "li" and self.items:
-            self.items.pop()
-        if tag == "section" and self.sections:
-            self.sections.pop()
+        if tag == "li":
+            if self.items:
+                self.items.pop()
+            self.title_verified = False
+            self.in_title = False
+            self.title_parts = []
+            self.in_paragraph = False
+        if tag == "section":
+            if self.sections:
+                self.sections.pop()
+            self.in_paragraph = False
 
 
 class _EditorialAnchor(HTMLParser):
