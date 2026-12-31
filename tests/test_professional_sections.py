@@ -178,7 +178,6 @@ class ProfessionalSections(unittest.TestCase):
   link='https://pravoved.ru/lawyer/4568607/blog/sud-ne-soglasen-s-tehnicheskim-zaklyucheniem-kogda-prosit-dopolnitelnuyu-ekspertizu/'
   title='Суд не согласен с техническим заключением: когда просить дополнительную экспертизу'
   verified={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
-  updated={'':'Обновлено: 30 декабря 2026 г.','en/':'Updated: 30 December 2026','zh/':'更新：2026年12月30日','ar/':'تحديث: 30 ديسمبر 2026'}
   for p in PREFIXES:
    public=(ROOT/(p+SLUGS[1])).read_text();d=Doc(public)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
@@ -186,8 +185,25 @@ class ProfessionalSections(unittest.TestCase):
    second=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[1]
    self.assertIn(title,second);self.assertIn('2026-12-29',second);self.assertIn(link,second)
    self.assertIn('<b>'+verified[p]+'</b>',second)
+ def test_telegram_2026_12_31_publication(self):
+  link='https://t.me/fatima_rustamova_pravo/6'
+  title='Гаражная амнистия: красные линии не всегда означают отказ'
+  verified={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
+  updated={'':'Обновлено: 31 декабря 2026 г.','en/':'Updated: 31 December 2026','zh/':'更新：2026年12月31日','ar/':'تحديث: 31 ديسمبر 2026'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   self.assertEqual(d.hrefs.count(link),1,(p,link))
+   section=public.split('id="platform-16"',1)[1].split('</section>',1)[0]
+   item=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
+   self.assertEqual(len(item),1)
+   self.assertEqual(Doc(item[0]).hrefs,[link])
+   self.assertIn(title,item[0]);self.assertIn('2026-12-31',item[0])
+   self.assertIn('<b>'+verified[p]+'</b>',item[0])
    self.assertIn('<p>'+updated[p]+'</p>',public)
-   self.assertIn('"dateModified":"2026-12-30"',public)
+   self.assertIn('"dateModified":"2026-12-31"',public)
  def test_pravoved_2026_12_30_publication(self):
   link='https://pravoved.ru/lawyer/4568607/blog/administraciya-otkazala-soglasovat-granicy-uchastka-iz-za-ih-slozhnoy-formy-chto-neobhodimo-dokazat/'
   title='Администрация отказала согласовать границы участка из-за их сложной формы: что необходимо доказать'

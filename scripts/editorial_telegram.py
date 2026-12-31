@@ -1,8 +1,9 @@
-"""One owner-approved public author-channel citation, not a contact or ad link.
+"""Owner-approved public author-channel and publication citations, not contact or ad links.
 
 The 30 December 2026 instruction adds a new public channel to the publication
 catalogue only; the existing prohibition on private/contact messenger links
 and all other Telegram and WhatsApp URLs remains in force.
+31 December 2026: only the verified public publication /6 may also be cited.
 """
 
 from html import unescape
@@ -20,6 +21,95 @@ CATALOGUES = {
     "zh/publikatsii-i-nauchnye-raboty.html": ("专业平台", "Telegram 公开作者频道"),
     "ar/publikatsii-i-nauchnye-raboty.html": ("المنصات المهنية", "القناة العامة للمؤلفة على Telegram"),
 }
+
+
+# An exact, independently verified public post. No wildcard or profile/contact expansion.
+POST_URL = URL + "/6"
+POST_ATTRS = {"href": POST_URL, "rel": "noopener noreferrer"}
+POST_OPEN_TAG = f'<a href="{POST_URL}" rel="noopener noreferrer">'
+POST_TITLE = "Гаражная амнистия: красные линии не всегда означают отказ"
+POST_LABELS = {
+    "publikatsii-i-nauchnye-raboty.html": "Открыть источник",
+    "en/publikatsii-i-nauchnye-raboty.html": "Open source (Russian)",
+    "zh/publikatsii-i-nauchnye-raboty.html": "打开俄语来源",
+    "ar/publikatsii-i-nauchnye-raboty.html": "افتح المصدر (بالروسية)",
+}
+
+
+def approved_post(page, source):
+    """Permit solely the exact post anchor in a genuine professional publication card."""
+    if page not in CATALOGUES or source.count(POST_URL) != 1 or unescape(source).count(POST_URL) != 1:
+        return False
+    heading, label = CATALOGUES[page]
+    prior = f'<section id="professional"><h2>{heading}</h2><p class="note">{label}: {LINK}.</p>'
+    if source.count(prior) != 1:
+        return False
+    link = POST_OPEN_TAG + POST_LABELS[page] + "</a>"
+    if source.count(link) != 1:
+        return False
+    parser = _EditorialPost()
+    parser.feed(source)
+    return parser.matches == 1
+
+
+class _EditorialPost(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.sections = []
+        self.items = []
+        self.in_paragraph = False
+        self.in_title = False
+        self.title_parts = []
+        self.title_verified = False
+        self.matches = 0
+
+    def handle_starttag(self, tag, attrs):
+        attr = dict(attrs)
+        raw = self.get_starttag_text()
+        if tag == "section":
+            if attr.get("id") == "platform-16":
+                self.title_verified = False
+                self.sections.append("platform-16" if raw == '<section class="card platform" id="platform-16">' and len(attrs) == len(attr) else None)
+            else:
+                self.sections.append("professional" if raw == '<section id="professional">' and len(attrs) == len(attr) else None)
+        if tag == "li":
+            self.title_verified = False
+            self.in_title = False
+            self.title_parts = []
+            self.in_paragraph = False
+            self.items.append(raw == '<li class="pubitem">' and len(attrs) == len(attr))
+        if tag == "p":
+            self.in_paragraph = raw == "<p>"
+        if tag == "h4":
+            self.in_title = (self.sections == ["professional", "platform-16"]
+                             and self.items == [True] and raw == '<h4 lang="ru" dir="ltr">')
+            self.title_parts = []
+        if (tag == "a" and self.sections == ["professional", "platform-16"]
+                and self.items == [True] and self.in_paragraph and self.title_verified
+                and raw == POST_OPEN_TAG and attr == POST_ATTRS and len(attrs) == len(attr)):
+            self.matches += 1
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title_parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "h4":
+            self.title_verified = self.in_title and "".join(self.title_parts) == POST_TITLE
+            self.in_title = False
+        if tag == "p":
+            self.in_paragraph = False
+        if tag == "li":
+            if self.items:
+                self.items.pop()
+            self.title_verified = False
+            self.in_title = False
+            self.title_parts = []
+            self.in_paragraph = False
+        if tag == "section":
+            if self.sections:
+                self.sections.pop()
+            self.in_paragraph = False
 
 
 class _EditorialAnchor(HTMLParser):
@@ -50,7 +140,12 @@ class _EditorialAnchor(HTMLParser):
 
 def approved_note(page, source):
     """Return the exact neutral note only at the approved section position."""
-    if page not in CATALOGUES or source.count(URL) != 1 or unescape(source).count(URL) != 1:
+    if page not in CATALOGUES:
+        return None
+    # Subtract only a structurally reviewed exact post; all other profile-prefix
+    # appearances (including encoded copies and variants) still invalidate the note.
+    checked = source.replace(POST_URL, "", 1) if approved_post(page, source) else source
+    if checked.count(URL) != 1 or unescape(checked).count(URL) != 1:
         return None
     heading, label = CATALOGUES[page]
     section = f'<section id="professional"><h2>{heading}</h2>'
@@ -63,5 +158,10 @@ def approved_note(page, source):
 
 
 def reviewed_editorial_telegram(page, source, tag, key, attrs, raw_tag, unique_attrs):
-    return (tag == "a" and key == "href" and attrs == ATTRS and unique_attrs
-            and raw_tag == OPEN_TAG and bool(approved_note(page, source)))
+    if tag != "a" or key != "href" or not unique_attrs:
+        return False
+    if attrs == ATTRS and raw_tag == OPEN_TAG:
+        return bool(approved_note(page, source))
+    if attrs == POST_ATTRS and raw_tag == POST_OPEN_TAG:
+        return approved_post(page, source)
+    return False

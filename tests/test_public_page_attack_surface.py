@@ -11,7 +11,8 @@ from xml.etree import ElementTree
 import unittest
 
 from scripts.editorial_max import reviewed_editorial_max
-from scripts.editorial_telegram import approved_note, reviewed_editorial_telegram, CATALOGUES, LINK, URL
+from scripts.editorial_telegram import (approved_note, reviewed_editorial_telegram, CATALOGUES, LINK, URL,
+                                        approved_post, POST_URL, POST_OPEN_TAG, POST_TITLE, POST_LABELS)
 from scripts.editorial_whatsapp import approved_whatsapp_note, reviewed_editorial_whatsapp, note_for, URL as WA_URL
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -119,6 +120,48 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
             with self.subTest(path=path, source=source):
                 checker = PublicSurface(path, source)
                 checker.feed(source)
+                self.assertIn("disabled messenger URL", checker.alerts)
+
+    def test_only_exact_verified_telegram_post_in_catalogue_card(self):
+        for page, (heading, label) in CATALOGUES.items():
+            prior = f'<p class="note">{label}: {LINK}.</p>'
+            post_link = POST_OPEN_TAG + POST_LABELS[page] + '</a>'
+            card = ('<section class="card platform" id="platform-16"><h3 lang="en">Telegram</h3>'
+                    '<ul class="publist"><li class="pubitem">'
+                    f'<h4 lang="ru" dir="ltr">{POST_TITLE}</h4>'
+                    f'<p>{post_link}</p></li></ul></section>')
+            approved = f'<section id="professional"><h2>{heading}</h2>{prior}{note_for(page)}{card}</section>'
+            self.assertTrue(approved_post(page, approved))
+            checker = PublicSurface(page, approved); checker.feed(approved)
+            self.assertEqual(checker.alerts, [])
+            cases = [
+                ("index.html", approved),
+                (page, post_link),
+                (page, approved + post_link),
+                (page, approved + post_link.replace("t.me", "t&#46;me")),
+                (page, approved.replace(POST_URL, POST_URL + "?start=whatever")),
+                (page, approved.replace(POST_URL, POST_URL + "#fragment")),
+                (page, approved.replace(POST_URL, URL + "/7")),
+                (page, approved.replace(POST_URL, "https://t.me/+private")),
+                (page, approved.replace(POST_URL, "https://t&#46;me/fatima_rustamova_pravo/6")),
+                (page, approved.replace(POST_URL, "https://t.me/fatima_rustamova_pravo/&#54;")),
+                (page, approved.replace(POST_OPEN_TAG, POST_OPEN_TAG.replace("href=", "data-href="))),
+                (page, approved.replace(POST_OPEN_TAG, POST_OPEN_TAG.replace("href=", f'href="{POST_URL}" href='))),
+                (page, approved.replace('id="platform-16"', 'id="platform-15"')),
+                (page, approved.replace(POST_TITLE, "Unreviewed title")),
+                (page, approved.replace(f"<p>{post_link}</p>", f'</li><li class="pubitem"><p>{post_link}</p>')),
+                (page, approved.replace(card, '</section>' + card)),
+                (page, approved.replace(card, '<!--' + card + '-->') + post_link),
+            ]
+            for path, source in cases:
+                with self.subTest(path=path, source=source):
+                    self.assertFalse(approved_post(path, source))
+                    checker = PublicSurface(path, source); checker.feed(source)
+                    self.assertIn("disabled messenger URL", checker.alerts)
+            # Even alongside the approved publication, arbitrary messenger URLs are blocked.
+            for extra in [URL + "/7", "https://t.me/+private", "https://wa.me/79999999999"]:
+                source = approved + f'<a href="{extra}">extra</a>'
+                checker = PublicSurface(page, source); checker.feed(source)
                 self.assertIn("disabled messenger URL", checker.alerts)
 
     def test_whatsapp_editorial_exception_is_exact(self):

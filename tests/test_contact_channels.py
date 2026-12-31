@@ -5,13 +5,29 @@ from pathlib import Path
 import re
 import unittest
 
-from scripts.editorial_telegram import approved_note
+from scripts.editorial_telegram import (approved_note, approved_post, POST_OPEN_TAG,
+                                        POST_LABELS, POST_URL, POST_TITLE, CATALOGUES, LINK)
 from scripts.editorial_whatsapp import approved_whatsapp_note
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = spec_from_file_location("contact_channels", ROOT / "scripts/install-contact-channels.py")
 contacts = module_from_spec(spec)
 spec.loader.exec_module(contacts)
+
+# Preserve the independent full-source check after removing only structurally reviewed citations.
+DISABLED_MESSENGER = r"(?i)(?:https?://|//)(?:www\.)?(?:t\.me|telegram\.(?:me|org)|wa\.me|(?:[a-z0-9-]+\.)*whatsapp\.com)(?:/|[?#]|$)|(?:tg|whatsapp):"
+
+def without_reviewed_editorial_citations(page, text):
+    note = approved_note(page, text)
+    wa_note = approved_whatsapp_note(page, text)
+    post = approved_post(page, text)
+    if note:
+        text = text.replace(note, "", 1)
+    if wa_note:
+        text = text.replace(wa_note, "", 1)
+    if post:
+        text = text.replace(POST_OPEN_TAG + POST_LABELS[page] + "</a>", "", 1)
+    return unescape(text)
 
 class ContactChannelTests(unittest.TestCase):
     def test_sitemap_contact_groups_and_generator_idempotence(self):
@@ -72,6 +88,28 @@ class ContactChannelTests(unittest.TestCase):
             self.assertIn('Эл. почта', menu)
             self.assertNotRegex(menu, r"(?i)telegram|whatsapp|t\.me/|wa\.me/")
 
+    def test_exact_telegram_post_exclusion_preserves_full_source_guard(self):
+        for page, (heading, label) in CATALOGUES.items():
+            prior = f'<p class="note">{label}: {LINK}.</p>'
+            post = POST_OPEN_TAG + POST_LABELS[page] + '</a>'
+            card = ('<section class="card platform" id="platform-16"><ul class="publist">'
+                    f'<li class="pubitem"><h4 lang="ru" dir="ltr">{POST_TITLE}</h4>'
+                    f'<p>{post}</p></li></ul></section>')
+            approved = f'<section id="professional"><h2>{heading}</h2>{prior}{card}</section>'
+            self.assertNotRegex(without_reviewed_editorial_citations(page, approved), DISABLED_MESSENGER)
+            for path, source in [
+                ("index.html", approved),
+                (page, approved + post),
+                (page, approved + post.replace("t.me", "t&#46;me")),
+                (page, approved + "https://t.me/+private"),
+                (page, approved + "https://wa.me/79999999999"),
+                (page, approved.replace(POST_URL, POST_URL + "?start=unexpected")),
+                (page, approved.replace(POST_URL, "https://t.me/fatima_rustamova_pravo/7")),
+                (page, approved.replace(card, "</section>" + card)),
+            ]:
+                with self.subTest(path=path, source=source):
+                    self.assertRegex(without_reviewed_editorial_citations(path, source), DISABLED_MESSENGER)
+
     def test_all_deployed_pages_and_public_ai_index_exclude_disabled_messenger_links(self):
         public = set(ROOT.glob("*.html"))
         for language in ("en", "zh", "ar"):
@@ -80,13 +118,7 @@ class ContactChannelTests(unittest.TestCase):
         for p in public:
             with self.subTest(page=p.relative_to(ROOT)):
                 text = p.read_text(encoding="utf-8")
-                note = approved_note(p.relative_to(ROOT).as_posix(), text)
-                wa_note = approved_whatsapp_note(p.relative_to(ROOT).as_posix(), text)
-                if note:
-                    text = text.replace(note, "", 1)
-                if wa_note:
-                    text = text.replace(wa_note, "", 1)
-                self.assertNotRegex(unescape(text), r"(?i)(?:https?://|//)(?:www\.)?(?:t\.me|telegram\.(?:me|org)|wa\.me|(?:[a-z0-9-]+\.)*whatsapp\.com)(?:/|[?#]|$)|(?:tg|whatsapp):")
+                self.assertNotRegex(without_reviewed_editorial_citations(p.relative_to(ROOT).as_posix(), text), DISABLED_MESSENGER)
         # Every canonical service contact remains reachable after regeneration.
         for name in contacts.site_pages():
             s = (ROOT / name).read_text(encoding="utf-8")
