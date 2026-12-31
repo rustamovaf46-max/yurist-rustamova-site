@@ -131,7 +131,7 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
                     '<ul class="publist"><li class="pubitem">'
                     f'<h4 lang="ru" dir="ltr">{POST_TITLE}</h4>'
                     f'<p>{post_link}</p></li></ul></section>')
-            approved = f'<section id="professional"><h2>{heading}</h2>{prior}{note_for(page)}{card}</section>'
+            approved = f'<section id="professional"><h2>{heading}</h2>{prior}{card_for(page)}{card}</section>'
             self.assertTrue(approved_post(page, approved))
             checker = PublicSurface(page, approved); checker.feed(approved)
             self.assertEqual(checker.alerts, [])
