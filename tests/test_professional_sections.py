@@ -337,11 +337,32 @@ class ProfessionalSections(unittest.TestCase):
    d=Doc(public)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
    section=public.split('id="platform-5"',1)[1].split('</section>',1)[0]
-   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[2]
    self.assertEqual(Doc(first).hrefs,[link])
    self.assertIn(title,first)
    self.assertIn('2026-12-30',first)
    self.assertIn('<b>'+author_confirmed[p]+'</b>',first)
+ def test_zakon_2026_12_31_author_links(self):
+  publications=[
+   ('https://zakon.ru/blog/2026/12/31/cena_moralnogo_vreda_i_sudebnye_rashody__kogda_ostavlenie_iska_bez_dvizheniya_prevraschaetsya_v_prep','Цена морального вреда и судебные расходы: когда оставление иска без движения превращается в препятствие к правосудию'),
+   ('https://zakon.ru/blog/2026/12/31/pereveli_310_tysyach_rublej_po_prosbe_tretego_lica_pochemu_verhovnyj_sud_otkazal_vo_vzyskanii_neosno','Перевели 310 тысяч рублей по просьбе третьего лица. Почему Верховный Суд отказал во взыскании неосновательного обогащения?'),
+  ]
+  confirmed={'':'Ссылка подтверждена автором; открытый доступ независимо не проверен','en/':'Link confirmed by the author; public access not independently verified','zh/':'链接由作者确认；公开访问尚未独立核实','ar/':'أكدت المؤلفة الرابط؛ لم يُتحقق من الإتاحة العامة بصورة مستقلة'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  for link,_ in publications:
+   self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   section=public.split('id="platform-5"',1)[1].split('</section>',1)[0]
+   items=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
+   self.assertGreaterEqual(len(items),3)
+   for item,(link,title) in zip(items[:2],publications):
+    self.assertEqual(d.hrefs.count(link),1,(p,link))
+    self.assertEqual(Doc(item).hrefs,[link])
+    self.assertIn(title,item)
+    self.assertIn('2026-12-31',item)
+    self.assertIn('<b>'+confirmed[p]+'</b>',item)
  def test_ok_2026_12_30_account_confirmed(self):
   link='https://ok.ru/profile/598086986004/statuses/159036630633748'
   title='Пуховик оказался неудобным: можно ли вернуть его после примерки?'
