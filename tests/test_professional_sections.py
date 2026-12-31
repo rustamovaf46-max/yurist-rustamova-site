@@ -437,11 +437,33 @@ class ProfessionalSections(unittest.TestCase):
    d=Doc(public)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
    section=public.split('id="platform-11"',1)[1].split('</section>',1)[0]
-   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[2]
    self.assertEqual(Doc(first).hrefs,[link])
    self.assertIn(title,first)
    self.assertIn('2026-12-30',first)
    self.assertIn('<b>'+account_confirmed[p]+'</b>',first)
+ def test_ok_2026_12_31_account_confirmed(self):
+  publications=[
+   ('https://ok.ru/profile/598086986004/statuses/159040780307732','Платное лечение после ДТП: полис ОМС сам по себе не основание отказывать в возмещении расходов'),
+   ('https://ok.ru/profile/598086986004/statuses/159040779062548','Суд подтвердил принятие наследства. Почему наследнице всё равно отказали в регистрации квартиры?'),
+  ]
+  confirmed={'':'Размещение подтверждено в кабинете; открытый доступ не перепроверен','en/':'Placement confirmed in the account; public access not rechecked','zh/':'账户内已确认发布；公开访问尚未复核','ar/':'تم تأكيد النشر في الحساب؛ لم تُراجع الإتاحة العامة'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  for link,_ in publications:
+   self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   section=public.split('id="platform-11"',1)[1].split('</section>',1)[0]
+   items=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
+   self.assertGreaterEqual(len(items),3)
+   for item,(link,title) in zip(items[:2],publications):
+    self.assertEqual(d.hrefs.count(link),1,(p,link))
+    self.assertEqual(Doc(item).hrefs,[link])
+    self.assertIn(title,item)
+    self.assertIn('2026-12-31',item)
+    self.assertIn('<b>'+confirmed[p]+'</b>',item)
+
  def test_pro_bono_projects_separated(self):
   for p in PREFIXES:
    s=(ROOT/(p+SLUGS[2])).read_text();d=Doc(s)
