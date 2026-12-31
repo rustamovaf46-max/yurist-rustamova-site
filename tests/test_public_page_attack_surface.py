@@ -149,6 +149,7 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
                 (page, approved.replace(POST_OPEN_TAG, POST_OPEN_TAG.replace("href=", f'href="{POST_URL}" href='))),
                 (page, approved.replace('id="platform-16"', 'id="platform-15"')),
                 (page, approved.replace(POST_TITLE, "Unreviewed title")),
+                (page, approved.replace(f"<p>{post_link}</p>", f'</li><li class="pubitem"><p>{post_link}</p>')),
                 (page, approved.replace(card, '</section>' + card)),
                 (page, approved.replace(card, '<!--' + card + '-->') + post_link),
             ]
