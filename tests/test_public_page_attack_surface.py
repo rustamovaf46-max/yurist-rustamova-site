@@ -10,7 +10,8 @@ from urllib.parse import urlparse, unquote
 from xml.etree import ElementTree
 import unittest
 
-from scripts.editorial_max import reviewed_editorial_max
+from scripts.editorial_max import (reviewed_editorial_max, owner_max_count, approved_catalogue_section,
+    CATALOGUE_LABELS as MAX_CATALOGUE_LABELS, CATALOGUE_CHANNEL, CATALOGUE_POST, CATALOGUE_POST_TITLE)
 from scripts.editorial_telegram import (approved_note, reviewed_editorial_telegram, CATALOGUES, LINK, URL,
                                         approved_post, POST_URL, POST_OPEN_TAG, POST_TITLE, POST_LABELS)
 from scripts.editorial_whatsapp import approved_whatsapp_note, reviewed_editorial_whatsapp, note_for, URL as WA_URL
@@ -220,6 +221,36 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
                 self.assertIn(href, {phone, business_email}, "Unexpected direct contact destination")
             if urlparse(href).hostname == "max.ru":
                 self.assertEqual(href, max_link, "Unexpected MAX contact destination")
+
+    def test_exact_native_max_catalogue_links_only(self):
+        owner = "https://max.ru/u/f9LHodD0cOJXOThelfL4zEZsDHL2apF2b_WxxjVt948nXhHX6XZt-opsspM"
+        for page in MAX_CATALOGUE_LABELS:
+            source = (ROOT / page).read_text(encoding="utf-8")
+            section = approved_catalogue_section(page)
+            checker = PublicSurface(page, source)
+            checker.feed(source)
+            self.assertEqual(source.count(section), 1)
+            for url in (CATALOGUE_CHANNEL, CATALOGUE_POST):
+                self.assertEqual(checker.links.count(url), 1)
+                self.assertTrue(reviewed_editorial_max(page, source, url))
+                self.assertFalse(reviewed_editorial_max("index.html", source, url))
+                self.assertFalse(reviewed_editorial_max(page, source, url + "?x=1"))
+                self.assertFalse(reviewed_editorial_max(page, source, url.replace("max.ru", "www.max.ru")))
+                for bad_source in (
+                    source.replace(section, ""),
+                    source.replace('id="platform-17"', 'id="unreviewed-platform"', 1),
+                    source.replace('id="professional"', 'id="other"', 1),
+                    source.replace(CATALOGUE_POST_TITLE, "Unreviewed title", 1),
+                    source + f'<a href="{url}">duplicate</a>',
+                    source + f'<a href="{url.replace("max.ru", "max&#46;ru")}">escaped duplicate</a>',
+                    source.replace(f'href="{url}"', f'href="{url}?x=1"', 1),
+                ):
+                    self.assertFalse(reviewed_editorial_max(page, bad_source, url))
+            self.assertEqual(owner_max_count(page, source, checker.links, owner), 3)
+            for bad in (CATALOGUE_CHANNEL + "/private", "https://max.ru/other-channel",
+                        CATALOGUE_POST + "?x=1", "https://www.max.ru/channel_fatima_rustamova_pravo"):
+                with self.assertRaises(ValueError):
+                    owner_max_count(page, source, checker.links + [bad], owner)
 
     def test_all_public_pages_reject_unapproved_contact_destinations(self):
         phone = "tel:+79099282398"

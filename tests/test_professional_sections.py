@@ -207,6 +207,28 @@ class ProfessionalSections(unittest.TestCase):
    self.assertIn('<b>'+verified[p]+'</b>',item[0])
    self.assertIn('<p>'+updated[p]+'</p>',public)
    self.assertIn('"dateModified":"2027-01-01"',public)
+ def test_max_2027_01_01_catalogue_channel_and_publication(self):
+  channel='https://max.ru/channel_fatima_rustamova_pravo'
+  link=channel+'/AaLOAp39MV0'
+  title='Можно ли уменьшить цену муниципального контракта из-за налогового режима подрядчика?'
+  confirmed={'':'Публикация подтверждена в кабинете; гостевой доступ не перепроверен','en/':'Publication confirmed in the account; guest access not rechecked','zh/':'已在账户中确认发布；访客访问尚未复核','ar/':'تم تأكيد النشر في الحساب؛ لم تُراجع إتاحة الزوار'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  self.assertEqual(required.count(link),1)
+  self.assertNotIn(channel,required)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   self.assertEqual(d.hrefs.count(channel),1)
+   self.assertEqual(d.hrefs.count(link),1)
+   self.assertEqual(d.hrefs.count('#platform-17'),1)
+   section=public.split('id="platform-17"',1)[1].split('</section>',1)[0]
+   self.assertIn(channel,Doc(section).hrefs)
+   cards=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
+   self.assertEqual(len(cards),1)
+   self.assertEqual(Doc(cards[0]).hrefs,[link])
+   self.assertIn('<h4 lang="ru" dir="ltr">'+title+'</h4>',cards[0])
+   self.assertIn('2027-01-01',cards[0])
+   self.assertIn('<b>'+confirmed[p]+'</b>',cards[0])
  def test_pravoved_2026_12_30_publication(self):
   link='https://pravoved.ru/lawyer/4568607/blog/administraciya-otkazala-soglasovat-granicy-uchastka-iz-za-ih-slozhnoy-formy-chto-neobhodimo-dokazat/'
   title='Администрация отказала согласовать границы участка из-за их сложной формы: что необходимо доказать'
