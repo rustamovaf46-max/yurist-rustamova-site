@@ -107,12 +107,12 @@ class ProfessionalSections(unittest.TestCase):
    self.assertNotIn('#literary',d.hrefs)
    # Only individual professional or philosophical articles explicitly approved for this catalogue
    # may be added here; never reintroduce the author profile or poetry archive.
-   approved_stihi_articles={'https://stihi.ru/2026/12/29/496':('Обычай и справедливость','2026-12-29'),'https://stihi.ru/2026/12/30/768':('Независимость судьи и ответственность в отставке','2026-12-30')}
+   approved_stihi_articles={'https://stihi.ru/2026/12/29/496':('Обычай и справедливость','2026-12-29'),'https://stihi.ru/2026/12/30/768':('Независимость судьи и ответственность в отставке','2026-12-30'),'https://stihi.ru/2026/12/31/8934':('Реестровая ошибка в границах участка почему нельзя','2026-12-31')}
    self.assertCountEqual([href for href in d.hrefs if 'stihi.ru' in href], approved_stihi_articles)
    stihi_section=s.split('id="platform-13"',1)[1].split('</section>',1)[0]
    stihi_cards=re.findall(r'<li class="pubitem">.*?</li>',stihi_section,re.S)
    self.assertEqual(len(stihi_cards),len(approved_stihi_articles))
-   self.assertEqual(Doc(stihi_cards[0]).hrefs,['https://stihi.ru/2026/12/30/768'],(p,"newest Stihi.ru article must appear first"))
+   self.assertEqual(Doc(stihi_cards[0]).hrefs,['https://stihi.ru/2026/12/31/8934'],(p,"newest Stihi.ru article must appear first"))
    verified={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
    for link,(title,date) in approved_stihi_articles.items():
     matching=[card for card in stihi_cards if Doc(card).hrefs==[link]]
@@ -121,12 +121,12 @@ class ProfessionalSections(unittest.TestCase):
     self.assertIn('<b>'+verified[p]+'</b>',matching[0])
    # Proza.ru also permits only explicitly approved direct professional essays.
    # The profile and literary archive remain outside this catalogue.
-   approved_proza_articles={'https://proza.ru/2026/12/29/135':('О чём договориться заранее','2026-12-29'),'https://proza.ru/2026/12/30/249':('Сорвало путешествие - кто вернёт деньги туристу','2026-12-30')}
+   approved_proza_articles={'https://proza.ru/2026/12/29/135':('О чём договориться заранее','2026-12-29'),'https://proza.ru/2026/12/30/249':('Сорвало путешествие - кто вернёт деньги туристу','2026-12-30'),'https://proza.ru/2026/12/31/2301':('Годовая премия после увольнения','2026-12-31')}
    self.assertCountEqual([href for href in d.hrefs if 'proza.ru' in href], approved_proza_articles)
    proza_section=s.split('id="platform-14"',1)[1].split('</section>',1)[0]
    proza_cards=re.findall(r'<li class="pubitem">.*?</li>',proza_section,re.S)
    self.assertEqual(len(proza_cards),len(approved_proza_articles))
-   self.assertEqual(Doc(proza_cards[0]).hrefs,['https://proza.ru/2026/12/30/249'],(p,"newest Proza.ru article must appear first"))
+   self.assertEqual(Doc(proza_cards[0]).hrefs,['https://proza.ru/2026/12/31/2301'],(p,"newest Proza.ru article must appear first"))
    for link,(title,date) in approved_proza_articles.items():
     matching=[card for card in proza_cards if Doc(card).hrefs==[link]]
     self.assertEqual(len(matching),1,(p,link))
