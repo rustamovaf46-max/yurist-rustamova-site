@@ -249,6 +249,22 @@ class ProfessionalSections(unittest.TestCase):
    self.assertIn('"description":"'+desc+'"',public)
    for name in ('Telegram','MAX','WhatsApp'):
     self.assertIn(name,desc);self.assertIn(name,keywords)
+ def test_masshtab_editor_confirmed_2027_01_01(self):
+  link='https://mat-labs.ru/masshtab/blogi/kupili-dolyu-v-ooo-i-predyavili-isk-na-196'
+  title='Купили долю в ООО и предъявили иск на 120 млн рублей. Почему проверять старые сделки нужно до покупки'
+  confirmed={'':'Публикация подтверждена редакцией; гостевой доступ не перепроверен','en/':'Publication confirmed by the editors; guest access not rechecked','zh/':'编辑部已确认发表；访客访问尚未复核','ar/':'أكّدت هيئة التحرير النشر؛ ولم تُراجع إتاحة الزوار'}
+  date_label={'':'подтверждение: 2027-01-01','en/':'confirmation: 2027-01-01','zh/':'确认日期：2027-01-01','ar/':'تاريخ التأكيد: 2027-01-01'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   self.assertEqual(Doc(public).hrefs.count(link),1)
+   section=public.split('id="editorial"',1)[1].split('</section>',1)[0]
+   cards=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
+   self.assertEqual(Doc(cards[0]).hrefs,[link])
+   self.assertIn('<h4 lang="ru" dir="ltr">'+title+'</h4>',cards[0])
+   self.assertIn('<b>'+confirmed[p]+'</b>',cards[0])
+   self.assertIn(date_label[p],cards[0])
  def test_pravoved_2026_12_30_publication(self):
   link='https://pravoved.ru/lawyer/4568607/blog/administraciya-otkazala-soglasovat-granicy-uchastka-iz-za-ih-slozhnoy-formy-chto-neobhodimo-dokazat/'
   title='Администрация отказала согласовать границы участка из-за их сложной формы: что необходимо доказать'
