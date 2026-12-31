@@ -132,17 +132,20 @@ class ProfessionalSections(unittest.TestCase):
     self.assertEqual(len(matching),1,(p,link))
     self.assertIn(title,matching[0]);self.assertIn(date,matching[0])
     self.assertIn('<b>'+verified[p]+'</b>',matching[0])
-   # Only this approved direct Author.Today work may appear; no profile/archive.
-   approved_author_today={'https://author.today/work/710156':('Свобода, которая умеет остановиться','2026-12-29')}
+   # Only these approved direct Author.Today works may appear; no profile/archive.
+   approved_author_today={'https://author.today/work/710156':('Свобода, которая умеет остановиться','2026-12-29'),'https://author.today/work/711642':('Приставы вернули исполнительский сбор с опозданием. Можно ли взыскать проценты?','2027-01-01')}
+   author_today_confirmed={'':'Публикация подтверждена в кабинете; гостевой доступ не перепроверен','en/':'Publication confirmed in the account; guest access not rechecked','zh/':'已在账户中确认发布；访客访问尚未复核','ar/':'تم تأكيد النشر في الحساب؛ لم تُراجع إتاحة الزوار'}
    self.assertCountEqual([href for href in d.hrefs if 'author.today' in href], approved_author_today)
    author_today_section=s.split('id="platform-15"',1)[1].split('</section>',1)[0]
    author_today_cards=re.findall(r'<li class="pubitem">.*?</li>',author_today_section,re.S)
    self.assertEqual(len(author_today_cards),len(approved_author_today))
+   self.assertEqual(Doc(author_today_cards[0]).hrefs,['https://author.today/work/711642'],(p,'newest Author.Today work must appear first'))
    for link,(title,date) in approved_author_today.items():
     matching=[card for card in author_today_cards if Doc(card).hrefs==[link]]
     self.assertEqual(len(matching),1,(p,link))
     self.assertIn(title,matching[0]);self.assertIn(date,matching[0])
-    self.assertIn('<b>'+verified[p]+'</b>',matching[0])
+    badge=author_today_confirmed[p] if link=='https://author.today/work/711642' else verified[p]
+    self.assertIn('<b>'+badge+'</b>',matching[0])
    self.assertIn('https://dzen.ru/id/614765cb00f4102c84688306',d.hrefs)
    self.assertIn('https://pravoved.ru/lawyer/4568607/blog/',d.hrefs)
    items=re.findall(r'<li class="pubitem">[^<]*(?:.*?)</li>',s,re.S)
@@ -189,7 +192,7 @@ class ProfessionalSections(unittest.TestCase):
   link='https://t.me/fatima_rustamova_pravo/6'
   title='Гаражная амнистия: красные линии не всегда означают отказ'
   verified={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
-  updated={'':'Обновлено: 31 декабря 2026 г.','en/':'Updated: 31 December 2026','zh/':'更新：2026年12月31日','ar/':'تحديث: 31 ديسمبر 2026'}
+  updated={'':'Обновлено: 1 января 2027 г.','en/':'Updated: 1 January 2027','zh/':'更新：2027年1月1日','ar/':'تحديث: 1 يناير 2027'}
   required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
   self.assertEqual(required.count(link),1)
   for p in PREFIXES:
@@ -203,7 +206,7 @@ class ProfessionalSections(unittest.TestCase):
    self.assertIn(title,item[0]);self.assertIn('2026-12-31',item[0])
    self.assertIn('<b>'+verified[p]+'</b>',item[0])
    self.assertIn('<p>'+updated[p]+'</p>',public)
-   self.assertIn('"dateModified":"2026-12-31"',public)
+   self.assertIn('"dateModified":"2027-01-01"',public)
  def test_pravoved_2026_12_30_publication(self):
   link='https://pravoved.ru/lawyer/4568607/blog/administraciya-otkazala-soglasovat-granicy-uchastka-iz-za-ih-slozhnoy-formy-chto-neobhodimo-dokazat/'
   title='Администрация отказала согласовать границы участка из-за их сложной формы: что необходимо доказать'
