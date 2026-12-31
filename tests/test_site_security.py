@@ -98,18 +98,18 @@ class SiteSecurityTests(unittest.TestCase):
         # 29.12.2026: добавлен материал о наследственных долгах;
         # обновлены ссылки в существующих языковых каталогах, рубрики и библиотека.
         for lang in ("en", "zh", "ar"):
-            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{lang}/"], "2026-12-30")
+            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{lang}/"], "2026-12-31")
         # 29.12.2026: добавлена карточка статьи о наследственных долгах.
-        self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/sudebnaya-praktika-i-obraztsy.html"], "2026-12-30")
+        self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/sudebnaya-praktika-i-obraztsy.html"], "2026-12-31")
         for path in ("", "en/", "zh/", "ar/"):
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}igor-krasnov-plenum-obratnaya-svyaz-regiony-2026.html"], "2026-12-25")
         for path in ("", "en/", "zh/", "ar/"):
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}izmenenie-plana-restrukturizatsii-dolgov-grazhdanina-vs-2026.html"], "2026-12-26")
             # 30.12.2026: добавлена карточка Президиума ВС РФ № 14-ПВ26.
-            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}praktika-vs-i-ks.html"], "2026-12-30")
+            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}praktika-vs-i-ks.html"], "2026-12-31")
             rubric = (ROOT / f"{path}praktika-vs-i-ks.html").read_text("utf-8")
             self.assertEqual(rubric.count('id="presidium-14-pv26"'), 1)
-            self.assertIn('"dateModified":"2026-12-30"', rubric)
+            self.assertIn('"dateModified":"2026-12-31"', rubric)
         for path in ("", "en/", "zh/", "ar/"):
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}publichnyy-servitut-plata-za-inzhenernye-sooruzheniya-vs.html"], "2026-12-27")
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}raschet-pri-uvolnenii-kompensatsiya-za-zaderzhku.html"], "2026-12-28")
@@ -121,6 +121,16 @@ class SiteSecurityTests(unittest.TestCase):
             keywords = re.search(r'<meta name="keywords" content="([^"]+)"', article).group(1).split(", ")
             social_tags = re.findall(r'<meta property="article:tag" content="([^"]+)"', article)
             self.assertEqual(social_tags, keywords, "New article must not inherit unrelated social metadata")
+        # 31.12.2026: real garage-amnesty judgment and localized directories.
+        for path in ("", "en/", "zh/", "ar/"):
+            slug = "garazhnaya-amnistiya-krasnye-linii-vs-2026.html"
+            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}{slug}"], "2026-12-31")
+            article = (ROOT / f"{path}{slug}").read_text("utf-8")
+            self.assertIn("6-КГ26-4-К2", article)
+            self.assertIn("https://www.vsrf.ru/lk/practice/stor_pdf/2587678#page=1", article)
+            keywords = re.search(r'<meta name="keywords" content="([^"]+)"', article).group(1).split(", ")
+            self.assertEqual(re.findall(r'<meta property="article:tag" content="([^"]+)"', article), keywords)
+            self.assertIn("garage-red-line-plan.png", article)
         self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/privacy-policy.html"], "2026-11-24")
 
 if __name__ == "__main__":
