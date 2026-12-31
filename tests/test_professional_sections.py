@@ -229,6 +229,26 @@ class ProfessionalSections(unittest.TestCase):
    self.assertIn('<h4 lang="ru" dir="ltr">'+title+'</h4>',cards[0])
    self.assertIn('2027-01-01',cards[0])
    self.assertIn('<b>'+confirmed[p]+'</b>',cards[0])
+ def test_whatsapp_platform_and_semantic_metadata(self):
+  link='https://chat.whatsapp.com/BuCWlbvLdpAERPbh4g4Cj3'
+  telegram='https://t.me/fatima_rustamova_pravo'
+  max_channel='https://max.ru/channel_fatima_rustamova_pravo'
+  manifest=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  self.assertNotIn(link,manifest)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   for href in (link,telegram,max_channel,'#platform-16','#platform-17','#platform-18'):
+    self.assertEqual(d.hrefs.count(href),1,(p,href))
+   section=public.split('id="platform-18"',1)[1].split('</section>',1)[0]
+   self.assertEqual(Doc(section).hrefs,[link])
+   self.assertNotIn('class="pubitem"',section)
+   desc=re.search(r'<meta name="description" content="([^"]+)">',public)[1]
+   keywords=re.search(r'<meta name="keywords" content="([^"]+)">',public)[1]
+   self.assertIn('<meta property="og:description" content="'+desc+'">',public)
+   self.assertIn('"description":"'+desc+'"',public)
+   for name in ('Telegram','MAX','WhatsApp'):
+    self.assertIn(name,desc);self.assertIn(name,keywords)
  def test_pravoved_2026_12_30_publication(self):
   link='https://pravoved.ru/lawyer/4568607/blog/administraciya-otkazala-soglasovat-granicy-uchastka-iz-za-ih-slozhnoy-formy-chto-neobhodimo-dokazat/'
   title='Администрация отказала согласовать границы участка из-за их сложной формы: что необходимо доказать'
