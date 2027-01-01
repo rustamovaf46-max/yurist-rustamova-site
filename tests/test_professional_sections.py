@@ -249,6 +249,25 @@ class ProfessionalSections(unittest.TestCase):
    self.assertIn('"description":"'+desc+'"',public)
    for name in ('Telegram','MAX','WhatsApp'):
     self.assertIn(name,desc);self.assertIn(name,keywords)
+ def test_klerk_public_2026_12_31(self):
+  publications=[
+   ('https://www.klerk.ru/user/2742674/726942/','Гарантийный ремонт затянулся: как суд оценивает неустойку за невозврат денег'),
+   ('https://www.klerk.ru/user/2742674/726941/','Дробление бизнеса: почему взаимозависимость компаний еще не доказывает налогового нарушения'),
+  ]
+  verified={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  for link,title in publications:
+   self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   section=public.split('id="platform-3"',1)[1].split('</section>',1)[0]
+   cards=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
+   for card,(link,title) in zip(cards[:2],publications):
+    self.assertEqual(Doc(public).hrefs.count(link),1)
+    self.assertEqual(Doc(card).hrefs,[link])
+    self.assertIn('<h4 lang="ru" dir="ltr">'+title+'</h4>',card)
+    self.assertIn('<b>'+verified[p]+'</b>',card)
+    self.assertIn('2026-12-31',card)
  def test_vc_public_2027_01_01(self):
   link='https://vc.ru/id5658530/3367916-obzhalovanie-otkaza-v-dopuske-k-bankrotnym-torgam-iz-za-zadatka'
   title='Заявку на банкротные торги отклонили из-за задатка: куда обращаться участнику'
