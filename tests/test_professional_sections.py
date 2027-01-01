@@ -107,12 +107,12 @@ class ProfessionalSections(unittest.TestCase):
    self.assertNotIn('#literary',d.hrefs)
    # Only individual professional or philosophical articles explicitly approved for this catalogue
    # may be added here; never reintroduce the author profile or poetry archive.
-   approved_stihi_articles={'https://stihi.ru/2026/12/29/496':('Обычай и справедливость','2026-12-29'),'https://stihi.ru/2026/12/30/768':('Независимость судьи и ответственность в отставке','2026-12-30'),'https://stihi.ru/2026/12/31/8934':('Реестровая ошибка в границах участка почему нельзя','2026-12-31')}
+   approved_stihi_articles={'https://stihi.ru/2027/01/02/228':('Право, которого нет в графе','2027-01-02'),'https://stihi.ru/2026/12/29/496':('Обычай и справедливость','2026-12-29'),'https://stihi.ru/2026/12/30/768':('Независимость судьи и ответственность в отставке','2026-12-30'),'https://stihi.ru/2026/12/31/8934':('Реестровая ошибка в границах участка почему нельзя','2026-12-31')}
    self.assertCountEqual([href for href in d.hrefs if 'stihi.ru' in href], approved_stihi_articles)
    stihi_section=s.split('id="platform-13"',1)[1].split('</section>',1)[0]
    stihi_cards=re.findall(r'<li class="pubitem">.*?</li>',stihi_section,re.S)
    self.assertEqual(len(stihi_cards),len(approved_stihi_articles))
-   self.assertEqual(Doc(stihi_cards[0]).hrefs,['https://stihi.ru/2026/12/31/8934'],(p,"newest Stihi.ru article must appear first"))
+   self.assertEqual(Doc(stihi_cards[0]).hrefs,['https://stihi.ru/2027/01/02/228'],(p,"newest Stihi.ru article must appear first"))
    verified={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
    for link,(title,date) in approved_stihi_articles.items():
     matching=[card for card in stihi_cards if Doc(card).hrefs==[link]]
@@ -709,7 +709,7 @@ class ProfessionalSections(unittest.TestCase):
    for platform,link,title in publications:
     section=public.split('id="'+platform+'"',1)[1].split('</section>',1)[0]
     items=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
-    offset=2 if platform=='platform-14' else 0
+    offset=2 if platform=='platform-14' else 1 if platform=='platform-13' else 0
     self.assertGreaterEqual(len(items),3+offset)
     self.assertEqual(d.hrefs.count(link),1,(p,link))
     self.assertEqual(Doc(items[offset]).hrefs,[link])
@@ -748,6 +748,24 @@ class ProfessionalSections(unittest.TestCase):
    public=(ROOT/(p+SLUGS[1])).read_text()
    d=Doc(public)
    section=public.split('id="platform-14"',1)[1].split('</section>',1)[0]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
+   self.assertEqual(d.hrefs.count(link),1,(p,link))
+   self.assertEqual(Doc(first).hrefs,[link])
+   self.assertIn(title,first)
+   self.assertIn('2027-01-02',first)
+   self.assertIn('<b>'+verified[p]+'</b>',first)
+
+ def test_stihi_2027_01_02_publication(self):
+  link='https://stihi.ru/2027/01/02/228'
+  title='Право, которого нет в графе'
+  verified={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  self.assertEqual(required.count(link),1)
+  self.assertNotIn('https://stihi.ru/2027/01/02/216',required)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   section=public.split('id="platform-13"',1)[1].split('</section>',1)[0]
    first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
    self.assertEqual(d.hrefs.count(link),1,(p,link))
    self.assertEqual(Doc(first).hrefs,[link])
