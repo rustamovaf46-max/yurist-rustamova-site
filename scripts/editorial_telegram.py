@@ -3,7 +3,7 @@
 The 30 December 2026 instruction adds a new public channel to the publication
 catalogue only; the existing prohibition on private/contact messenger links
 and all other Telegram and WhatsApp URLs remains in force.
-31 December 2026: only the verified public publication /6 may also be cited.
+31 December 2026 and 1 January 2027: the exact public-channel posts /6 and /9 may be cited.
 """
 
 from html import unescape
@@ -28,6 +28,7 @@ POST_URL = URL + "/6"
 POST_ATTRS = {"href": POST_URL, "rel": "noopener noreferrer"}
 POST_OPEN_TAG = f'<a href="{POST_URL}" rel="noopener noreferrer">'
 POST_TITLE = "Гаражная амнистия: красные линии не всегда означают отказ"
+POSTS = {POST_URL: POST_TITLE, URL + "/9": '30 лет работы в Таджикистане: почему российская пенсия не назначается автоматически'}
 POST_LABELS = {
     "publikatsii-i-nauchnye-raboty.html": "Открыть источник",
     "en/publikatsii-i-nauchnye-raboty.html": "Open source (Russian)",
@@ -36,25 +37,30 @@ POST_LABELS = {
 }
 
 
-def approved_post(page, source):
+def approved_post(page, source, url=POST_URL):
     """Permit solely the exact post anchor in a genuine professional publication card."""
-    if page not in CATALOGUES or source.count(POST_URL) != 1 or unescape(source).count(POST_URL) != 1:
+    if page not in CATALOGUES or url not in POSTS or source.count(url) != 1 or unescape(source).count(url) != 1:
         return False
     heading, label = CATALOGUES[page]
     prior = f'<section id="professional"><h2>{heading}</h2><p class="note">{label}: {LINK}.</p>'
     if source.count(prior) != 1:
         return False
-    link = POST_OPEN_TAG + POST_LABELS[page] + "</a>"
+    link = post_open_tag(url) + POST_LABELS[page] + "</a>"
     if source.count(link) != 1:
         return False
-    parser = _EditorialPost()
+    parser = _EditorialPost(url)
     parser.feed(source)
     return parser.matches == 1
 
 
+def post_open_tag(url):
+    return f'<a href="{url}" rel="noopener noreferrer">'
+
+
 class _EditorialPost(HTMLParser):
-    def __init__(self):
+    def __init__(self, url):
         super().__init__(convert_charrefs=True)
+        self.url = url
         self.sections = []
         self.items = []
         self.in_paragraph = False
@@ -86,7 +92,8 @@ class _EditorialPost(HTMLParser):
             self.title_parts = []
         if (tag == "a" and self.sections == ["professional", "platform-16"]
                 and self.items == [True] and self.in_paragraph and self.title_verified
-                and raw == POST_OPEN_TAG and attr == POST_ATTRS and len(attrs) == len(attr)):
+                and raw == post_open_tag(self.url) and attr == {"href": self.url, "rel": "noopener noreferrer"}
+                and len(attrs) == len(attr)):
             self.matches += 1
 
     def handle_data(self, data):
@@ -95,7 +102,7 @@ class _EditorialPost(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == "h4":
-            self.title_verified = self.in_title and "".join(self.title_parts) == POST_TITLE
+            self.title_verified = self.in_title and "".join(self.title_parts) == POSTS[self.url]
             self.in_title = False
         if tag == "p":
             self.in_paragraph = False
@@ -144,7 +151,10 @@ def approved_note(page, source):
         return None
     # Subtract only a structurally reviewed exact post; all other profile-prefix
     # appearances (including encoded copies and variants) still invalidate the note.
-    checked = source.replace(POST_URL, "", 1) if approved_post(page, source) else source
+    checked = source
+    for url in POSTS:
+        if approved_post(page, source, url):
+            checked = checked.replace(url, "", 1)
     if checked.count(URL) != 1 or unescape(checked).count(URL) != 1:
         return None
     heading, label = CATALOGUES[page]
@@ -162,6 +172,7 @@ def reviewed_editorial_telegram(page, source, tag, key, attrs, raw_tag, unique_a
         return False
     if attrs == ATTRS and raw_tag == OPEN_TAG:
         return bool(approved_note(page, source))
-    if attrs == POST_ATTRS and raw_tag == POST_OPEN_TAG:
-        return approved_post(page, source)
+    for url in POSTS:
+        if attrs == {"href": url, "rel": "noopener noreferrer"} and raw_tag == post_open_tag(url):
+            return approved_post(page, source, url)
     return False
