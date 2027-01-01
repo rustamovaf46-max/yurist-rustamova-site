@@ -170,7 +170,7 @@ class ProfessionalSections(unittest.TestCase):
    cards=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
    matching=[card for card in cards if link in card]
    self.assertEqual(len(matching),1,(p,link))
-   self.assertEqual(matching[0],cards[4],(p,'27 December card must remain immediately fifth after new 31 December records'))
+   self.assertEqual(matching[0],cards[5],(p,'27 December card must remain sixth after 1 January and 31 December records'))
    self.assertIn(title,matching[0]);self.assertIn('2026-12-27',matching[0]);self.assertIn(link,matching[0])
    article=(ROOT/(p+'bankrotstvo-grazhdanina-garantii-spisaniya-dolgov-2026.html')).read_text();d=Doc(article)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
@@ -185,7 +185,7 @@ class ProfessionalSections(unittest.TestCase):
    public=(ROOT/(p+SLUGS[1])).read_text();d=Doc(public)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
    section=public.split('id="platform-1"',1)[1].split('</section>',1)[0]
-   second=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[3]
+   second=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[4]
    self.assertIn(title,second);self.assertIn('2026-12-29',second);self.assertIn(link,second)
    self.assertIn('<b>'+verified[p]+'</b>',second)
  def test_telegram_2026_12_31_publication(self):
@@ -326,7 +326,7 @@ class ProfessionalSections(unittest.TestCase):
    d=Doc(public)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
    section=public.split('id="platform-1"',1)[1].split('</section>',1)[0]
-   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[2]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[3]
    self.assertEqual(Doc(first).hrefs,[link])
    self.assertIn(title,first)
    self.assertIn('2026-12-30',first)
@@ -345,13 +345,30 @@ class ProfessionalSections(unittest.TestCase):
    d=Doc(public)
    section=public.split('id="platform-1"',1)[1].split('</section>',1)[0]
    items=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
-   self.assertGreaterEqual(len(items),5)
-   for item,(link,title) in zip(items[:2],publications):
+   self.assertGreaterEqual(len(items),6)
+   for item,(link,title) in zip(items[1:3],publications):
     self.assertEqual(d.hrefs.count(link),1,(p,link))
     self.assertEqual(Doc(item).hrefs,[link])
     self.assertIn(title,item)
     self.assertIn('2026-12-31',item)
     self.assertIn('<b>'+confirmed[p]+'</b>',item)
+ def test_pravoved_2027_01_01_profile_confirmed(self):
+  link='https://pravoved.ru/lawyer/4568607/blog/avtomobil-s-interfeysom-na-kitayskom-kogda-prodavec-dolzhen-vernut-dengi-za-pokupku/'
+  title='Автомобиль с интерфейсом на китайском: когда продавец должен вернуть деньги за покупку?'
+  confirmed={"": "Публикация подтверждена в профиле автора; гостевой доступ не проверен", "en/": "Publication confirmed in the author's profile; guest access not verified", "zh/": "作者个人主页已确认发布；尚未核实访客访问", "ar/": "تم تأكيد النشر في الملف الشخصي للمؤلفة؛ لم يُتحقق من وصول الزوار"}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   section=public.split('id="platform-1"',1)[1].split('</section>',1)[0]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
+   self.assertEqual(d.hrefs.count(link),1,(p,link))
+   self.assertEqual(Doc(first).hrefs,[link])
+   self.assertIn(title,first)
+   self.assertIn('2027-01-01',first)
+   self.assertIn('noindex,follow',first)
+   self.assertIn('<b>'+confirmed[p]+'</b>',first)
  def test_9111_2026_12_30_publication(self):
   link='https://pub.9111.ru/legal/25146822-dogovor-ipoteki-priznali-nedeystvitelnim/'
   title='Договор ипотеки признали недействительным. Почему квартира, проданная с торгов, не возвращается автоматически?'
