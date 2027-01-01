@@ -363,7 +363,7 @@ class ProfessionalSections(unittest.TestCase):
    d=Doc(public)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
    section=public.split('id="platform-7"',1)[1].split('</section>',1)[0]
-   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[2]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[3]
    self.assertEqual(Doc(first).hrefs,[link])
    self.assertIn(title,first)
    self.assertIn('2026-12-30',first)
@@ -382,13 +382,29 @@ class ProfessionalSections(unittest.TestCase):
    d=Doc(public)
    section=public.split('id="platform-7"',1)[1].split('</section>',1)[0]
    items=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
-   self.assertGreaterEqual(len(items),3)
-   for item,(link,title) in zip(items[:2],publications):
+   self.assertGreaterEqual(len(items),4)
+   for item,(link,title) in zip(items[1:3],publications):
     self.assertEqual(d.hrefs.count(link),1,(p,link))
     self.assertEqual(Doc(item).hrefs,[link])
     self.assertIn(title,item)
     self.assertIn('2026-12-31',item)
     self.assertIn('<b>'+verified[p]+'</b>',item)
+ def test_9111_2027_01_01_publication(self):
+  link='https://pub.9111.ru/legal/25148357-vi-viigrali-spor-s-finansovim-upravlyayushchim-a-bankrotstvo-zavershilos/'
+  title='Вы выиграли спор с финансовым управляющим, а банкротство завершилось. Кто вернёт судебные расходы?'
+  verified={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   section=public.split('id="platform-7"',1)[1].split('</section>',1)[0]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
+   self.assertEqual(d.hrefs.count(link),1,(p,link))
+   self.assertEqual(Doc(first).hrefs,[link])
+   self.assertIn(title,first)
+   self.assertIn('2027-01-01',first)
+   self.assertIn('<b>'+verified[p]+'</b>',first)
  def test_dzen_2026_12_30_author_confirmed(self):
   link='https://m.dzen.ru/a/azQtb8nMHBZ63v_i'
   title='ОСАГО выплатило 400 тысяч, а ремонт стоит дороже: с кого требовать разницу?'
