@@ -576,7 +576,7 @@ class ProfessionalSections(unittest.TestCase):
    d=Doc(public)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
    section=public.split('id="platform-5"',1)[1].split('</section>',1)[0]
-   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[2]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[3]
    self.assertEqual(Doc(first).hrefs,[link])
    self.assertIn(title,first)
    self.assertIn('2026-12-30',first)
@@ -595,13 +595,29 @@ class ProfessionalSections(unittest.TestCase):
    d=Doc(public)
    section=public.split('id="platform-5"',1)[1].split('</section>',1)[0]
    items=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
-   self.assertGreaterEqual(len(items),3)
-   for item,(link,title) in zip(items[:2],publications):
+   self.assertGreaterEqual(len(items),4)
+   for item,(link,title) in zip(items[1:3],publications):
     self.assertEqual(d.hrefs.count(link),1,(p,link))
     self.assertEqual(Doc(item).hrefs,[link])
     self.assertIn(title,item)
     self.assertIn('2026-12-31',item)
     self.assertIn('<b>'+confirmed[p]+'</b>',item)
+ def test_zakon_2027_01_01_rss_confirmed(self):
+  link='https://zakon.ru/blog/2027/01/01/zhaloba_podana_v_poslednij_den_no_vozvraschena_pochemu_pravo_na_povtornuyu_kassaciyu_ne_sohranyaet_s'
+  title='Жалоба подана в последний день, но возвращена: почему право на повторную кассацию не сохраняет срок автоматически'
+  confirmed={'':'Публикация подтверждена автором и RSS; прямой гостевой доступ не проверен','en/':'Publication confirmed by the author and RSS; direct guest access not verified','zh/':'作者及 RSS 已确认发布；尚未核实访客直接访问','ar/':'أكدت المؤلفة وتغذية RSS النشر؛ لم يُتحقق من وصول الزوار المباشر'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   section=public.split('id="platform-5"',1)[1].split('</section>',1)[0]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
+   self.assertEqual(d.hrefs.count(link),1,(p,link))
+   self.assertEqual(Doc(first).hrefs,[link])
+   self.assertIn(title,first)
+   self.assertIn('2027-01-01',first)
+   self.assertIn('<b>'+confirmed[p]+'</b>',first)
  def test_ok_2026_12_30_account_confirmed(self):
   link='https://ok.ru/profile/598086986004/statuses/159036630633748'
   title='Пуховик оказался неудобным: можно ли вернуть его после примерки?'
