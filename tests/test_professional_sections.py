@@ -249,6 +249,22 @@ class ProfessionalSections(unittest.TestCase):
    self.assertIn('"description":"'+desc+'"',public)
    for name in ('Telegram','MAX','WhatsApp'):
     self.assertIn(name,desc);self.assertIn(name,keywords)
+ def test_vc_public_2027_01_01(self):
+  link='https://vc.ru/id5658530/3367916-obzhalovanie-otkaza-v-dopuske-k-bankrotnym-torgam-iz-za-zadatka'
+  title='Заявку на банкротные торги отклонили из-за задатка: куда обращаться участнику'
+  verified={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   self.assertEqual(Doc(public).hrefs.count(link),1)
+   section=public.split('id="platform-2"',1)[1].split('</section>',1)[0]
+   cards=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
+   self.assertEqual(Doc(cards[0]).hrefs,[link])
+   self.assertIn('<h4 lang="ru" dir="ltr">'+title+'</h4>',cards[0])
+   self.assertIn('<b>'+verified[p]+'</b>',cards[0])
+   self.assertIn('2027-01-01',cards[0])
+   self.assertLess(section.index(link),section.index('<details>'))
  def test_masshtab_editor_confirmed_2027_01_01(self):
   link='https://mat-labs.ru/masshtab/blogi/kupili-dolyu-v-ooo-i-predyavili-isk-na-196'
   title='Купили долю в ООО и предъявили иск на 120 млн рублей. Почему проверять старые сделки нужно до покупки'
