@@ -486,7 +486,7 @@ class ProfessionalSections(unittest.TestCase):
    d=Doc(public)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
    section=public.split('id="platform-9"',1)[1].split('</section>',1)[0]
-   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[2]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[3]
    self.assertEqual(Doc(first).hrefs,[link])
    self.assertIn(title,first)
    self.assertIn('2026-12-30',first)
@@ -505,13 +505,29 @@ class ProfessionalSections(unittest.TestCase):
    d=Doc(public)
    section=public.split('id="platform-9"',1)[1].split('</section>',1)[0]
    items=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
-   self.assertGreaterEqual(len(items),3)
-   for item,(link,title) in zip(items[:2],publications):
+   self.assertGreaterEqual(len(items),4)
+   for item,(link,title) in zip(items[1:3],publications):
     self.assertEqual(d.hrefs.count(link),1,(p,link))
     self.assertEqual(Doc(item).hrefs,[link])
     self.assertIn(title,item)
     self.assertIn('2026-12-31',item)
     self.assertIn('<b>'+confirmed[p]+'</b>',item)
+ def test_teletype_2027_01_01_publication(self):
+  link='https://teletype.in/@fatima-rustamova/e2JUo8vkmpm'
+  title='Бабушка была опекуном: почему это не исключило признания её фактическим воспитателем погибшего военнослужащего'
+  verified={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   section=public.split('id="platform-9"',1)[1].split('</section>',1)[0]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
+   self.assertEqual(d.hrefs.count(link),1,(p,link))
+   self.assertEqual(Doc(first).hrefs,[link])
+   self.assertIn(title,first)
+   self.assertIn('2027-01-01',first)
+   self.assertIn('<b>'+verified[p]+'</b>',first)
  def test_tenchat_2026_12_30_publication(self):
   link='https://tenchat.ru/media/6503021-odin-proyekt-dva-podryadchika-kak-izbezhat-dvoynoy-oplaty-rabot'
   title='Один проект, два подрядчика: как избежать двойной оплаты работ'
