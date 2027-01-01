@@ -7,16 +7,16 @@
   },
   "all_family_counts_by_category": {
     "court": 98,
-    "editorial": 104,
+    "editorial": 105,
     "other": 19,
     "service": 9,
     "technical": 2
   },
-  "multilingual_families": 124,
+  "multilingual_families": 125,
   "missing_expected_locales": [],
-  "russian_originals": 104,
-  "pages_expected": 416,
-  "language_sets_suspected_incomplete": 54,
+  "russian_originals": 105,
+  "pages_expected": 420,
+  "language_sets_suspected_incomplete": 55,
   "individual_translations_suspected_incomplete": 68,
   "debt": [
     {
@@ -380,6 +380,16 @@
       }
     },
     {
+      "original": "prodavec-otmenil-doverennost-registratsiya-nedvizhimosti-vs.html",
+      "suspect_languages": {
+        "zh": {
+          "exists": true,
+          "length_ratio": 0.297,
+          "text_characters": 1702
+        }
+      }
+    },
+    {
       "original": "publichnyy-servitut-plata-za-inzhenernye-sooruzheniya-vs.html",
       "suspect_languages": {
         "zh": {
@@ -404,13 +414,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.182,
-          "text_characters": 2863
-        },
-        "ar": {
-          "exists": true,
-          "length_ratio": 0.495,
-          "text_characters": 7792
+          "length_ratio": 0.199,
+          "text_characters": 3430
         }
       }
     },
@@ -524,13 +529,13 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.16,
-          "text_characters": 2123
+          "length_ratio": 0.162,
+          "text_characters": 2197
         },
         "ar": {
           "exists": true,
-          "length_ratio": 0.411,
-          "text_characters": 5448
+          "length_ratio": 0.417,
+          "text_characters": 5672
         }
       }
     },
@@ -2712,6 +2717,38 @@
       }
     },
     {
+      "original": "prodavec-otmenil-doverennost-registratsiya-nedvizhimosti-vs.html",
+      "ru_text_characters": 5727,
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "translations": {
+        "en": {
+          "exists": true,
+          "text_characters": 5612,
+          "length_ratio_vs_ru": 0.98,
+          "suspected_incomplete": false,
+          "published": "2027-01-01",
+          "modified": "2027-01-01"
+        },
+        "zh": {
+          "exists": true,
+          "text_characters": 1702,
+          "length_ratio_vs_ru": 0.297,
+          "suspected_incomplete": true,
+          "published": "2027-01-01",
+          "modified": "2027-01-01"
+        },
+        "ar": {
+          "exists": true,
+          "text_characters": 4472,
+          "length_ratio_vs_ru": 0.781,
+          "suspected_incomplete": false,
+          "published": "2027-01-01",
+          "modified": "2027-01-01"
+        }
+      }
+    },
+    {
       "original": "professiya-sudebnogo-predstavitelya-vosem-predlozheniy.html",
       "ru_text_characters": 12035,
       "published": "2026-12-11",
@@ -2841,33 +2878,33 @@
     },
     {
       "original": "razdel-imushchestva-posle-razvoda-srok-davnosti.html",
-      "ru_text_characters": 15751,
+      "ru_text_characters": 17245,
       "published": "2026-10-18",
-      "modified": "2026-12-20",
+      "modified": "2027-01-01",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 9748,
-          "length_ratio_vs_ru": 0.619,
+          "text_characters": 11617,
+          "length_ratio_vs_ru": 0.674,
           "suspected_incomplete": false,
           "published": "2026-10-18",
-          "modified": "2026-12-20"
+          "modified": "2027-01-01"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2863,
-          "length_ratio_vs_ru": 0.182,
+          "text_characters": 3430,
+          "length_ratio_vs_ru": 0.199,
           "suspected_incomplete": true,
           "published": "2026-10-18",
-          "modified": "2026-12-20"
+          "modified": "2027-01-01"
         },
         "ar": {
           "exists": true,
-          "text_characters": 7792,
-          "length_ratio_vs_ru": 0.495,
-          "suspected_incomplete": true,
+          "text_characters": 9311,
+          "length_ratio_vs_ru": 0.54,
+          "suspected_incomplete": false,
           "published": "2026-10-18",
-          "modified": "2026-12-27"
+          "modified": "2027-01-01"
         }
       }
     },
@@ -3513,33 +3550,33 @@
     },
     {
       "original": "vykup-neznachitelnoy-doli-v-kvartire-cherez-sud.html",
-      "ru_text_characters": 13270,
+      "ru_text_characters": 13590,
       "published": "2026-11-04",
-      "modified": "2026-12-20",
+      "modified": "2027-01-01",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 9686,
-          "length_ratio_vs_ru": 0.73,
+          "text_characters": 9974,
+          "length_ratio_vs_ru": 0.734,
           "suspected_incomplete": false,
           "published": "2026-11-04",
-          "modified": "2026-12-20"
+          "modified": "2027-01-01"
         },
         "zh": {
           "exists": true,
-          "text_characters": 2123,
-          "length_ratio_vs_ru": 0.16,
+          "text_characters": 2197,
+          "length_ratio_vs_ru": 0.162,
           "suspected_incomplete": true,
           "published": "2026-12-01",
-          "modified": "2026-12-20"
+          "modified": "2027-01-01"
         },
         "ar": {
           "exists": true,
-          "text_characters": 5448,
-          "length_ratio_vs_ru": 0.411,
+          "text_characters": 5672,
+          "length_ratio_vs_ru": 0.417,
           "suspected_incomplete": true,
           "published": "2026-12-01",
-          "modified": "2026-12-27"
+          "modified": "2027-01-01"
         }
       }
     },
