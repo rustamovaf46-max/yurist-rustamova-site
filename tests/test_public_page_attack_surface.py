@@ -13,7 +13,7 @@ import unittest
 from scripts.editorial_max import (reviewed_editorial_max, owner_max_count, approved_catalogue_section,
     CATALOGUE_LABELS as MAX_CATALOGUE_LABELS, CATALOGUE_CHANNEL, CATALOGUE_POST, CATALOGUE_POST_TITLE)
 from scripts.editorial_telegram import (approved_note, reviewed_editorial_telegram, CATALOGUES, LINK, URL,
-                                        approved_post, POST_URL, POST_OPEN_TAG, POST_TITLE, POST_LABELS)
+                                        approved_post, POST_URL, POST_OPEN_TAG, POST_TITLE, POST_LABELS, POSTS, post_open_tag)
 from scripts.editorial_whatsapp import approved_whatsapp_note, reviewed_editorial_whatsapp, note_for, card_for, URL as WA_URL
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -163,6 +163,19 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
             for extra in [URL + "/7", "https://t.me/+private", "https://wa.me/79999999999"]:
                 source = approved + f'<a href="{extra}">extra</a>'
                 checker = PublicSurface(page, source); checker.feed(source)
+                self.assertIn("disabled messenger URL", checker.alerts)
+
+    def test_two_exact_telegram_posts_and_second_post_mutations(self):
+        for page, (heading, label) in CATALOGUES.items():
+            links = {url: post_open_tag(url) + POST_LABELS[page] + "</a>" for url in POSTS}
+            cards = "".join(f'<li class="pubitem"><h4 lang="ru" dir="ltr">{POSTS[url]}</h4><p>{link}</p></li>' for url, link in links.items())
+            source = f'<section id="professional"><h2>{heading}</h2><p class="note">{label}: {LINK}.</p><section class="card platform" id="platform-16"><ul class="publist">{cards}</ul></section></section>'
+            self.assertTrue(all(approved_post(page, source, url) for url in POSTS))
+            checker = PublicSurface(page, source); checker.feed(source)
+            self.assertEqual(checker.alerts, [])
+            url = next(u for u in POSTS if u != POST_URL)
+            for bad in (source + links[url], source + links[url].replace("t.me", "t&#46;me"), source.replace(url, url + "?q=1"), source.replace(url, url.replace("/9", "/7")), source.replace(POSTS[url], "Unreviewed"), source.replace(post_open_tag(url), post_open_tag(url).replace('href=', 'data-href='))):
+                checker = PublicSurface(page, bad); checker.feed(bad)
                 self.assertIn("disabled messenger URL", checker.alerts)
 
     def test_whatsapp_editorial_exception_is_exact(self):

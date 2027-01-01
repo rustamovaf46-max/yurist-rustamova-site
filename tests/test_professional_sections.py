@@ -201,12 +201,27 @@ class ProfessionalSections(unittest.TestCase):
    self.assertEqual(d.hrefs.count(link),1,(p,link))
    section=public.split('id="platform-16"',1)[1].split('</section>',1)[0]
    item=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
-   self.assertEqual(len(item),1)
-   self.assertEqual(Doc(item[0]).hrefs,[link])
-   self.assertIn(title,item[0]);self.assertIn('2026-12-31',item[0])
-   self.assertIn('<b>'+verified[p]+'</b>',item[0])
+   self.assertEqual(len(item),2)
+   self.assertEqual(Doc(item[1]).hrefs,[link])
+   self.assertIn(title,item[1]);self.assertIn('2026-12-31',item[1])
+   self.assertIn('<b>'+verified[p]+'</b>',item[1])
    self.assertIn('<p>'+updated[p]+'</p>',public)
    self.assertIn('"dateModified":"2027-01-01"',public)
+ def test_telegram_2027_01_01_publication(self):
+  link='https://t.me/fatima_rustamova_pravo/9'
+  title='30 лет работы в Таджикистане: почему российская пенсия не назначается автоматически'
+  status={'': 'Публикация подтверждена в публичном канале; гостевой доступ не подтверждён', 'en/': 'Publication confirmed in the public channel; guest access not verified', 'zh/': '已确认在公开频道发布；尚未核实访客访问', 'ar/': 'تم تأكيد النشر في القناة العامة؛ لم يُتحقق من إتاحة الوصول للزوار'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   self.assertEqual(Doc(public).hrefs.count(link),1)
+   section=public.split('id="platform-16"',1)[1].split('</section>',1)[0]
+   items=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
+   self.assertEqual(len(items),2)
+   self.assertEqual(Doc(items[0]).hrefs,[link])
+   self.assertIn(title,items[0]);self.assertIn('2027-01-01',items[0])
+   self.assertIn('<b>'+status[p]+'</b>',items[0])
  def test_max_2027_01_01_catalogue_channel_and_publication(self):
   channel='https://max.ru/channel_fatima_rustamova_pravo'
   link=channel+'/AaLOAp39MV0'

@@ -6,7 +6,7 @@ import re
 import unittest
 
 from scripts.editorial_telegram import (approved_note, approved_post, POST_OPEN_TAG,
-                                        POST_LABELS, POST_URL, POST_TITLE, CATALOGUES, LINK)
+                                        POST_LABELS, POST_URL, POST_TITLE, CATALOGUES, LINK, POSTS, post_open_tag)
 from scripts.editorial_whatsapp import approved_whatsapp_note
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,13 +20,13 @@ DISABLED_MESSENGER = r"(?i)(?:https?://|//)(?:www\.)?(?:t\.me|telegram\.(?:me|or
 def without_reviewed_editorial_citations(page, text):
     note = approved_note(page, text)
     wa_note = approved_whatsapp_note(page, text)
-    post = approved_post(page, text)
+    posts = [url for url in POSTS if approved_post(page, text, url)]
     if note:
         text = text.replace(note, "", 1)
     if wa_note:
         text = text.replace(wa_note, "", 1)
-    if post:
-        text = text.replace(POST_OPEN_TAG + POST_LABELS[page] + "</a>", "", 1)
+    for url in posts:
+        text = text.replace(post_open_tag(url) + POST_LABELS[page] + "</a>", "", 1)
     return unescape(text)
 
 class ContactChannelTests(unittest.TestCase):
@@ -109,6 +109,16 @@ class ContactChannelTests(unittest.TestCase):
             ]:
                 with self.subTest(path=path, source=source):
                     self.assertRegex(without_reviewed_editorial_citations(path, source), DISABLED_MESSENGER)
+
+    def test_two_exact_telegram_citations_only(self):
+        for page, (heading, label) in CATALOGUES.items():
+            links = {url: post_open_tag(url) + POST_LABELS[page] + "</a>" for url in POSTS}
+            cards = "".join(f'<li class="pubitem"><h4 lang="ru" dir="ltr">{POSTS[url]}</h4><p>{link}</p></li>' for url, link in links.items())
+            source = f'<section id="professional"><h2>{heading}</h2><p class="note">{label}: {LINK}.</p><section class="card platform" id="platform-16"><ul class="publist">{cards}</ul></section></section>'
+            self.assertNotRegex(without_reviewed_editorial_citations(page, source), DISABLED_MESSENGER)
+            url = next(u for u in POSTS if u != POST_URL)
+            for bad in (source + links[url], source.replace(url, url + "?x=1"), source.replace(POSTS[url], "wrong title"), source.replace(url, url.replace("/9", "/7")), source + links[url].replace("t.me", "t&#46;me")):
+                self.assertRegex(without_reviewed_editorial_citations(page, bad), DISABLED_MESSENGER)
 
     def test_all_deployed_pages_and_public_ai_index_exclude_disabled_messenger_links(self):
         public = set(ROOT.glob("*.html"))
