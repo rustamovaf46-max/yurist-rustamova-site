@@ -192,7 +192,7 @@ class ProfessionalSections(unittest.TestCase):
   link='https://t.me/fatima_rustamova_pravo/6'
   title='Гаражная амнистия: красные линии не всегда означают отказ'
   verified={'':'Открытая публикация подтверждена','en/':'Public publication verified','zh/':'公开出版已核实','ar/':'تم التحقق من النشر العام'}
-  updated={'':'Обновлено: 1 января 2027 г.','en/':'Updated: 1 January 2027','zh/':'更新：2027年1月1日','ar/':'تحديث: 1 يناير 2027'}
+  updated={'':'Обновлено: 2 января 2027 г.','en/':'Updated: 2 January 2027','zh/':'更新：2027年1月2日','ar/':'تحديث: 2 يناير 2027'}
   required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
   self.assertEqual(required.count(link),1)
   for p in PREFIXES:
@@ -201,12 +201,12 @@ class ProfessionalSections(unittest.TestCase):
    self.assertEqual(d.hrefs.count(link),1,(p,link))
    section=public.split('id="platform-16"',1)[1].split('</section>',1)[0]
    item=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
-   self.assertEqual(len(item),2)
-   self.assertEqual(Doc(item[1]).hrefs,[link])
-   self.assertIn(title,item[1]);self.assertIn('2026-12-31',item[1])
-   self.assertIn('<b>'+verified[p]+'</b>',item[1])
+   self.assertEqual(len(item),3)
+   self.assertEqual(Doc(item[2]).hrefs,[link])
+   self.assertIn(title,item[2]);self.assertIn('2026-12-31',item[2])
+   self.assertIn('<b>'+verified[p]+'</b>',item[2])
    self.assertIn('<p>'+updated[p]+'</p>',public)
-   self.assertIn('"dateModified":"2027-01-01"',public)
+   self.assertIn('"dateModified":"2027-01-02"',public)
  def test_telegram_2027_01_01_publication(self):
   link='https://t.me/fatima_rustamova_pravo/9'
   title='30 лет работы в Таджикистане: почему российская пенсия не назначается автоматически'
@@ -218,10 +218,10 @@ class ProfessionalSections(unittest.TestCase):
    self.assertEqual(Doc(public).hrefs.count(link),1)
    section=public.split('id="platform-16"',1)[1].split('</section>',1)[0]
    items=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
-   self.assertEqual(len(items),2)
-   self.assertEqual(Doc(items[0]).hrefs,[link])
-   self.assertIn(title,items[0]);self.assertIn('2027-01-01',items[0])
-   self.assertIn('<b>'+status[p]+'</b>',items[0])
+   self.assertEqual(len(items),3)
+   self.assertEqual(Doc(items[1]).hrefs,[link])
+   self.assertIn(title,items[1]);self.assertIn('2027-01-01',items[1])
+   self.assertIn('<b>'+status[p]+'</b>',items[1])
  def test_max_2027_01_01_catalogue_channel_and_publication(self):
   channel='https://max.ru/channel_fatima_rustamova_pravo'
   link=channel+'/AaLOAp39MV0'
@@ -239,11 +239,11 @@ class ProfessionalSections(unittest.TestCase):
    section=public.split('id="platform-17"',1)[1].split('</section>',1)[0]
    self.assertIn(channel,Doc(section).hrefs)
    cards=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
-   self.assertEqual(len(cards),1)
-   self.assertEqual(Doc(cards[0]).hrefs,[link])
-   self.assertIn('<h4 lang="ru" dir="ltr">'+title+'</h4>',cards[0])
-   self.assertIn('2027-01-01',cards[0])
-   self.assertIn('<b>'+confirmed[p]+'</b>',cards[0])
+   self.assertEqual(len(cards),2)
+   self.assertEqual(Doc(cards[1]).hrefs,[link])
+   self.assertIn('<h4 lang="ru" dir="ltr">'+title+'</h4>',cards[1])
+   self.assertIn('2027-01-01',cards[1])
+   self.assertIn('<b>'+confirmed[p]+'</b>',cards[1])
  def test_whatsapp_platform_and_semantic_metadata(self):
   link='https://chat.whatsapp.com/BuCWlbvLdpAERPbh4g4Cj3'
   telegram='https://t.me/fatima_rustamova_pravo'
@@ -772,5 +772,22 @@ class ProfessionalSections(unittest.TestCase):
    self.assertIn(title,first)
    self.assertIn('2027-01-02',first)
    self.assertIn('<b>'+verified[p]+'</b>',first)
+
+ def test_telegram_and_max_2027_01_02_publications(self):
+  links=["https://t.me/fatima_rustamova_pravo/10","https://max.ru/channel_fatima_rustamova_pravo/AaLVj9iYJm0"]
+  titles=["Страховка не покрыла весь ремонт после ДТП. С кого требовать разницу?","Мошенники оформили кредит от вашего имени. Обязательно ли обращаться в суд по адресу банка?"]
+  status={"":"Публикация подтверждена в публичном канале; гостевой доступ не подтверждён","en/":"Publication confirmed in the public channel; guest access not verified","zh/":"已确认在公开频道发布；尚未核实访客访问","ar/":"تم تأكيد النشر في القناة العامة؛ لم يُتحقق من إتاحة الوصول للزوار"}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   for platform,link,title in zip((16,17),links,titles):
+    self.assertEqual(required.count(link),1)
+    self.assertEqual(Doc(public).hrefs.count(link),1)
+    section=public.split('id="platform-'+str(platform)+'"',1)[1].split('</section>',1)[0]
+    first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
+    self.assertEqual(Doc(first).hrefs,[link])
+    self.assertIn(title,first)
+    self.assertIn('2027-01-02',first)
+    self.assertIn('<b>'+status[p]+'</b>',first)
 
 if __name__=='__main__':unittest.main()
