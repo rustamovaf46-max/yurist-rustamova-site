@@ -95,21 +95,21 @@ class SiteSecurityTests(unittest.TestCase):
         # 26.12.2026: на главную добавлена ссылка на правовой мониторинг.
         self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/"], "2026-12-26")
         self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/novye-zakony-i-pravovye-razyasneniya.html"], "2026-12-27")
-        # 29.12.2026: добавлен материал о наследственных долгах;
-        # обновлены ссылки в существующих языковых каталогах, рубрики и библиотека.
+        # 02.01.2027: добавлен разбор спора о праве на гараж;
+        # обновлены только существующие языковые каталоги, рубрики и библиотека.
         for lang in ("en", "zh", "ar"):
-            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{lang}/"], "2027-01-01")
-        # 29.12.2026: добавлена карточка статьи о наследственных долгах.
-        self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/sudebnaya-praktika-i-obraztsy.html"], "2027-01-01")
+            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{lang}/"], "2027-01-02")
+        # 02.01.2027: добавлена карточка гаражного спора.
+        self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/sudebnaya-praktika-i-obraztsy.html"], "2027-01-02")
         for path in ("", "en/", "zh/", "ar/"):
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}igor-krasnov-plenum-obratnaya-svyaz-regiony-2026.html"], "2026-12-25")
         for path in ("", "en/", "zh/", "ar/"):
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}izmenenie-plana-restrukturizatsii-dolgov-grazhdanina-vs-2026.html"], "2026-12-26")
             # 30.12.2026: добавлена карточка Президиума ВС РФ № 14-ПВ26.
-            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}praktika-vs-i-ks.html"], "2027-01-01")
+            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}praktika-vs-i-ks.html"], "2027-01-02")
             rubric = (ROOT / f"{path}praktika-vs-i-ks.html").read_text("utf-8")
             self.assertEqual(rubric.count('id="presidium-14-pv26"'), 1)
-            self.assertIn('"dateModified":"2027-01-01"', rubric)
+            self.assertIn('"dateModified":"2027-01-02"', rubric)
         for path in ("", "en/", "zh/", "ar/"):
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}publichnyy-servitut-plata-za-inzhenernye-sooruzheniya-vs.html"], "2026-12-27")
             self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}raschet-pri-uvolnenii-kompensatsiya-za-zaderzhku.html"], "2026-12-28")
@@ -144,6 +144,17 @@ class SiteSecurityTests(unittest.TestCase):
             rubric = (ROOT / f"{path}praktika-vs-i-ks.html").read_text("utf-8")
             self.assertEqual(rubric.count(f'href="/{path}{slug}"'), 1)
         self.assertNotIn("prodavec-otmenil-doverennost-registratsiya-nedvizhimosti-vs.html", (ROOT / "index.html").read_text("utf-8"))
+        # 02.01.2027: гаражный кооператив, проверка доказательств, четыре языка.
+        for path in ("", "en/", "zh/", "ar/"):
+            slug = "pravo-sobstvennosti-garazh-paevoi-vznos-gsk-vs-2026.html"
+            self.assertEqual(entries[f"https://xn--80aafwvmkbibjcl2m.xn--p1ai/{path}{slug}"], "2027-01-02")
+            article = (ROOT / f"{path}{slug}").read_text("utf-8")
+            self.assertIn("5-КГ26-106-К2", article)
+            self.assertIn("https://vsrf.ru/lk/practice/stor_pdf/2585296#page=1", article)
+            self.assertIn("garage-share-documents.png", article)
+            keywords = re.search(r'<meta name="keywords" content="([^"]+)"', article).group(1).split(", ")
+            self.assertEqual(re.findall(r'<meta property="article:tag" content="([^"]+)"', article), keywords)
+        self.assertNotIn("pravo-sobstvennosti-garazh-paevoi-vznos-gsk-vs-2026.html", (ROOT / "index.html").read_text("utf-8"))
         self.assertEqual(entries["https://xn--80aafwvmkbibjcl2m.xn--p1ai/privacy-policy.html"], "2026-11-24")
 
 if __name__ == "__main__":
