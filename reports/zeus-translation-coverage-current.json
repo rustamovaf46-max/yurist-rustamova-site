@@ -244,8 +244,8 @@
       "suspect_languages": {
         "zh": {
           "exists": true,
-          "length_ratio": 0.239,
-          "text_characters": 3367
+          "length_ratio": 0.254,
+          "text_characters": 4434
         }
       }
     },
@@ -2046,33 +2046,33 @@
     },
     {
       "original": "opredelenie-mesta-zhitelstva-rebenka-cherez-sud.html",
-      "ru_text_characters": 14088,
+      "ru_text_characters": 17428,
       "published": "2026-10-14",
-      "modified": "2026-12-05",
+      "modified": "2027-01-02",
       "translations": {
         "en": {
           "exists": true,
-          "text_characters": 12332,
-          "length_ratio_vs_ru": 0.875,
+          "text_characters": 15901,
+          "length_ratio_vs_ru": 0.912,
           "suspected_incomplete": false,
           "published": "2026-10-14",
-          "modified": "2026-12-05"
+          "modified": "2027-01-02"
         },
         "zh": {
           "exists": true,
-          "text_characters": 3367,
-          "length_ratio_vs_ru": 0.239,
+          "text_characters": 4434,
+          "length_ratio_vs_ru": 0.254,
           "suspected_incomplete": true,
           "published": "2026-10-14",
-          "modified": "2026-12-27"
+          "modified": "2027-01-02"
         },
         "ar": {
           "exists": true,
-          "text_characters": 9012,
-          "length_ratio_vs_ru": 0.64,
+          "text_characters": 11737,
+          "length_ratio_vs_ru": 0.673,
           "suspected_incomplete": false,
           "published": "2026-10-14",
-          "modified": "2026-12-05"
+          "modified": "2027-01-02"
         }
       }
     },
