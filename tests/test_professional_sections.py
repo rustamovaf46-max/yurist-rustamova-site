@@ -433,7 +433,7 @@ class ProfessionalSections(unittest.TestCase):
    d=Doc(public)
    self.assertEqual(d.hrefs.count(link),1,(p,link))
    section=public.split('id="platform-8"',1)[1].split('</section>',1)[0]
-   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[3]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[4]
    self.assertEqual(Doc(first).hrefs,[link])
    self.assertIn(title,first)
    self.assertIn('2026-12-30',first)
@@ -452,8 +452,8 @@ class ProfessionalSections(unittest.TestCase):
    d=Doc(public)
    section=public.split('id="platform-8"',1)[1].split('</section>',1)[0]
    items=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)
-   self.assertGreaterEqual(len(items),4)
-   for item,(link,title) in zip(items[1:3],publications):
+   self.assertGreaterEqual(len(items),5)
+   for item,(link,title) in zip(items[2:4],publications):
     self.assertEqual(d.hrefs.count(link),1,(p,link))
     self.assertEqual(Doc(item).hrefs,[link])
     self.assertIn(title,item)
@@ -469,12 +469,28 @@ class ProfessionalSections(unittest.TestCase):
    public=(ROOT/(p+SLUGS[1])).read_text()
    d=Doc(public)
    section=public.split('id="platform-8"',1)[1].split('</section>',1)[0]
-   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[1]
    self.assertEqual(d.hrefs.count(link),1,(p,link))
    self.assertEqual(Doc(first).hrefs,[link])
    self.assertIn(title,first)
    self.assertIn('2027-01-01',first)
    self.assertIn('<b>'+author_confirmed[p]+'</b>',first)
+ def test_dzen_2027_01_02_native_confirmed(self):
+  link='https://dzen.ru/a/azjQkC1r9W0AliFU'
+  title='После целевой ординатуры врач не вышла на работу. Почему спор о 500 тысячах вернули в кассацию'
+  native_confirmed={'': 'Размещение подтверждено в авторизованном кабинете; гостевой доступ независимо не проверен', 'en/': 'Placement confirmed in the signed-in account; guest access not independently verified', 'zh/': '已在登录的账户中确认发布；尚未独立核实游客访问', 'ar/': 'تأكد النشر في حساب المؤلفة بعد تسجيل الدخول؛ لم يُتحقق من وصول الزائر بصورة مستقلة'}
+  required=json.loads((ROOT/'data/publication-catalog-required-urls.json').read_text())['urls']
+  self.assertEqual(required.count(link),1)
+  for p in PREFIXES:
+   public=(ROOT/(p+SLUGS[1])).read_text()
+   d=Doc(public)
+   section=public.split('id="platform-8"',1)[1].split('</section>',1)[0]
+   first=re.findall(r'<li class="pubitem">.*?</li>',section,re.S)[0]
+   self.assertEqual(d.hrefs.count(link),1,(p,link))
+   self.assertEqual(Doc(first).hrefs,[link])
+   self.assertIn(title,first)
+   self.assertIn('2027-01-02',first)
+   self.assertIn('<b>'+native_confirmed[p]+'</b>',first)
  def test_teletype_2026_12_30_publication(self):
   link='https://teletype.in/@fatima-rustamova/HOZmHJXvZYW'
   title='Супруги разделили имущество у нотариуса. Может ли суд уменьшить согласованную выплату вдвое?'
