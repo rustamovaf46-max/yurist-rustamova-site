@@ -78,6 +78,26 @@ class LibraryCoverage(unittest.TestCase):
         self.assertFalse(missing, "New legal articles absent from editorial library: " + ", ".join(missing))
         print("EDITORIAL LIBRARY PASS:", len(links), "cards, all", len(required), "recent legal Article/NewsArticle pages included")
 
+    def test_garage_share_2027_01_02(self):
+        slug = "pravo-sobstvennosti-garazh-paevoi-vznos-gsk-vs-2026.html"
+        source = "https://vsrf.ru/lk/practice/stor_pdf/2585296#page=1"
+        library = (ROOT / "sudebnaya-praktika-i-obraztsy.html").read_text("utf-8")
+        self.assertEqual(library.count(f'href="/{slug}"'), 1)
+        for prefix in ("", "en/", "zh/", "ar/"):
+            with self.subTest(locale=prefix):
+                text = (ROOT / (prefix + slug)).read_text("utf-8")
+                practice = (ROOT / (prefix + "praktika-vs-i-ks.html")).read_text("utf-8")
+                self.assertEqual(practice.count(f'href="/{prefix}{slug}"'), 1)
+                self.assertIn(f'href="{source}"', text)
+                self.assertIn("5-КГ26-106-К2", text)
+                self.assertIn('"datePublished":"2027-01-02"', text)
+                self.assertIn('"dateModified":"2027-01-02"', text)
+                self.assertIn('src="/assets/garage-share-documents.svg"', text)
+                self.assertIn('assets/garage-share-documents.png', text)
+                self.assertNotIn("6-КГ26-4-К2", text)
+        self.assertTrue((ROOT / "assets/garage-share-documents.svg").is_file())
+        self.assertTrue((ROOT / "assets/garage-share-documents.png").is_file())
+
     def test_primary_library_filters_cover_every_card(self):
         html = (ROOT / "sudebnaya-praktika-i-obraztsy.html").read_text("utf-8")
         catalog = Cards()
