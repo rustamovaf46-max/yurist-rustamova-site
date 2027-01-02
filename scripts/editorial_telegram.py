@@ -3,7 +3,7 @@
 The 30 December 2026 instruction adds a new public channel to the publication
 catalogue only; the existing prohibition on private/contact messenger links
 and all other Telegram and WhatsApp URLs remains in force.
-31 December 2026 and 1 January 2027: the exact public-channel posts /6 and /9 may be cited.
+31 December 2026, 1 and 2 January 2027: the exact public-channel posts /6, /9 and /10 may be cited.
 """
 
 from html import unescape
@@ -28,7 +28,7 @@ POST_URL = URL + "/6"
 POST_ATTRS = {"href": POST_URL, "rel": "noopener noreferrer"}
 POST_OPEN_TAG = f'<a href="{POST_URL}" rel="noopener noreferrer">'
 POST_TITLE = "Гаражная амнистия: красные линии не всегда означают отказ"
-POSTS = {POST_URL: POST_TITLE, URL + "/9": '30 лет работы в Таджикистане: почему российская пенсия не назначается автоматически'}
+POSTS = {POST_URL: POST_TITLE, URL + "/9": '30 лет работы в Таджикистане: почему российская пенсия не назначается автоматически', URL + "/10": 'Страховка не покрыла весь ремонт после ДТП. С кого требовать разницу?'}
 POST_LABELS = {
     "publikatsii-i-nauchnye-raboty.html": "Открыть источник",
     "en/publikatsii-i-nauchnye-raboty.html": "Open source (Russian)",
