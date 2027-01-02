@@ -165,7 +165,7 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
                 checker = PublicSurface(page, source); checker.feed(source)
                 self.assertIn("disabled messenger URL", checker.alerts)
 
-    def test_two_exact_telegram_posts_and_second_post_mutations(self):
+    def test_three_exact_telegram_posts_and_newer_post_mutations(self):
         for page, (heading, label) in CATALOGUES.items():
             links = {url: post_open_tag(url) + POST_LABELS[page] + "</a>" for url in POSTS}
             cards = "".join(f'<li class="pubitem"><h4 lang="ru" dir="ltr">{POSTS[url]}</h4><p>{link}</p></li>' for url, link in links.items())
@@ -173,10 +173,10 @@ class PublicPageAttackSurfaceTests(unittest.TestCase):
             self.assertTrue(all(approved_post(page, source, url) for url in POSTS))
             checker = PublicSurface(page, source); checker.feed(source)
             self.assertEqual(checker.alerts, [])
-            url = next(u for u in POSTS if u != POST_URL)
-            for bad in (source + links[url], source + links[url].replace("t.me", "t&#46;me"), source.replace(url, url + "?q=1"), source.replace(url, url.replace("/9", "/7")), source.replace(POSTS[url], "Unreviewed"), source.replace(post_open_tag(url), post_open_tag(url).replace('href=', 'data-href='))):
-                checker = PublicSurface(page, bad); checker.feed(bad)
-                self.assertIn("disabled messenger URL", checker.alerts)
+            for url in (URL + "/9", URL + "/10"):
+                for bad in (source + links[url], source + links[url].replace("t.me", "t&#46;me"), source.replace(url, url + "?q=1"), source.replace(url, URL + "/7"), source.replace(POSTS[url], "Unreviewed"), source.replace(post_open_tag(url), post_open_tag(url).replace('href=', 'data-href='))):
+                    checker = PublicSurface(page, bad); checker.feed(bad)
+                    self.assertIn("disabled messenger URL", checker.alerts)
 
     def test_whatsapp_editorial_exception_is_exact(self):
         for page, (heading, label) in CATALOGUES.items():
